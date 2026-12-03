@@ -29,7 +29,7 @@
   <!-- Performance Preconnect & Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <script src="/socket.io/socket.io.js" defer></script>
   <script src="/alert-modal.js" defer></script>
   <script>
@@ -5777,420 +5777,6 @@
   [data-theme="dark"] .memorial-pillar p { color: #94a3b8; }
 </style>
 
-<style id="editorial-mindly-theme">
-  :root {
-    --paper: #F7F5EF;
-    --ink: #111915;
-    --ink-soft: #4A554E;
-    --line: rgba(14, 58, 34, 0.16);
-    --court: #0E3A22;
-    --court-deep: #082314;
-    --court-light: #165B35;
-    --cork: #C85A1E;
-  }
-
-  html, body {
-    background: #F7F5EF !important;
-    color: #111915 !important;
-    padding-left: 0 !important;
-    font-family: 'Inter', -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .bg-dots, .desktop-sidebar, .site-header { display: none !important; }
-
-  /* 1% Architectural Masthead */
-  .gs-masthead {
-    border-bottom: 1px solid rgba(14, 58, 34, 0.18);
-    background: #F7F5EF;
-    position: sticky;
-    top: 0;
-    z-index: 40;
-  }
-  .gs-masthead-inner {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 14px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .gs-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: #0E3A22;
-  }
-  .gs-brand-mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 4px;
-    border: 1px solid rgba(14, 58, 34, 0.25);
-    object-fit: cover;
-  }
-  .gs-brand-txt {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.05;
-  }
-  .gs-brand-txt b {
-    font-family: 'Outfit', sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    color: #0E3A22;
-  }
-  .gs-brand-txt span {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #5C6860;
-    margin-top: 2px;
-  }
-
-  .gs-nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
-  .gs-nav-links a {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #3A463F;
-    text-decoration: none;
-    padding: 4px 0;
-    border-bottom: 1.5px solid transparent;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .gs-nav-links a:hover {
-    color: #0E3A22;
-    border-bottom-color: #0E3A22;
-  }
-
-  .gs-masthead-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .gs-btn-ghost {
-    background: transparent !important;
-    color: #0E3A22 !important;
-    border: 1px solid rgba(14, 58, 34, 0.3) !important;
-    border-radius: 4px !important;
-    padding: 9px 15px !important;
-    font-family: 'Space Mono', monospace !important;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .gs-btn-ghost:hover { background: rgba(14, 58, 34, 0.06) !important; }
-  .gs-btn-primary {
-    background: #0E3A22 !important;
-    color: #F7F5EF !important;
-    border: 1px solid #0E3A22 !important;
-    border-radius: 4px !important;
-    padding: 10px 18px !important;
-    font-family: 'Space Mono', monospace !important;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .gs-btn-primary:hover { background: #082314 !important; }
-
-  /* Asymmetric 12-Col Architectural Hero */
-  .gs-hero {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 0 28px;
-    position: relative;
-    overflow: hidden;
-  }
-  .gs-hero::before {
-    content: 'SEASON 03';
-    position: absolute;
-    right: -12px;
-    top: -14px;
-    font-family: 'Anton', sans-serif;
-    font-size: clamp(90px, 13vw, 185px);
-    letter-spacing: 0.04em;
-    line-height: 0.9;
-    color: rgba(14, 58, 34, 0.045);
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-  }
-  .gs-hero-grid {
-    display: grid;
-    grid-template-columns: 1.35fr 0.95fr;
-    border-bottom: 1px solid rgba(14, 58, 34, 0.18);
-    position: relative;
-    z-index: 2;
-  }
-  .gs-hero-left {
-    padding: 46px 40px 38px 0;
-    border-right: 1px solid rgba(14, 58, 34, 0.18);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 32px;
-  }
-  .gs-edition-line {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #0E3A22;
-  }
-  .gs-edition-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #C85A1E;
-  }
-  .gs-headline {
-    font-family: 'Playfair Display', Georgia, serif !important;
-    font-size: clamp(44px, 5.4vw, 74px) !important;
-    font-weight: 500 !important;
-    line-height: 1.01 !important;
-    letter-spacing: -0.03em !important;
-    text-transform: none !important;
-    color: #111915 !important;
-    margin: 14px 0 18px;
-  }
-  .gs-headline em {
-    font-family: 'Playfair Display', Georgia, serif !important;
-    font-style: italic !important;
-    font-weight: 500 !important;
-    color: #0E3A22 !important;
-  }
-  .gs-deck {
-    font-size: 16.5px;
-    line-height: 1.6;
-    color: #4A554E;
-    max-width: 540px;
-    margin: 0;
-  }
-  .gs-cta-strip {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 26px;
-  }
-  .gs-spec-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid rgba(14, 58, 34, 0.18);
-    padding-top: 20px;
-    gap: 16px;
-  }
-  .gs-spec-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    border-right: 1px solid rgba(14, 58, 34, 0.12);
-    padding-right: 12px;
-  }
-  .gs-spec-cell:last-child { border-right: none; }
-  .gs-spec-k {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #6B7770;
-  }
-  .gs-spec-v {
-    font-family: 'Outfit', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: #111915;
-  }
-
-  /* Right Column: Telegraph Court Sheet */
-  .gs-hero-right {
-    padding: 36px 0 36px 36px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .gs-court-sheet {
-    background: #0E3A22;
-    color: #F7F5EF;
-    border-radius: 6px;
-    padding: 24px;
-    border: 1px solid #082314;
-    box-shadow: 10px 10px 0 rgba(14, 58, 34, 0.12);
-  }
-  .gs-sheet-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(247, 245, 239, 0.16);
-    margin-bottom: 18px;
-  }
-  .gs-sheet-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 0;
-  }
-  .gs-sheet-row + .gs-sheet-row {
-    border-top: 1px dashed rgba(247, 245, 239, 0.18);
-  }
-  .gs-index-links {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border: 1px solid rgba(14, 58, 34, 0.2);
-    border-radius: 4px;
-    background: #FFFFFF;
-  }
-  .gs-index-link {
-    padding: 14px 12px;
-    text-decoration: none;
-    color: #111915;
-    border-right: 1px solid rgba(14, 58, 34, 0.14);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    transition: background 0.15s;
-  }
-  .gs-index-link:last-child { border-right: none; }
-  .gs-index-link:hover { background: rgba(14, 58, 34, 0.05); }
-  .gs-index-link span {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    color: #C85A1E;
-    font-weight: 700;
-  }
-  .gs-index-link b {
-    font-family: 'Outfit', sans-serif;
-    font-size: 13.5px;
-    color: #0E3A22;
-  }
-
-  /* Lower Sections: Unified Architectural Paper & Hairline Grid */
-  section, .memorial-section, .category-section, .schedule-section, .bracket-section, .rules-faq-section, .team-section, .community-section, .helpdesk-section, .prefooter-cta-section, .site-footer {
-    background: #F7F5EF !important;
-    color: #111915 !important;
-    border-top: 1px solid rgba(14, 58, 34, 0.14) !important;
-  }
-  .container {
-    max-width: 1320px !important;
-    margin: 0 auto !important;
-    padding-left: 28px !important;
-    padding-right: 28px !important;
-  }
-  .cat-info-card, .sched-match-card, .bracket-match-box, .rule-box, .faq-accordion-item, .team-card, .community-card, .helpdesk-card, .memorial-card, .memorial-pillar {
-    background: #FFFFFF !important;
-    border: 1px solid rgba(14, 58, 34, 0.18) !important;
-    border-radius: 6px !important;
-    box-shadow: 6px 6px 0 rgba(14, 58, 34, 0.06) !important;
-    color: #111915 !important;
-  }
-  .sec-heading, .cat-card-title, .memorial-title {
-    font-family: 'Playfair Display', Georgia, serif !important;
-    text-transform: none !important;
-    letter-spacing: -0.02em !important;
-    color: #0E3A22 !important;
-  }
-  .cat-card-desc, .sec-subtext, .memorial-body p, .memorial-pillar p, .faq-answer-box, .faq-answer-box p, .comm-desc, .team-role, .team-bio {
-    color: #4A554E !important;
-  }
-  .faq-question-btn, .comm-title, .team-name, .memorial-portrait-caption, .rule-box h3, .rule-box h4 {
-    color: #111915 !important;
-  }
-  .eyebrow {
-    font-family: 'Space Mono', monospace !important;
-    color: #0E3A22 !important;
-  }
-  .eyebrow .dot { background: #C85A1E !important; }
-
-  .cta-card-glass {
-    background: #0E3A22 !important;
-    color: #F7F5EF !important;
-    border: 1px solid #082314 !important;
-    border-radius: 6px !important;
-    box-shadow: 10px 10px 0 rgba(14, 58, 34, 0.14) !important;
-  }
-  .cta-card-glass .cta-title, .cta-card-glass .cta-pill-tag, .cta-card-glass .cta-feat-title, .cta-card-glass strong {
-    color: #F7F5EF !important;
-  }
-  .cta-card-glass .cta-subtitle, .cta-card-glass .cta-feat-desc, .cta-card-glass .cta-terms-note, .cta-card-glass a.cta-terms-link {
-    color: rgba(247, 245, 239, 0.82) !important;
-  }
-
-  .btn.solid, .cta-main-btn {
-    background: #0E3A22 !important;
-    border-color: #0E3A22 !important;
-    color: #F7F5EF !important;
-    border-radius: 4px !important;
-  }
-  .btn.solid:hover, .cta-main-btn:hover { background: #082314 !important; }
-  .btn:not(.solid):not(.gs-btn-primary):not(.btn-whatsapp-join):not(.btn-instagram-join):not(.btn-youtube-join):not(.sched-cat-btn):not(.bracket-toggle-btn) {
-    background: #FFFFFF !important;
-    color: #0E3A22 !important;
-    border: 1px solid rgba(14, 58, 34, 0.25) !important;
-    border-radius: 4px !important;
-  }
-  .sched-cat-btn, .bracket-toggle-btn {
-    background: #FFFFFF !important;
-    color: #0E3A22 !important;
-    border: 1px solid rgba(14, 58, 34, 0.24) !important;
-    border-radius: 4px !important;
-  }
-  .sched-cat-btn.active, .bracket-toggle-btn.active {
-    background: #0E3A22 !important;
-    color: #F7F5EF !important;
-    border-color: #0E3A22 !important;
-  }
-
-  .faq-list, .faq-accordion-list {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)) !important;
-    gap: 14px !important;
-  }
-  .faq-accordion-item { margin-bottom: 0 !important; }
-
-  @media (max-width: 1020px) {
-    .gs-nav-links { display: none; }
-    .gs-hero-grid { grid-template-columns: 1fr; }
-    .gs-hero-left { padding: 28px 0; border-right: none; border-bottom: 1px solid rgba(14, 58, 34, 0.18); }
-    .gs-hero-right { padding: 28px 0; }
-    .gs-spec-bar { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 560px) {
-    .gs-masthead-inner, .gs-hero, .container { padding-left: 16px !important; padding-right: 16px !important; }
-    .gs-index-links { grid-template-columns: 1fr; }
-    .gs-index-link { border-right: none; border-bottom: 1px solid rgba(14, 58, 34, 0.14); }
-    .gs-index-link:last-child { border-bottom: none; }
-  }
-</style>
-
 </head>
 
 <body>
@@ -6813,149 +6399,104 @@
     })();
   </script>
 
-    <!-- ================= 1% ARCHITECTURAL GRAND-SLAM MASTHEAD & HERO ================= -->
-  <header class="gs-masthead">
-    <div class="gs-masthead-inner">
-      <a href="#" class="gs-brand">
-        <img src="/logo.png" alt="SP3" class="gs-brand-mark">
-        <div class="gs-brand-txt">
-          <b class="dyn-tourney-name">S.P. Badminton Tourney 3</b>
-          <span>ISSUE 03 · SURYODAYA PARK</span>
+  <!-- ================= HERO SECTION ================= -->
+  <div class="hero">
+    <div class="main">
+      <div class="copy">
+        <div class="hero-live-badge" id="heroLiveBadge">
+          <span class="pulse-ring-dot"></span>
+          <span id="heroLiveBadgeText">🔥 Official Registration Open · ₹1000 / Pair</span>
         </div>
-      </a>
-
-      <nav class="gs-nav-links" aria-label="Primary Navigation">
-        <a href="#categories">Divisions</a>
-        <a href="#schedule">Fixtures</a>
-        <a href="#draws">Draws</a>
-        <a href="#memorial">Memorial</a>
-        <a href="#venue">Venue</a>
-      </nav>
-
-      <div class="gs-masthead-actions">
-        <button type="button" class="gs-btn-ghost" onclick="openStatusModal()">Verify Pass</button>
-        <button type="button" class="gs-btn-primary" onclick="openRegister()">
-          <span>Enter Tournament</span>
-          <span>↗</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <section class="gs-hero" id="dashboardHome">
-    <div class="gs-hero-grid">
-      <div class="gs-hero-left">
+        <div class="eyebrow"><span class="dot"></span> <span class="dyn-tourney-subtitle">MEN'S DOUBLES &middot; KNOCKOUT &middot; SURYODAYA PARK</span></div>
+        <h1><span class="l1">COURT IS</span><span class="l2">CALLING</span></h1>
+        <p class="lede" id="heroLedeText">
+          <b class="dyn-tourney-name">Suryodaya Park Badminton Tourney Season 3</b> brings Below 35 and Above 35 men's doubles pairs together for three days of
+          straight-knockout badminton on one outdoor court. Register your pair, get your bracket, and settle it on
+          court.
+        </p>
+        <div class="cta-row">
+          <a href="javascript:void(0)" id="heroRegBtn" class="btn solid cta-main-btn" onclick="openRegister()" style="padding:14px 28px !important; font-size:15px !important;">
+            <span>⚡</span>
+            <span>Register Your Pair</span>
+          </a>
+          <a href="#draws" class="btn" style="padding:14px 22px; font-weight:700;">View Draws &amp; Fixtures</a>
+          <a href="javascript:void(0)" id="heroInstallAppBtn" class="btn" onclick="window.promptPwaInstall && window.promptPwaInstall()" style="padding:14px 20px; font-weight:700; border-color:rgba(22,163,74,0.45); color:#15803d;">📱 Install App</a>
+        </div>
         <div>
-          <div class="gs-edition-line" id="heroLiveBadge">
-            <span class="gs-edition-dot"></span>
-            <span id="heroLiveBadgeText">OFFICIAL REGISTRATION OPEN · ₹1000 / PAIR</span>
-          </div>
-
-          <h1 class="gs-headline">
-            Three Nights.<br>
-            <em>One Outdoor Court.</em>
-          </h1>
-
-          <p class="gs-deck" id="heroLedeText">
-            Men's Doubles straight-knockout championship under floodlights at <strong class="dyn-venue" style="color:#0E3A22;">Suryodaya Park</strong>, <strong class="dyn-dates" style="color:#0E3A22;">15–17 Jan 2027</strong>. Built for clean draws, live courtside scoring, and instant digital passes.
-          </p>
-
-          <div class="gs-cta-strip">
-            <a href="javascript:void(0)" id="heroRegBtn" class="gs-btn-primary" onclick="openRegister()" style="padding:13px 24px !important;">
-              <span>Register Your Pair</span>
-              <span>&rarr;</span>
-            </a>
-            <a href="/tv" class="gs-btn-ghost" style="padding:12px 20px !important;">
-              <span>Watch Live TV</span>
-            </a>
-            <a href="javascript:void(0)" id="heroInstallAppBtn" class="gs-btn-ghost" onclick="window.promptPwaInstall && window.promptPwaInstall()" style="padding:12px 18px !important;">
-              <span>Install App</span>
-            </a>
-          </div>
+          <a href="javascript:void(0)" onclick="openStatusModal()" class="cta-verify-link">
+            <span>🔍</span>
+            <span>Already registered? Check Status &amp; Download Digital Pass &rarr;</span>
+          </a>
         </div>
 
-        <div class="gs-spec-bar" id="heroStatsContainer">
-          <div class="gs-spec-cell">
-            <span class="gs-spec-k">Dates</span>
-            <span class="gs-spec-v dyn-dates">15–17 Jan 2027</span>
+        <div class="stats" id="heroStatsContainer" title="Click to replay animation">
+          <div class="stat">
+            <div class="num" id="statCategories">02</div>
+            <div class="lbl">Age Categories</div>
           </div>
-          <div class="gs-spec-cell">
-            <span class="gs-spec-k">Divisions</span>
-            <span class="gs-spec-v"><span id="statCategories">02</span> Bands</span>
+          <div class="stat">
+            <div class="num" id="statPlayers">50+</div>
+            <div class="lbl">Players Expected</div>
           </div>
-          <div class="gs-spec-cell">
-            <span class="gs-spec-k">Entry &amp; Cap</span>
-            <span class="gs-spec-v" id="arenaRegStatusVal">₹1000 / Pair</span>
-          </div>
-          <div class="gs-spec-cell">
-            <span class="gs-spec-k">Kickoff Clock</span>
-            <span class="gs-spec-v" id="arenaCountdownText" style="font-family:'Space Mono',monospace; font-size:13.5px; color:#0E3A22;">Calculating...</span>
+          <div class="stat">
+            <div class="num" id="statDays">03</div>
+            <div class="lbl">Days of Play</div>
           </div>
         </div>
       </div>
 
-      <div class="gs-hero-right">
-        <div class="gs-court-sheet" id="dashLiveWidget">
-          <div class="gs-sheet-top">
-            <span id="dashLivePill" style="display:inline-flex; align-items:center; gap:8px; font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.1em; color:#86efac;">
-              <span style="width:7px; height:7px; border-radius:50%; background:currentColor;"></span>
-              <span id="dashLivePillText">COURT 01 · STANDBY</span>
-            </span>
-            <span id="dashLiveMeta" style="font-family:'Space Mono',monospace; font-size:11px; color:rgba(247,245,239,0.68);">BEST OF 3 · 21 PTS</span>
-          </div>
+      <div class="visual">
+        <div class="medallion">
+          <div class="ring"></div>
+          <div class="stripe s1"></div>
+          <div class="stripe s2"></div>
 
-          <div class="gs-sheet-row">
-            <span id="dashLiveP1" style="font-family:'Outfit',sans-serif; font-size:18px; font-weight:700; color:#F7F5EF;">Waiting for Match Feed</span>
-            <span id="dashLiveS1" style="font-family:'Space Mono',monospace; font-size:26px; font-weight:700; color:#86efac;">—</span>
-          </div>
-          <div class="gs-sheet-row">
-            <span id="dashLiveP2" style="font-family:'Outfit',sans-serif; font-size:18px; font-weight:700; color:rgba(247,245,239,0.78);">Check Schedule for Fixtures</span>
-            <span id="dashLiveS2" style="font-family:'Space Mono',monospace; font-size:26px; font-weight:700; color:#86efac;">—</span>
-          </div>
+          <!-- pictogram: player mid-smash -->
+          <svg class="pictogram" viewBox="0 -6 215 228" fill="none" style="overflow:visible;">
+            <path d="M150 30 Q 175 55 168 88" stroke="#F6F5EE" stroke-width="4" stroke-linecap="round"
+              stroke-dasharray="2 12" opacity="0.6" />
+            <ellipse cx="152" cy="34" rx="22" ry="27" transform="rotate(28 152 34)" stroke="#F6F5EE" stroke-width="4"
+              fill="none" />
+            <line x1="140" y1="58" x2="120" y2="80" stroke="#F6F5EE" stroke-width="5" stroke-linecap="round" />
+            <circle cx="176" cy="14" r="5" fill="#D9722C" />
+            <path d="M176 14 L188 2 M176 14 L190 8 M176 14 L191 16" stroke="#D9722C" stroke-width="2.4"
+              stroke-linecap="round" />
+            <path d="M118 82 C108 92 100 96 96 104" stroke="#F6F5EE" stroke-width="13" stroke-linecap="round" />
+            <circle cx="98" cy="70" r="14" fill="#F6F5EE" />
+            <path d="M84 88 C78 100 78 122 86 138 L112 138 C118 122 116 100 110 88 Z" fill="#F6F5EE" />
+            <path d="M86 96 C72 100 62 96 52 86" stroke="#F6F5EE" stroke-width="12" stroke-linecap="round" />
+            <path d="M92 138 C86 156 90 168 78 184" stroke="#F6F5EE" stroke-width="15" stroke-linecap="round" />
+            <path d="M78 184 C68 188 60 190 50 190" stroke="#F6F5EE" stroke-width="12" stroke-linecap="round" />
+            <path d="M106 138 C122 148 136 152 150 168" stroke="#F6F5EE" stroke-width="15" stroke-linecap="round" />
+            <path d="M150 168 C156 176 156 184 150 192" stroke="#F6F5EE" stroke-width="12" stroke-linecap="round" />
+            <ellipse cx="102" cy="206" rx="52" ry="7" fill="#0B2A18" opacity="0.4" />
+          </svg>
 
-          <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(247,245,239,0.16); display:flex; justify-content:space-between; align-items:center; gap:10px; font-family:'Space Mono',monospace; font-size:11px; color:rgba(247,245,239,0.75);">
-            <span id="dashLiveSetsText">SETS: 0 - 0 · SYNC READY</span>
-            <span id="statPlayers" style="color:#F7F5EF;">50+ PLAYERS</span>
-          </div>
-          <span id="statDays" style="display:none;">03</span>
-        </div>
+          <a href="javascript:void(0)" onclick="handleScorerNav(event)" class="float-card"
+            style="text-decoration:none; color:inherit; cursor:pointer;">
+            <div class="play">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <div class="txt"><b>Scorer Desk</b><span>Courtside Live<br>Scorer Panel &rarr;</span></div>
+          </a>
 
-        <div class="gs-index-links">
-          <a href="#schedule" class="gs-index-link">
-            <span>01 / FIXTURES</span>
-            <b>Match Schedule</b>
-          </a>
-          <a href="#draws" class="gs-index-link">
-            <span>02 / BRACKET</span>
-            <b>Knockout Draws</b>
-          </a>
-          <a href="javascript:void(0)" onclick="handleScorerNav(event)" class="gs-index-link">
-            <span>03 / UMPIRE</span>
-            <b>Scorer Desk</b>
-          </a>
+          <svg class="ghost-shuttle" viewBox="0 0 60 80" fill="none">
+            <circle cx="30" cy="60" r="9" fill="#14180F" opacity="0.85" />
+            <path d="M30 60 L10 8 M30 60 L26 6 M30 60 L34 6 M30 60 L50 8" stroke="#14180F" stroke-width="2"
+              opacity="0.35" />
+          </svg>
         </div>
       </div>
     </div>
-  </section>
 
-  <script>
-    (function () {
-      const target = new Date('2026-12-05T17:00:00+05:30').getTime();
-      function tickCountdown() {
-        const el = document.getElementById('arenaCountdownText');
-        if (!el) return;
-        const diff = target - Date.now();
-        if (diff <= 0) { el.textContent = 'Tournament Days Live!'; return; }
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
-        el.textContent = `${d}d ${h}h ${m}m ${s}s to Kickoff`;
-      }
-      tickCountdown();
-      setInterval(tickCountdown, 1000);
-    })();
-  </script>
+    <a href="#categories" class="scroll-cue" aria-label="Scroll to Categories">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14180F" stroke-width="2">
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </a>
+  </div>
 
 
   <!-- ================= SARASWATI MEMORIAL SECTION ================= -->
@@ -7100,11 +6641,15 @@
       <div class="schedule-day-tabs">
         <button class="sched-day-btn active" id="btnDay1" onclick="switchScheduleDay('Day 1')">
           <span class="day-title">DAY 1</span>
-          <span class="day-subtitle">5 Dec · Quarterfinals</span>
+          <span class="day-subtitle">15 Jan · Round of 16</span>
         </button>
         <button class="sched-day-btn" id="btnDay2" onclick="switchScheduleDay('Day 2')">
           <span class="day-title">DAY 2</span>
-          <span class="day-subtitle">6 Dec · Semifinals &amp; Final 🏆</span>
+          <span class="day-subtitle">16 Jan · QF &amp; Semi-Finals</span>
+        </button>
+        <button class="sched-day-btn" id="btnDay3" onclick="switchScheduleDay('Day 3')">
+          <span class="day-title">DAY 3</span>
+          <span class="day-subtitle">17 Jan · Grand Finale 🏆</span>
         </button>
       </div>
 
@@ -8953,10 +8498,6 @@
       if (heroBadgeText) {
         heroBadgeText.innerText = isClosed ? "🔒 Registrations Closed · Next Season Soon" : ("🔥 Official Registration Open · ₹" + primeFee + " / Pair");
       }
-      const arenaRegVal = document.getElementById('arenaRegStatusVal');
-      if (arenaRegVal) {
-        arenaRegVal.innerText = isClosed ? "Registrations Closed" : ("Below 35 & Above 35 · ₹" + primeFee + " / Pair");
-      }
 
       // Hero CTA Button
       const heroRegBtn = document.getElementById('heroRegBtn');
@@ -10779,50 +10320,11 @@
       }
       window.updateLiveNavbarStatus = updateLiveNavbarStatus;
 
-      function updateDashLiveWidget(isLive, data) {
-        const pill = document.getElementById('dashLivePill');
-        const pillTxt = document.getElementById('dashLivePillText');
-        const meta = document.getElementById('dashLiveMeta');
-        const p1El = document.getElementById('dashLiveP1');
-        const p2El = document.getElementById('dashLiveP2');
-        const s1El = document.getElementById('dashLiveS1');
-        const s2El = document.getElementById('dashLiveS2');
-        const setsEl = document.getElementById('dashLiveSetsText');
-        if (!pill || !p1El || !p2El) return;
-
-        if (!isLive || !data) {
-          pill.style.background = 'rgba(74,222,128,0.16)';
-          pill.style.color = '#4ade80';
-          if (pillTxt) pillTxt.textContent = 'COURT 1 · STANDBY';
-          if (meta) meta.textContent = 'Best of 3 · 21 Pts';
-          p1El.textContent = 'Waiting for Match Feed';
-          p2El.textContent = 'Check Schedule for Fixtures';
-          if (s1El) s1El.textContent = '—';
-          if (s2El) s2El.textContent = '—';
-          if (setsEl) setsEl.textContent = 'Sets: 0 - 0 · Live sync ready';
-          return;
-        }
-
-        pill.style.background = 'rgba(239,68,68,0.22)';
-        pill.style.color = '#fca5a5';
-        if (pillTxt) pillTxt.textContent = 'LIVE NOW · ' + (data.matchId || 'COURT 1');
-        if (meta) meta.textContent = data.category || 'Below 35';
-        p1El.textContent = (data.p1Name || data.pair1 || data.team1_name || data.player1 || 'Team 1').trim();
-        p2El.textContent = (data.p2Name || data.pair2 || data.team2_name || data.player2 || 'Team 2').trim();
-        const g = (typeof data.currentGame === 'number') ? data.currentGame : 0;
-        const curG = (data.games && data.games[g]) ? data.games[g] : [0, 0];
-        if (s1El) s1El.textContent = curG[0] || 0;
-        if (s2El) s2El.textContent = curG[1] || 0;
-        const sw = (data.setsWon && Array.isArray(data.setsWon)) ? data.setsWon : [0, 0];
-        if (setsEl) setsEl.textContent = `Game ${g + 1} · Sets: ${sw[0]} - ${sw[1]}`;
-      }
-
       function renderTickerData(data) {
         if (!data) {
           ticker.style.display = 'none';
           updateLiveNavbarStatus(false);
           updateSlidingLiveWindow(false);
-          updateDashLiveWidget(false);
           return;
         }
 
@@ -10852,13 +10354,11 @@
           ticker.style.display = 'none';
           updateLiveNavbarStatus(false);
           updateSlidingLiveWindow(false);
-          updateDashLiveWidget(false);
           return;
         }
 
         window._currentLiveMatchData = data;
         updateLiveNavbarStatus(true, data);
-        updateDashLiveWidget(true, data);
 
         const pill = ticker.querySelector('.ticker-live-pill');
         const g = (typeof data.currentGame === 'number') ? data.currentGame : 0;
