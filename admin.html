@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin Portal · S.M. Badminton Tourney 2</title>
+    <title>Admin Portal · S.M. Badminton Tourney 3</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="shortcut icon" href="/favicon.ico">
@@ -2208,6 +2208,7 @@
             animation: pulseDot 1.8s infinite;
         }
     </style>
+  <script src="/config.js"></script>
 </head>
 
 <body>
@@ -2248,7 +2249,7 @@
         <a href="javascript:void(0)" onclick="handlePublicNav(event)" class="logo">
             <div class="logo-squircle">
                 <img id="adminSidebarLogoImg" src="logo.png"
-                    alt="S.M. Badminton Tourney 2" class="mark dyn-tourney-logo" />
+                    alt="S.M. Badminton Tourney 3" class="mark dyn-tourney-logo" />
             </div>
             <div class="brand-text">
                 <b id="adminSidebarBrandName" class="dyn-tourney-name">S.M. BADMINTON TOURNEY 2</b>
@@ -2765,8 +2766,8 @@
                         <div class="form-grid-2">
                             <div>
                                 <label>Tournament Name</label>
-                                <input type="text" id="cfg_tournament_name" value="S.M. Badminton Tourney 2"
-                                    placeholder="S.M. Badminton Tourney 2" required>
+                                <input type="text" id="cfg_tournament_name" value="S.M. Badminton Tourney 3"
+                                    placeholder="S.M. Badminton Tourney 3" required>
                             </div>
                             <div>
                                 <label>Tournament Subtitle</label>
@@ -2809,6 +2810,7 @@
                             <label>Tournament Registration Status (Dropdown)</label>
                             <select id="cfg_registration_status">
                                 <option value="OPEN">OPEN (Accepting Player Registrations)</option>
+                                <option value="WAITLIST">WAITLIST (Collect Waitlist Without Payment)</option>
                                 <option value="CLOSED">CLOSED (Block New Submissions)</option>
                             </select>
                             <input type="hidden" id="cfg_admin_pin" value="9903">
@@ -3104,7 +3106,7 @@
                                             <span style="font-size:11px; font-weight:700; color:#4ade80; text-transform:uppercase; letter-spacing:0.05em;" id="previewNotifApp">SP BADMINTON · NOW</span>
                                         </div>
                                         <div style="font-size:13.5px; font-weight:800; color:#fff; line-height:1.2; margin-bottom:3px;" id="previewNotifTitle">
-                                            S.P. Badminton Tourney 3
+                                            S.M. Badminton Tourney 3
                                         </div>
                                         <div style="font-size:12px; color:#cbd5e1; line-height:1.35;" id="previewNotifBody">
                                             Live Tournament Notification will be displayed here as you type.
@@ -3544,7 +3546,7 @@
             <!-- FOOTER -->
             <div
                 style="margin-top: 32px; font-size: 12px; color: #999; text-align: center; border-top: 1px solid var(--line); padding-top: 22px; letter-spacing: 0.02em;">
-                S.P. Badminton Tourney 3 · Admin Panel Control
+                S.M. Badminton Tourney 3 · Admin Panel Control
             </div>
 
         </div>
@@ -3683,7 +3685,7 @@
             currentSettings = res.settings || {};
             currentCategories = res.categories || [];
 
-            const tName = currentSettings.tournament_name || "S.M. Badminton Tourney 2";
+            const tName = currentSettings.tournament_name || "S.M. Badminton Tourney 3";
             const tLogo = currentSettings.logo_url || currentSettings.logoUrl || "/logo.png";
 
             if (document.getElementById('cfg_tournament_name')) document.getElementById('cfg_tournament_name').value = tName;
@@ -5286,7 +5288,7 @@
 
             const belowFee = (document.getElementById('cfg_cat_below35_fee') && document.getElementById('cfg_cat_below35_fee').value.trim()) || "500";
             const aboveFee = (document.getElementById('cfg_cat_above35_fee') && document.getElementById('cfg_cat_above35_fee').value.trim()) || "500";
-            const tName = (document.getElementById('cfg_tournament_name') && document.getElementById('cfg_tournament_name').value.trim()) || (currentSettings && currentSettings.tournament_name) || "S.M. Badminton Tourney 2";
+            const tName = (document.getElementById('cfg_tournament_name') && document.getElementById('cfg_tournament_name').value.trim()) || (currentSettings && currentSettings.tournament_name) || "S.M. Badminton Tourney 3";
             const tSub = (document.getElementById('cfg_tournament_subtitle') && document.getElementById('cfg_tournament_subtitle').value.trim()) || (currentSettings && currentSettings.tournament_subtitle) || "Men's Doubles · Knockout · Suryodaya Park";
             const tVenue = (document.getElementById('cfg_venue') && document.getElementById('cfg_venue').value.trim()) || (currentSettings && currentSettings.venue) || "Suryodaya Park Court";
             const tDates = (document.getElementById('cfg_dates') && document.getElementById('cfg_dates').value.trim()) || (currentSettings && currentSettings.dates) || "15–17 Jan 2027";
@@ -6053,7 +6055,7 @@
         }
 
         function updatePushPreview() {
-            const t = (document.getElementById('pushTitleInput') && document.getElementById('pushTitleInput').value.trim()) || 'S.M. Badminton Tourney 2';
+            const t = (document.getElementById('pushTitleInput') && document.getElementById('pushTitleInput').value.trim()) || 'S.M. Badminton Tourney 3';
             const m = (document.getElementById('pushMessageInput') && document.getElementById('pushMessageInput').value.trim()) || 'Live Tournament Notification will be displayed here as you type.';
             const u = (document.getElementById('pushUrlInput') && document.getElementById('pushUrlInput').value.trim()) || '/';
 
@@ -6126,7 +6128,7 @@
             const btn = document.getElementById('sendPushBtn');
             const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
 
-            const title = (document.getElementById('pushTitleInput') && document.getElementById('pushTitleInput').value.trim()) || 'S.M. Badminton Tourney 2';
+            const title = (document.getElementById('pushTitleInput') && document.getElementById('pushTitleInput').value.trim()) || 'S.M. Badminton Tourney 3';
             const message = (document.getElementById('pushMessageInput') && document.getElementById('pushMessageInput').value.trim()) || '';
             const url = (document.getElementById('pushUrlInput') && document.getElementById('pushUrlInput').value.trim()) || '/';
             const audienceRadio = document.querySelector('input[name="pushAudience"]:checked');
@@ -6205,7 +6207,7 @@
             }
 
             const title = (document.getElementById('pushTitleInput') && document.getElementById('pushTitleInput').value.trim()) || '🧪 Test Notification';
-            const message = (document.getElementById('pushMessageInput') && document.getElementById('pushMessageInput').value.trim()) || 'This is a live test notification from S.P. Badminton Tourney 3 Admin Desk.';
+            const message = (document.getElementById('pushMessageInput') && document.getElementById('pushMessageInput').value.trim()) || 'This is a live test notification from S.M. Badminton Tourney 3 Admin Desk.';
             const url = (document.getElementById('pushUrlInput') && document.getElementById('pushUrlInput').value.trim()) || '/admin';
 
             try {

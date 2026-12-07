@@ -1,31 +1,29 @@
 /**
- * S.P. Badminton Tourney 3 · Neon PostgreSQL Data Storage Engine
+ * S.M. Badminton Tourney 3 · Neon PostgreSQL Data Storage Engine
  * 100% Online Relational Database Storage — Zero Local File or Excel Dependencies.
  */
 const { query } = require('./postgres');
+const TOURNEY_CONFIG = require('../config');
 
 // Default initial fallbacks while initial sync completes
 const DEFAULT_SETTINGS = {
-  tournament_name: "S.M. Badminton Tourney 2",
-  tournament_subtitle: "Men's Doubles · Season 2",
-  venue: "Suryodaya Park Court",
-  dates: "15–17 Jan 2027",
+  tournament_name: TOURNEY_CONFIG.tournamentName,
+  tournament_subtitle: TOURNEY_CONFIG.subtitle,
+  venue: TOURNEY_CONFIG.venue,
+  dates: TOURNEY_CONFIG.dates,
   flash_message: "Registrations are OPEN! Limited team slots available.",
   flash_active: "NO",
   registration_status: "CLOSED",
   admin_pin: "9903",
-  upi_id: "blistedx@okhdfcbank",
-  upi_name: "S.P. Badminton Club",
-  upi_qr_url: "qr_code.png",
+  upi_id: TOURNEY_CONFIG.upi.id,
+  upi_name: TOURNEY_CONFIG.upi.name,
+  upi_qr_url: TOURNEY_CONFIG.upi.qrUrl,
   logo_url: "/logo.png",
-  entry_fee: "1000",
-  stat_categories: "02",
-  stat_players: "50+",
-  stat_days: "03",
-  categories: [
-    { name: "Below 35", status: "ACTIVE", fee: "1000", maxPairs: "32" },
-    { name: "Above 35", status: "ACTIVE", fee: "1000", maxPairs: "32" }
-  ]
+  entry_fee: TOURNEY_CONFIG.entryFee,
+  stat_categories: TOURNEY_CONFIG.statCategories,
+  stat_players: TOURNEY_CONFIG.statPlayers,
+  stat_days: TOURNEY_CONFIG.statDays,
+  categories: TOURNEY_CONFIG.categories.map(c => ({ ...c }))
 };
 
 const DEFAULT_LIVE_MATCH = {

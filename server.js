@@ -13,6 +13,7 @@ const { Server } = require('socket.io');
 const { initPostgres, query } = require('./config/postgres');
 const { setupScoreSocket } = require('./sockets/scoreSocket');
 const dataStore = require('./config/dataStore');
+const TOURNEY_CONFIG = require('./config');
 const emailService = require('./services/emailService');
 const pushNotificationService = require('./services/pushNotificationService');
 
@@ -130,7 +131,7 @@ async function generateUniqueRegId(p1Phone, p1Dob) {
     }
   }
 
-  const baseId = `SP3-${last2Phone}${last2Dob}`;
+  const baseId = `${TOURNEY_CONFIG.regIdPrefix}-${last2Phone}${last2Dob}`;
   let candidate = baseId;
   let suffixCode = 65;
 
@@ -182,41 +183,59 @@ async function handleActionBridge(req, res, next) {
       case 'getConfig':
       case 'getCategories':
       case 'getSettings': {
-        const flashActiveVal = (currentSettings.flash_active === 'YES' || currentSettings.flash_active === true) ? 'YES' : 'NO';
+        const regStatUpper = String(currentSettings.registration_status || 'OPEN').toUpperCase();
+        const rawFlashActive = (currentSettings.flash_active === 'YES' || currentSettings.flash_active === true) ? 'YES' : 'NO';
+        const rawFlashMsg = currentSettings.flash_message || "Registrations are OPEN! Limited team slots available.";
+        const flashSaysOpen = /registrations?\s+(are|is)\s+open/i.test(rawFlashMsg);
+        const flashActiveVal = (regStatUpper === 'CLOSED' && flashSaysOpen) ? 'NO' : rawFlashActive;
+
+        const allRegs = dataStore.getRegistrations();
+        const approvedRegs = allRegs.filter(r => ['APPROVED', 'CONFIRMED'].includes(String(r.status || '').toUpperCase()));
+        const below35Approved = approvedRegs.filter(r => String(r.category || r.categoryName || '').toLowerCase().includes('below')).length;
+        const above35Approved = approvedRegs.filter(r => String(r.category || r.categoryName || '').toLowerCase().includes('above')).length;
+        const baseCategories = currentSettings.categories || TOURNEY_CONFIG.categories;
+        const enrichedCategories = baseCategories.map(c => {
+          const nm = String(c.name || '').toLowerCase();
+          const cnt = nm.includes('below') ? below35Approved : (nm.includes('above') ? above35Approved : 0);
+          return { ...c, approvedCount: cnt };
+        });
+
         return res.json({
           success: true,
+          registrationStatus: regStatUpper.toLowerCase(),
+          categoryCounts: {
+            'Below 35': below35Approved,
+            'Above 35': above35Approved
+          },
           settings: {
-            tournament_name: currentSettings.tournament_name || "S.M. Badminton Tourney 2",
-            tournament_subtitle: currentSettings.tournament_subtitle || "Men's Doubles · Season 2",
-            venue: currentSettings.venue || "Suryodaya Park Court",
-            dates: currentSettings.dates || "15–17 Jan 2027",
-            flash_message: currentSettings.flash_message || "Registrations are OPEN! Limited team slots available.",
+            tournament_name: currentSettings.tournament_name || TOURNEY_CONFIG.tournamentName,
+            tournament_subtitle: currentSettings.tournament_subtitle || TOURNEY_CONFIG.subtitle,
+            venue: currentSettings.venue || TOURNEY_CONFIG.venue,
+            dates: currentSettings.dates || TOURNEY_CONFIG.dates,
+            flash_message: rawFlashMsg,
             flash_active: flashActiveVal,
-            registration_status: currentSettings.registration_status || "OPEN",
-            upi_id: currentSettings.upi_id || "blistedx@okhdfcbank",
-            upi_name: currentSettings.upi_name || "S.P. Badminton Club",
-            upi_qr_url: currentSettings.upi_qr_url || "qr_code.png",
+            registration_status: regStatUpper,
+            upi_id: currentSettings.upi_id || TOURNEY_CONFIG.upi.id,
+            upi_name: currentSettings.upi_name || TOURNEY_CONFIG.upi.name,
+            upi_qr_url: currentSettings.upi_qr_url || TOURNEY_CONFIG.upi.qrUrl,
             logo_url: currentSettings.logo_url || "/logo.png",
             logoUrl: currentSettings.logo_url || "/logo.png",
-            entry_fee: currentSettings.entry_fee || "500",
-            stat_categories: currentSettings.stat_categories || "02",
-            stat_players: currentSettings.stat_players || "50+",
-            stat_days: currentSettings.stat_days || "03"
+            entry_fee: currentSettings.entry_fee || TOURNEY_CONFIG.entryFee,
+            stat_categories: currentSettings.stat_categories || TOURNEY_CONFIG.statCategories,
+            stat_players: currentSettings.stat_players || TOURNEY_CONFIG.statPlayers,
+            stat_days: currentSettings.stat_days || TOURNEY_CONFIG.statDays
           },
-          categories: currentSettings.categories || [
-            { name: "Below 35", status: "ACTIVE", fee: "500", maxPairs: "32" },
-            { name: "Above 35", status: "ACTIVE", fee: "500", maxPairs: "32" }
-          ],
+          categories: enrichedCategories,
           config: {
-            tournamentName: currentSettings.tournament_name || "S.M. Badminton Tourney 2",
-            subtitle: currentSettings.tournament_subtitle || "Men's Doubles · Season 2",
-            dates: currentSettings.dates || "15–17 Jan 2027",
-            venue: currentSettings.venue || "Suryodaya Park Court",
-            flashAnnouncement: currentSettings.flash_message || "Registrations are OPEN! Limited team slots available.",
+            tournamentName: currentSettings.tournament_name || TOURNEY_CONFIG.tournamentName,
+            subtitle: currentSettings.tournament_subtitle || TOURNEY_CONFIG.subtitle,
+            dates: currentSettings.dates || TOURNEY_CONFIG.dates,
+            venue: currentSettings.venue || TOURNEY_CONFIG.venue,
+            flashAnnouncement: rawFlashMsg,
             flashActive: flashActiveVal === 'YES',
-            registrationStatus: currentSettings.registration_status || "OPEN",
+            registrationStatus: regStatUpper,
             logoUrl: currentSettings.logo_url || "/logo.png",
-            entryFee: currentSettings.entry_fee || "500"
+            entryFee: currentSettings.entry_fee || TOURNEY_CONFIG.entryFee
           }
         });
       }
@@ -1324,6 +1343,7 @@ async function processLegacyRegistration(body, res) {
     if (globalRegStatus === 'CLOSED') {
       return res.status(403).json({ success: false, error: 'Tournament registrations are currently CLOSED.' });
     }
+    const isWaitlistMode = globalRegStatus === 'WAITLIST' || body.isWaitlist === true || String(body.status || '').toUpperCase() === 'WAITLIST';
     const catsList = (curSettings && Array.isArray(curSettings.categories)) ? curSettings.categories : [];
     const catKey = category.toLowerCase().includes('below') ? 'below' : (category.toLowerCase().includes('above') ? 'above' : category.toLowerCase());
     const matchedCat = catsList.find(c => (c.name || '').toLowerCase().includes(catKey));
@@ -1383,12 +1403,12 @@ async function processLegacyRegistration(body, res) {
       p2Tshirt: body.p2Tshirt || body.player2Tshirt || '',
       player2Tshirt: body.p2Tshirt || body.player2Tshirt || '',
 
-      paymentAmount: Number(body.paymentAmount) || 1000,
-      paymentUtr: (body.paymentUtr || body.upiUtr || '').trim(),
-      upiUtr: (body.paymentUtr || body.upiUtr || '').trim(),
+      paymentAmount: isWaitlistMode ? 0 : (Number(body.paymentAmount) || Number(TOURNEY_CONFIG.entryFee) || 1000),
+      paymentUtr: isWaitlistMode ? 'WAITLIST' : (body.paymentUtr || body.upiUtr || '').trim(),
+      upiUtr: isWaitlistMode ? 'WAITLIST' : (body.paymentUtr || body.upiUtr || '').trim(),
       paymentScreenshotUrl,
       receiptUrl: paymentScreenshotUrl,
-      status: 'Pending',
+      status: isWaitlistMode ? 'WAITLIST' : 'Pending',
       createdAt: new Date().toISOString(),
       timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })
     };
@@ -1453,6 +1473,10 @@ app.get('/sw.js', (req, res) => {
   res.setHeader('Content-Type', 'application/javascript');
   res.setHeader('Service-Worker-Allowed', '/');
   res.sendFile(path.join(__dirname, 'sw.js'));
+});
+app.get('/config.js', (req, res) => {
+  res.setHeader('Content-Type', 'application/javascript');
+  res.sendFile(path.join(__dirname, 'config.js'));
 });
 app.get('/cookie-consent.js', (req, res) => {
   res.setHeader('Content-Type', 'application/javascript');

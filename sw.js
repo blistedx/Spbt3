@@ -1,8 +1,9 @@
-// S.P. Badminton Tourney 3 · Service Worker
-const CACHE_NAME = 'sp3-cache-v6';
+// S.M. Badminton Tourney 3 · Service Worker
+const CACHE_NAME = 'sp3-cache-v8';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
+  '/config.js',
   '/privacy.html',
   '/terms.html',
   '/404.html',
@@ -105,11 +106,11 @@ self.addEventListener('push', (event) => {
     try {
       data = event.data.json();
     } catch (e) {
-      data = { title: 'S.P. Badminton Tourney 3', body: event.data.text() };
+      data = { title: 'S.M. Badminton Tourney 3', body: event.data.text() };
     }
   }
 
-  const title = data.title || 'S.P. Badminton Tourney 3';
+  const title = data.title || 'S.M. Badminton Tourney 3';
   const origin = self.location.origin;
   const iconUrl = data.icon ? (data.icon.startsWith('http') ? data.icon : new URL(data.icon, origin).href) : new URL('/icon-192.png', origin).href;
   const badgeUrl = data.badge ? (data.badge.startsWith('http') ? data.badge : new URL(data.badge, origin).href) : new URL('/favicon-32x32.png', origin).href;

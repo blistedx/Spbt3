@@ -6,6 +6,7 @@
 require('dotenv').config();
 const webpush = require('web-push');
 const dataStore = require('../config/dataStore');
+const TOURNEY_CONFIG = require('../config');
 
 // Ensure VAPID keys from environment or generated fallback
 let vapidPublicKey = process.env.VAPID_PUBLIC_KEY;
@@ -50,7 +51,7 @@ const pushNotificationService = {
     const subs = dataStore.getPushSubscriptions(targetAudience);
 
     const payload = JSON.stringify({
-      title: title || 'S.P. Badminton Tourney 3',
+      title: title || TOURNEY_CONFIG.tournamentName,
       body: message || 'Live Tournament Update',
       icon: icon || '/logo.png',
       badge: badge || '/favicon-32x32.png',
@@ -100,7 +101,7 @@ const pushNotificationService = {
 
     const logEntry = {
       id: 'notif_' + Date.now(),
-      title: title || 'S.P. Badminton Tourney 3',
+      title: title || TOURNEY_CONFIG.tournamentName,
       message: message || '',
       audience: targetAudience,
       url: url || '/',

@@ -9,6 +9,7 @@ const Settings = require('../models/Settings');
 const dataStore = require('../config/dataStore');
 const { requireAdmin } = require('../middleware/auth');
 const emailService = require('../services/emailService');
+const TOURNEY_CONFIG = require('../config');
 
 // Ensure upload directory exists safely
 const uploadDir = process.env.VERCEL ? path.join('/tmp', 'uploads', 'receipts') : path.join(__dirname, '..', 'uploads', 'receipts');
@@ -72,7 +73,7 @@ async function generateUniqueRegId(p1Phone, p1Dob) {
     }
   }
 
-  const baseId = `SP3-${last2Phone}${last2Dob}`;
+  const baseId = `${TOURNEY_CONFIG.regIdPrefix}-${last2Phone}${last2Dob}`;
   let candidate = baseId;
   let suffixCode = 65; // 'A'
 

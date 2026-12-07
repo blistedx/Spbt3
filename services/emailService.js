@@ -1,3 +1,4 @@
+const TOURNEY_CONFIG = require('../config');
 const nodemailer = require('nodemailer');
 
 let cachedTransporter = null;
@@ -161,10 +162,10 @@ Suryodaya Park Badminton Club
 
     if (transporter) {
       const info = await transporter.sendMail({
-        from: `"S.P. Badminton Tourney 3" <${senderEmail}>`,
+        from: `"S.M. Badminton Tourney 3" <${senderEmail}>`,
         replyTo: senderEmail,
         to: toList.join(', '),
-        subject: `🏸 Registration Received: S.P. Badminton Tourney 3 [ID: ${regId}]`,
+        subject: `🏸 Registration Received: S.M. Badminton Tourney 3 [ID: ${regId}]`,
         text: textContent,
         html: htmlContent
       });
@@ -343,10 +344,10 @@ Access your official Match Pass: https://spbt3.vercel.app
 
     if (transporter) {
       const info = await transporter.sendMail({
-        from: `"S.P. Badminton Tourney 3" <${senderEmail}>`,
+        from: `"S.M. Badminton Tourney 3" <${senderEmail}>`,
         replyTo: senderEmail,
         to: toList.join(', '),
-        subject: `🎉 Registration APPROVED: S.P. Badminton Tourney 3 [Pass: ${regId}]`,
+        subject: `🎉 Registration APPROVED: S.M. Badminton Tourney 3 [Pass: ${regId}]`,
         text: textContent,
         html: htmlContent
       });
