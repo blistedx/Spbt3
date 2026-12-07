@@ -1844,8 +1844,13 @@
                 <div class="tv-match-meta" id="tvMatchMeta">
                     Court 1 · Below 35
                 </div>
-                <div class="tv-match-meta" id="tvSyncBadge" style="background:rgba(16, 185, 129, 0.15); border-color:#10b981; color:#34d399; font-size:11px; font-weight:700; letter-spacing:0.04em;">
+                <div class="tv-match-meta" id="tvSyncBadge"
+                    style="background:rgba(16, 185, 129, 0.15); border-color:#10b981; color:#34d399; font-size:11px; font-weight:700; letter-spacing:0.04em;">
                     ⚡ 0ms Live Sync
+                </div>
+                <div class="tv-match-meta" id="tvReconnectBadge"
+                    style="display:none; background:rgba(245, 158, 11, 0.18); border-color:#f59e0b; color:#fbbf24; font-size:11px; font-weight:700; letter-spacing:0.04em;">
+                    ⟳ Reconnecting...
                 </div>
             </div>
 
@@ -2120,7 +2125,7 @@
                         if (oldStored && oldStored.includes('script.google.com')) {
                             localStorage.removeItem('SP3_SCRIPT_URL');
                         }
-                    } catch (e) {}
+                    } catch (e) { }
                     if (typeof window !== "undefined" && window.location && window.location.protocol.startsWith("http")) {
                         return window.location.origin + '/exec';
                     }
@@ -2192,7 +2197,9 @@
                 durationMinutes: 0,
                 durationFormatted: '',
                 winner: '',
-                customMessage: ''
+                customMessage: '',
+                version: 0,
+                hasValidState: false
             };
 
             let confettiTriggered = false;
@@ -2334,6 +2341,7 @@
                 tvIntervalCard.classList.remove('critical-10s');
                 tvIntervalClock.classList.remove('critical-10s');
                 renderIntervalOverlay();
+                persistLastGoodTvState();
                 renderTV();
             };
 
@@ -2733,25 +2741,80 @@
             }, 250);
 
             function parseScoreToGames(scoreStr) {
-                if (!scoreStr) return [[0, 0], [0, 0], [0, 0]];
+                if (!scoreStr || typeof scoreStr !== 'string') return null;
                 try {
-                    const parts = scoreStr.toString().split('-');
+                    const parts = scoreStr.split('-');
                     if (parts.length === 2) {
-                        const s1 = parseInt(parts[0]) || 0;
-                        const s2 = parseInt(parts[1]) || 0;
-                        return [[s1, s2], [0, 0], [0, 0]];
+                        const s1 = parseInt(parts[0], 10);
+                        const s2 = parseInt(parts[1], 10);
+                        if (!Number.isNaN(s1) && !Number.isNaN(s2)) {
+                            return [[s1, s2], [0, 0], [0, 0]];
+                        }
                     }
-                } catch(e) {}
-                return [[0, 0], [0, 0], [0, 0]];
+                } catch (e) { }
+                return null;
+            }
+
+            function persistLastGoodTvState() {
+                try {
+                    localStorage.setItem('sp3_tv_last_good_state', JSON.stringify({
+                        p1Name: liveState.p1Name,
+                        p2Name: liveState.p2Name,
+                        category: liveState.category,
+                        matchId: liveState.matchId,
+                        targetPoints: liveState.targetPoints,
+                        games: liveState.games,
+                        currentGame: liveState.currentGame,
+                        setsWon: liveState.setsWon,
+                        server: liveState.server,
+                        isLive: liveState.isLive,
+                        isComplete: liveState.isComplete,
+                        status: liveState.status,
+                        durationMinutes: liveState.durationMinutes,
+                        durationFormatted: liveState.durationFormatted,
+                        winner: liveState.winner,
+                        customMessage: liveState.customMessage,
+                        version: liveState.version || 0,
+                        updatedAt: liveState.lastDataTimestamp || Date.now()
+                    }));
+                } catch (e) { }
             }
 
             // ─── BWF BREAK DETECTION & DATA APPLICATION ─────────────────
             function applyLiveMatchData(d) {
-                if (!d) return;
+                if (!d || typeof d !== 'object') return;
+                if (Object.keys(d).length === 0) return;
+
+                const isExplicitReset = d.explicitReset === true || d.actionType === 'RESET_MATCH' || d.actionType === 'NEW_MATCH';
+
+                // Never overwrite a valid displayed match with an empty/NO_LIVE_MATCH response
+                if (d.status === 'NO_LIVE_MATCH' && liveState.hasValidState && !isExplicitReset) {
+                    return;
+                }
+
+                // Require valid games array or parseable score string (never fall back to 0-0 on partial/empty packets)
+                const parsedGames = (d.games && Array.isArray(d.games) && d.games.length > 0 && Array.isArray(d.games[0]))
+                    ? d.games
+                    : parseScoreToGames(d.score);
+                if (!parsedGames && !d.customMessage) {
+                    return;
+                }
 
                 const incomingTs = typeof d.updatedAt === 'string' ? new Date(d.updatedAt).getTime() : (Number(d.updatedAt) || Number(d.ts) || 0);
+                const incomingVersion = (typeof d.version === 'number' && !Number.isNaN(d.version)) ? d.version : null;
+                const currentVersion = Number(liveState.version) || 0;
 
-                const incomingGames = (d.games && Array.isArray(d.games)) ? d.games : (d.score ? parseScoreToGames(d.score) : [[0, 0], [0, 0], [0, 0]]);
+                // Version guard: reject any packet with a lower version (unless explicit reset)
+                if (!isExplicitReset && incomingVersion !== null) {
+                    if (incomingVersion < currentVersion) {
+                        return;
+                    }
+                    if (incomingVersion === currentVersion && !isFirstPacket) {
+                        return;
+                    }
+                }
+
+                const incomingGames = parsedGames || liveState.games || [[0, 0], [0, 0], [0, 0]];
                 const incomingSets = (d.setsWon && Array.isArray(d.setsWon)) ? d.setsWon : [0, 0];
                 const incomingGame = (typeof d.currentGame === 'number') ? d.currentGame : 0;
                 const currSets = (liveState && liveState.setsWon) ? liveState.setsWon : [0, 0];
@@ -2770,26 +2833,26 @@
                 const curPts = (curGScore[0] || 0) + (curGScore[1] || 0);
                 const incPts = (incGScore[0] || 0) + (incGScore[1] || 0);
 
-                // Anti-stale packet check: reject any packet older than our latest timestamp
-                if (!isFirstPacket && incomingTs > 0 && liveState.lastDataTimestamp) {
+                // Timestamp guard for packets without version or older echoes
+                if (!isFirstPacket && !isExplicitReset && incomingTs > 0 && liveState.lastDataTimestamp) {
                     if (incomingTs < liveState.lastDataTimestamp) {
                         return;
                     }
-                    if (incomingTs === liveState.lastDataTimestamp) {
+                    if (incomingTs === liveState.lastDataTimestamp && incomingVersion === null) {
                         return;
                     }
                 }
 
-                // Fallback guard when incoming packet has no timestamp
-                const isExplicitAction = (incomingTs === 0 || !liveState.lastDataTimestamp || incomingTs >= liveState.lastDataTimestamp) &&
-                    (d.status === 'UPCOMING' || (d.status === 'LIVE' && incGScore[0] === 0 && incGScore[1] === 0));
-                const isScoreAdvancing = (incomingGame > checkG) || (incomingGame === checkG && incPts > curPts);
-
-                if (!isNewMatch && !isFirstPacket && !isExplicitAction && !isScoreAdvancing && liveState.games && incomingTs === 0) {
-                    if (incomingGame === checkG && incPts < curPts) {
-                        return;
-                    }
+                // Never reset a non-zero live score back to 0-0 unless explicitReset or strictly newer version
+                const hasNewerVersion = (incomingVersion !== null && incomingVersion > currentVersion);
+                if (!isFirstPacket && !isExplicitReset && !hasNewerVersion && curPts > 0 && incomingGame === 0 && incGScore[0] === 0 && incGScore[1] === 0) {
+                    return;
                 }
+
+                if (incomingVersion !== null) {
+                    liveState.version = incomingVersion;
+                }
+                liveState.hasValidState = true;
 
                 if (nameP1 && nameP1.trim().length > 0) liveState.p1Name = nameP1.trim();
                 if (nameP2 && nameP2.trim().length > 0) liveState.p2Name = nameP2.trim();
@@ -2998,6 +3061,7 @@
                     bwfTracking.lastProcessedGame = 0;
                 }
 
+                persistLastGoodTvState();
                 renderTV();
             }
 
@@ -3089,17 +3153,17 @@
                             });
 
                             tvMqttClients.push(client);
-                        } catch (err) {}
+                        } catch (err) { }
                     });
 
                     // Mobile screen wake-up / network switch listener
                     window.addEventListener('online', () => {
-                        tvMqttClients.forEach(c => { try { if (!c.connected) c.reconnect(); } catch(e){} });
+                        tvMqttClients.forEach(c => { try { if (!c.connected) c.reconnect(); } catch (e) { } });
                         fetchLiveScoreFromServer();
                     });
                     document.addEventListener('visibilitychange', () => {
                         if (document.visibilityState === 'visible') {
-                            tvMqttClients.forEach(c => { try { if (!c.connected) c.reconnect(); } catch(e){} });
+                            tvMqttClients.forEach(c => { try { if (!c.connected) c.reconnect(); } catch (e) { } });
                             fetchLiveScoreFromServer();
                         }
                     });
@@ -3118,7 +3182,7 @@
             const tvDeviceId = 'TV_' + (localStorage.getItem('sp3_tv_device_id') || (Math.random().toString(36).substring(2, 8) + '_' + (window.innerWidth || screen.width) + 'x' + (window.innerHeight || screen.height)));
             localStorage.setItem('sp3_tv_device_id', tvDeviceId);
 
-            const tvDeviceName = (function() {
+            const tvDeviceName = (function () {
                 const ua = navigator.userAgent;
                 if (/Smart-TV|Tizen|WebOS|Android TV|BRAVIA|NetCast|AppleTV/i.test(ua)) return 'Smart TV Broadcast';
                 if (/iPad|Tablet|Android/i.test(ua) && !/Mobile/i.test(ua)) return 'Tablet Display';
@@ -3142,7 +3206,7 @@
                     tvMqttClients.forEach(c => {
                         try {
                             if (c.connected) c.publish(TV_PRESENCE_TOPIC, jsonStr, { qos: 0, retain: false });
-                        } catch(e) {}
+                        } catch (e) { }
                     });
                 }
 
@@ -3159,8 +3223,8 @@
                             status: payload.status
                         }),
                         keepalive: true
-                    }).catch(() => {});
-                } catch(e) {}
+                    }).catch(() => { });
+                } catch (e) { }
             }
 
             // Start heartbeat interval (every 4.5 seconds)
@@ -3216,7 +3280,7 @@
                         if (data) processRawUpdate(data);
                     });
                 }
-            } catch (e) {}
+            } catch (e) { }
 
             // ─── SCREEN WAKE LOCK API (KEEPS TV SCREEN AWAKE) ───────────
             async function requestTvScreenWakeLock() {
@@ -3232,13 +3296,19 @@
                             }
                         });
                     }
-                } catch (e) {}
+                } catch (e) { }
             }
             requestTvScreenWakeLock();
 
             // ─── SERVER REST API SYNC (FALLBACK / CROSS-DEVICE) ─────────
             const isGAS = false;
             let isFetchingServer = false;
+            let consecutiveFetchErrors = 0;
+
+            function setTvReconnectIndicator(show) {
+                const el = document.getElementById('tvReconnectBadge');
+                if (el) el.style.display = show ? 'inline-flex' : 'none';
+            }
 
             function fetchLiveScoreFromServer() {
                 if (isFetchingServer) return;
@@ -3251,25 +3321,34 @@
 
                 const controller = (window.AbortController) ? new AbortController() : null;
                 const timeoutId = controller ? setTimeout(() => {
-                    try { controller.abort(); } catch (e) {}
+                    try { controller.abort(); } catch (e) { }
                     isFetchingServer = false;
+                    consecutiveFetchErrors++;
+                    if (consecutiveFetchErrors >= 2) setTvReconnectIndicator(true);
                 }, 1800) : null;
 
                 fetch(CONFIG.SCRIPT_URL + "?action=getLiveMatch&_=" + Date.now(), {
                     cache: 'no-store',
                     signal: controller ? controller.signal : undefined
                 })
-                    .then(r => r.json())
+                    .then(r => {
+                        if (!r.ok) throw new Error('HTTP ' + r.status);
+                        return r.json();
+                    })
                     .then(res => {
                         if (timeoutId) clearTimeout(timeoutId);
                         isFetchingServer = false;
-                        if (res && res.success && res.liveMatch) {
+                        consecutiveFetchErrors = 0;
+                        setTvReconnectIndicator(false);
+                        if (res && res.success && res.liveMatch && typeof res.liveMatch === 'object') {
                             applyLiveMatchData(res.liveMatch);
                         }
                     })
                     .catch(() => {
                         if (timeoutId) clearTimeout(timeoutId);
                         isFetchingServer = false;
+                        consecutiveFetchErrors++;
+                        if (consecutiveFetchErrors >= 2) setTvReconnectIndicator(true);
                     });
             }
 
@@ -3361,8 +3440,13 @@
             }, CONFIG.REFRESH_INTERVAL_MS);
 
             // ─── INIT ────────────────────────────────────────────────────
-            // Read any existing local data immediately
+            // Restore last known good TV state immediately on refresh so score never flashes 0-0
             try {
+                const cachedTvRaw = localStorage.getItem('sp3_tv_last_good_state');
+                if (cachedTvRaw) {
+                    const cachedTv = JSON.parse(cachedTvRaw);
+                    if (cachedTv) processRawUpdate(cachedTv);
+                }
                 const initRaw = localStorage.getItem('sp3_tourney_live_data');
                 if (initRaw) {
                     const initParsed = JSON.parse(initRaw);

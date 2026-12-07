@@ -45,6 +45,7 @@ const DEFAULT_LIVE_MATCH = {
   setsWon: [0, 0],
   interval: { active: false, secondsLeft: 0, intervalTakenForGame: [false, false, false] },
   rallyLog: [],
+  version: 0,
   updatedAt: Date.now()
 };
 
@@ -669,6 +670,7 @@ const dataStore = {
           interval: typeof l.interval === 'string' ? JSON.parse(l.interval) : (l.interval || { active: false, secondsLeft: 0, intervalTakenForGame: [false, false, false] }),
           rallyLog: typeof l.rally_log === 'string' ? JSON.parse(l.rally_log) : (l.rally_log || []),
           customMessage: l.custom_message || '',
+          version: Number(l.version) || Number(liveMatchCache.version) || 1,
           updatedAt: dbTs || Date.now()
         };
       }
@@ -676,28 +678,46 @@ const dataStore = {
     return { ...liveMatchCache };
   },
   async saveLiveMatch(payload) {
+    if (!payload || typeof payload !== 'object') {
+      return { __rejected: true, reason: 'invalid_payload', liveMatch: { ...liveMatchCache } };
+    }
+    const isExplicitReset = payload.explicitReset === true || payload.actionType === 'RESET_MATCH' || payload.actionType === 'NEW_MATCH';
+    const currentVersion = Number(liveMatchCache.version) || 0;
+    const incomingVersion = (typeof payload.version === 'number' && !Number.isNaN(payload.version)) ? payload.version : null;
+
+    if (!isExplicitReset && incomingVersion !== null && incomingVersion < currentVersion) {
+      return { __rejected: true, reason: 'stale_version', liveMatch: { ...liveMatchCache } };
+    }
+
+    const hasIncomingGames = Array.isArray(payload.games) && payload.games.length > 0;
+    const safeGames = hasIncomingGames
+      ? payload.games
+      : (isExplicitReset ? [[0, 0], [0, 0], [0, 0]] : (liveMatchCache.games || [[0, 0], [0, 0], [0, 0]]));
+
     const isLive = payload.status === 'LIVE' || payload.status === 'IN PROGRESS' || (payload.isLive === true);
     const isComplete = payload.status === 'COMPLETED' || (payload.status !== 'UPCOMING' && payload.status !== 'NO_LIVE_MATCH' && !isLive && payload.isComplete === true);
     const nowMs = Date.now();
-    const clientTs = typeof payload.updatedAt === 'string' ? new Date(payload.updatedAt).getTime() : (Number(payload.updatedAt) || Number(payload.ts) || 0);
-    const finalTs = clientTs > 0 ? clientTs : nowMs;
+    const nextVersion = currentVersion + 1;
 
     liveMatchCache = {
       ...liveMatchCache,
       ...payload,
+      games: safeGames,
       isLive,
       isComplete,
-      updatedAt: finalTs
+      version: nextVersion,
+      updatedAt: nowMs
     };
 
     try {
+      await query("ALTER TABLE live_match ADD COLUMN IF NOT EXISTS version INTEGER DEFAULT 1").catch(() => {});
       await query(`
         INSERT INTO live_match (
           court_id, match_id, category, p1_name, p2_name, target_points, score, status,
-          is_live, is_complete, server, current_game, games, sets_won, interval, rally_log, custom_message, updated_at
+          is_live, is_complete, server, current_game, games, sets_won, interval, rally_log, custom_message, version, updated_at
         ) VALUES (
           'Court 1', $1, $2, $3, $4, $5, $6, $7,
-          $8, $9, $10, $11, $12, $13, $14, $15, $16, NOW()
+          $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, NOW()
         )
         ON CONFLICT (court_id) DO UPDATE SET
           match_id = EXCLUDED.match_id,
@@ -716,6 +736,7 @@ const dataStore = {
           interval = EXCLUDED.interval,
           rally_log = EXCLUDED.rally_log,
           custom_message = EXCLUDED.custom_message,
+          version = EXCLUDED.version,
           updated_at = NOW()
       `, [
         liveMatchCache.matchId || '',
@@ -733,7 +754,8 @@ const dataStore = {
         JSON.stringify(liveMatchCache.setsWon || [0, 0]),
         JSON.stringify(liveMatchCache.interval || {}),
         JSON.stringify(liveMatchCache.rallyLog || []),
-        liveMatchCache.customMessage || ''
+        liveMatchCache.customMessage || '',
+        nextVersion
       ]);
     } catch (e) {
       console.error('[PostgreSQL] saveLiveMatch error:', e.message);

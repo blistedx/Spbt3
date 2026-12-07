@@ -893,14 +893,18 @@ async function handleActionBridge(req, res, next) {
       case 'updateLiveMatch': {
         const payload = req.body.match || req.body.payload || req.body;
         if (payload) {
-          const nowMs = Date.now();
-          const clientTs = typeof payload.updatedAt === 'string' ? new Date(payload.updatedAt).getTime() : (Number(payload.updatedAt) || Number(payload.ts) || 0);
-          const finalTs = clientTs > 0 ? clientTs : nowMs;
-          const updatedLive = await dataStore.saveLiveMatch({
-            ...payload,
-            updatedAt: finalTs,
-            ts: finalTs
-          });
+          if (payload.actionType === 'HEARTBEAT' || payload.actionType === 'PASSIVE_SYNC') {
+            return res.status(400).json({ success: false, error: 'Passive writes are not permitted.', liveMatch: globalLiveMatchState || dataStore.getLiveMatch() });
+          }
+          const updatedLive = await dataStore.saveLiveMatch(payload);
+          if (updatedLive && updatedLive.__rejected) {
+            return res.status(409).json({
+              success: false,
+              stale: true,
+              error: 'Rejected stale or invalid score update',
+              liveMatch: updatedLive.liveMatch
+            });
+          }
           globalLiveMatchState = updatedLive;
 
           const mid = updatedLive.matchId || 'Court 1';

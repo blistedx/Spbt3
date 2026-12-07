@@ -1940,18 +1940,12 @@
                             scorerSocket.emit('join_court', 1);
                             scorerSocket.emit('request_live_state');
                             updateRealtimeBadge(true);
-                            if (typeof state !== 'undefined' && state.isLive && state.rallyLog && state.rallyLog.length > 0) {
-                                if (typeof broadcastLiveState === 'function') broadcastLiveState();
-                            }
                         });
 
                         scorerSocket.on('reconnect', function () {
                             scorerSocket.emit('join_court', 1);
                             scorerSocket.emit('request_live_state');
                             updateRealtimeBadge(true);
-                            if (typeof state !== 'undefined' && state.isLive && state.rallyLog && state.rallyLog.length > 0) {
-                                if (typeof broadcastLiveState === 'function') broadcastLiveState();
-                            }
                         });
 
                         scorerSocket.on('disconnect', function () {
@@ -2006,7 +2000,7 @@
                             }
                             if (document.visibilityState === 'visible') {
                                 if (scorerSocket && !scorerSocket.connected) scorerSocket.connect();
-                                if (typeof broadcastLiveState === 'function') broadcastLiveState();
+                                if (typeof loadLiveMatchFromSheet === 'function') loadLiveMatchFromSheet();
                             }
                         });
                     }
@@ -2147,7 +2141,15 @@
                 if (localHasLiveProgress && serverTs > 0 && serverTs < localTs) {
                     return;
                 }
-                if (serverTs > 0 && state.lastSyncedUpdatedAt && serverTs <= state.lastSyncedUpdatedAt) {
+                const incomingVersion = (typeof m.version === 'number') ? m.version : null;
+                const localVersion = (typeof state.version === 'number') ? state.version : 0;
+                if (incomingVersion !== null && incomingVersion < localVersion && !m.explicitReset) {
+                    return;
+                }
+                if (incomingVersion !== null) {
+                    state.version = incomingVersion;
+                }
+                if (serverTs > 0 && state.lastSyncedUpdatedAt && serverTs <= state.lastSyncedUpdatedAt && incomingVersion === null) {
                     return;
                 }
                 state.lastSyncedUpdatedAt = serverTs || now;
@@ -2531,7 +2533,6 @@
                                 updateRealtimeBadge(true);
                                 client.subscribe('sp3_tournament_live_2026/presence/tv', { qos: 0 });
                                 client.subscribe('sp3_tournament_live_2026/scores', { qos: 0 });
-                                broadcastMqttPayload();
                             });
                             client.on('message', (topic, msgBuffer) => {
                                 if (topic.includes('presence/tv')) {
@@ -2555,15 +2556,15 @@
                         } catch (err) {}
                     });
 
-                    // Mobile screen wake-up / network switch listener
+                    // Mobile screen wake-up / network switch listener (read-only sync, never overwrite server with stale 0-0)
                     window.addEventListener('online', () => {
                         scorerClients.forEach(c => { try { if (!c.connected) c.reconnect(); } catch(e){} });
-                        if (typeof broadcastLiveState === 'function') broadcastLiveState();
+                        if (typeof loadLiveMatchFromSheet === 'function') loadLiveMatchFromSheet();
                     });
                     document.addEventListener('visibilitychange', () => {
                         if (document.visibilityState === 'visible') {
                             scorerClients.forEach(c => { try { if (!c.connected) c.reconnect(); } catch(e){} });
-                            if (typeof broadcastLiveState === 'function') broadcastLiveState();
+                            if (typeof loadLiveMatchFromSheet === 'function') loadLiveMatchFromSheet();
                         }
                     });
                 } catch (e) { }
@@ -2734,7 +2735,8 @@
                 input.focus();
             };
 
-            function getMatchPayload(status) {
+            function getMatchPayload(status, opts) {
+                const options = opts || {};
                 const mid = state.selectedMatchId || state.matchId || 'Court 1';
                 const setsArr = [];
                 for (let i = 0; i <= state.currentGame; i++) {
@@ -2782,6 +2784,9 @@
                     durationFormatted: state.durationFormatted || currentDurationFormatted,
                     winner: winnerName,
                     customMessage: state.customMessage || '',
+                    version: Number(state.version) || 0,
+                    actionType: options.actionType || 'EXPLICIT_UPDATE',
+                    explicitReset: !!options.explicitReset,
                     updatedAt: nowTs
                 };
             }
@@ -2810,9 +2815,16 @@
                 .then(r => r.json())
                 .then(res => {
                     if (res && res.success) {
+                        if (res.liveMatch && typeof res.liveMatch.version === 'number') {
+                            state.version = res.liveMatch.version;
+                        }
                         if (lastPendingPayload && lastPendingPayload.updatedAt === payloadTs) {
                             if (syncRetryTimer) { clearTimeout(syncRetryTimer); syncRetryTimer = null; }
                         }
+                    } else if (res && res.stale && res.liveMatch) {
+                        if (syncRetryTimer) { clearTimeout(syncRetryTimer); syncRetryTimer = null; }
+                        lastPendingPayload = null;
+                        applyScorerIncomingState(res.liveMatch);
                     } else {
                         scheduleHttpRetry();
                     }
@@ -2830,8 +2842,8 @@
                 }, 350);
             }
 
-            function syncMatchScoreToSheet(status) {
-                const payload = getMatchPayload(status);
+            function syncMatchScoreToSheet(status, opts) {
+                const payload = getMatchPayload(status, opts);
                 const nowTs = payload.updatedAt;
                 lastPendingPayload = payload;
 
@@ -2862,17 +2874,18 @@
                 flushHttpSync();
             }
 
-            // ─── BROADCAST STATE TO TV & MAIN SITE ───
-            function broadcastLiveState() {
-                syncMatchScoreToSheet(state.isComplete ? 'COMPLETED' : (state.interval && state.interval.active ? 'INTERVAL' : (state.isLive ? 'LIVE' : 'UPCOMING')));
+            // ─── BROADCAST STATE TO TV & MAIN SITE (EXPLICIT ACTIONS ONLY) ───
+            function broadcastLiveState(opts) {
+                syncMatchScoreToSheet(state.isComplete ? 'COMPLETED' : (state.interval && state.interval.active ? 'INTERVAL' : (state.isLive ? 'LIVE' : 'UPCOMING')), opts);
             }
 
             if (window.BroadcastChannel) {
                 try {
                     const bc = new BroadcastChannel('sp3_tourney_live');
                     bc.onmessage = function (ev) {
-                        if (ev.data && ev.data.type === 'REQUEST_LIVE_STATE') {
-                            broadcastLiveState();
+                        // Do not re-broadcast on passive REQUEST_LIVE_STATE; TV reads server/cache directly
+                        if (ev.data && ev.data.type === 'SCORE_UPDATE' && ev.data.data) {
+                            applyScorerIncomingState(ev.data.data);
                         }
                     };
                 } catch (e) { }
@@ -3579,9 +3592,7 @@
                 updateUI();
                 logEmpty.style.display = 'block';
                 logEntries.innerHTML = '';
-                syncMatchScoreToSheet('UPCOMING');
-                if (typeof flushHttpSync === 'function') flushHttpSync();
-                broadcastLiveState();
+                syncMatchScoreToSheet('UPCOMING', { actionType: 'RESET_MATCH', explicitReset: true });
             }
 
             function toggleMatch() {
@@ -3711,9 +3722,7 @@
                 logEmpty.style.display = 'block';
                 logEntries.innerHTML = '';
                 updateUI();
-                syncMatchScoreToSheet('UPCOMING');
-                if (typeof flushHttpSync === 'function') flushHttpSync();
-                broadcastLiveState();
+                syncMatchScoreToSheet('UPCOMING', { actionType: 'RESET_MATCH', explicitReset: true });
             }
 
             function manualEndMatch() {
@@ -3812,6 +3821,9 @@
                         .catch(() => { });
                 }
             }
+
+            // Load authoritative state from server immediately on open
+            loadLiveMatchFromSheet();
 
             // Fallback Sync Polling across scorer devices (Socket.io + MQTT handle real-time)
             setInterval(() => {
