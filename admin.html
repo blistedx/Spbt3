@@ -2984,15 +2984,15 @@
                             </div>
                             <div>
                                 <label>Payee Name</label>
-                                <input type="text" id="cfg_upi_name" value="S.P. Badminton Club"
-                                    placeholder="S.P. Badminton Club">
+                                <input type="text" id="cfg_upi_name" value="Hemant Kalra"
+                                    placeholder="Hemant Kalra">
                             </div>
                         </div>
 
                         <!-- DIRECT QR CODE UPLOAD & DRIVE SYNC -->
                         <div class="admin-qr-card">
                             <div class="admin-qr-preview-box">
-                                <img id="cfg_qr_preview_img" src="qr_code.png" alt="Tournament UPI QR Preview">
+                                <img id="cfg_qr_preview_img" src="/qr_code.png?v=2" alt="Tournament UPI QR Preview">
                             </div>
                             <div class="admin-qr-details">
                                 <div style="font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">
@@ -4002,7 +4002,7 @@
             if (document.getElementById('cfg_flash_active')) document.getElementById('cfg_flash_active').value = currentSettings.flash_active || "YES";
             if (document.getElementById('cfg_registration_status')) document.getElementById('cfg_registration_status').value = currentSettings.registration_status || "OPEN";
             if (document.getElementById('cfg_admin_pin')) document.getElementById('cfg_admin_pin').value = currentSettings.admin_pin || "9903";
-            if (document.getElementById('cfg_upi_id')) document.getElementById('cfg_upi_id').value = currentSettings.upi_id || "hemantkalra2006-2@okhdfcbank";
+            if (document.getElementById('cfg_upi_id')) document.getElementById('cfg_upi_id').value = (currentSettings.upi_id && currentSettings.upi_id !== 'blistedx@okhdfcbank') ? currentSettings.upi_id : "hemantkalra2006-2@okhdfcbank";
             if (document.getElementById('cfg_upi_name')) document.getElementById('cfg_upi_name').value = currentSettings.upi_name || "S.P. Badminton Club";
             if (document.getElementById('cfg_upi_qr_url')) document.getElementById('cfg_upi_qr_url').value = currentSettings.upi_qr_url || "";
             if (document.getElementById('cfg_qr_preview_img')) document.getElementById('cfg_qr_preview_img').src = resolveQrImageUrl(currentSettings.upi_qr_url, currentSettings.upi_id, currentSettings.upi_name, currentSettings.entry_fee || '1000');
@@ -5604,7 +5604,7 @@
             const tDates = (document.getElementById('cfg_dates') && document.getElementById('cfg_dates').value.trim()) || (currentSettings && currentSettings.dates) || "15–17 Jan 2027";
             const tFlashMsg = (document.getElementById('cfg_flash_message') && document.getElementById('cfg_flash_message').value.trim()) || (currentSettings && currentSettings.flash_message) || "Registrations are OPEN! Limited team slots available.";
             const tUpiId = (document.getElementById('cfg_upi_id') && document.getElementById('cfg_upi_id').value.trim()) || (currentSettings && currentSettings.upi_id) || "hemantkalra2006-2@okhdfcbank";
-            const tUpiName = (document.getElementById('cfg_upi_name') && document.getElementById('cfg_upi_name').value.trim()) || (currentSettings && currentSettings.upi_name) || "S.P. Badminton Club";
+            const tUpiName = (document.getElementById('cfg_upi_name') && document.getElementById('cfg_upi_name').value.trim()) || (currentSettings && currentSettings.upi_name) || "Hemant Kalra";
             const tUpiQrUrl = (document.getElementById('cfg_upi_qr_url') && document.getElementById('cfg_upi_qr_url').value.trim()) || (currentSettings && currentSettings.upi_qr_url) || "qr_code.png";
             const tLogoUrl = (document.getElementById('cfg_logo_url') && document.getElementById('cfg_logo_url').value.trim()) || (currentSettings && (currentSettings.logo_url || currentSettings.logoUrl)) || "/logo.png";
             const newAdminPin = (document.getElementById('cfg_admin_pin') && document.getElementById('cfg_admin_pin').value.trim()) || adminPin || "9903";

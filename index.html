@@ -7826,9 +7826,9 @@
 
               <!-- OFFICIAL PHONEPE / UPI QR CODE CARD (DYNAMIC BASED ON REGISTRATION STATUS) -->
               <div class="payment-qr-card" id="regQrCard" style="display:none;">
-                <div class="qr-img-wrapper">
-                  <img src="/qr_code.png" id="officialUpiQrImg" alt="Official Tournament UPI QR" class="qr-img">
-                  <div class="qr-brand-badge">PhonePe · GPay · Paytm · UPI</div>
+                <div class="qr-img-wrapper" onclick="openQrZoomModal()" title="Click to zoom QR code full screen" style="cursor:zoom-in;">
+                  <img src="/qr_code.png?v=2" id="officialUpiQrImg" alt="Official Tournament UPI QR" class="qr-img">
+                  <div class="qr-brand-badge" style="color:var(--court-deep); font-weight:800;">🔍 Tap QR to Zoom</div>
                 </div>
                 <div class="payment-qr-info">
                   <div class="payee-tag">OFFICIAL TOURNAMENT ACCOUNT</div>
@@ -7905,6 +7905,23 @@
           </div>
         </form>
       </div>
+    </div>
+  </div>
+
+  <!-- ================= FULL-SCREEN QR ZOOM MODAL ================= -->
+  <div id="qrZoomModal" onclick="if(event.target===this) closeQrZoomModal()" style="display:none; position:fixed; inset:0; z-index:100060; background:rgba(0,0,0,0.9); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#ffffff; color:#0f172a; border-radius:20px; padding:20px; max-width:440px; width:100%; text-align:center; position:relative; box-shadow:0 24px 60px rgba(0,0,0,0.5);">
+      <button type="button" onclick="closeQrZoomModal()" aria-label="Close QR Zoom" style="position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-size:18px; font-weight:800; cursor:pointer;">&times;</button>
+      <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#15803d; margin-bottom:4px;">SCAN &amp; PAY WITH ANY UPI APP</div>
+      <div id="zoomPayeeName" style="font-size:18px; font-weight:900; color:#0f172a; margin-bottom:12px;">HEMANT KALRA</div>
+      <div style="background:#ffffff; border:2px solid #e2e8f0; border-radius:16px; padding:12px; display:inline-block;">
+        <img id="zoomQrImg" src="/qr_code.png?v=2" alt="Zoomed UPI QR Code" style="width:min(76vw, 340px); height:min(76vw, 340px); object-fit:contain; display:block;">
+      </div>
+      <div style="margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <span id="zoomUpiId" style="font-family:'Space Mono',monospace; font-size:13px; font-weight:700; background:#f1f5f9; padding:7px 12px; border-radius:8px; color:#0f172a;">hemantkalra2006-2@okhdfcbank</span>
+        <button type="button" onclick="copyUpiId()" class="btn-copy-upi" style="padding:7px 12px; font-size:12px;">Copy UPI</button>
+      </div>
+      <div id="zoomEntryFee" style="margin-top:8px; font-size:13px; font-weight:700; color:#475569;">Entry Fee: ₹1000 / Team</div>
     </div>
   </div>
 
@@ -8433,8 +8450,8 @@
           flash_active: "NO",
           registration_status: "CLOSED",
           upi_id: "hemantkalra2006-2@okhdfcbank",
-          upi_name: "S.P. Badminton Club",
-          upi_qr_url: "qr_code.png",
+          upi_name: "Hemant Kalra",
+          upi_qr_url: "/qr_code.png?v=2",
           stat_categories: "02",
           stat_players: "50+",
           stat_days: "03"
@@ -8632,21 +8649,18 @@
       }
 
       // 2. Dynamic UPI & Official Payment QR Code
-      const currentUpiId = settings.upi_id || "hemantkalra2006-2@okhdfcbank";
-      const currentUpiName = settings.upi_name || "S.P. Badminton Club";
+      const rawUpiId = (settings.upi_id && settings.upi_id !== 'blistedx@okhdfcbank') ? settings.upi_id : "hemantkalra2006-2@okhdfcbank";
+      const rawUpiName = (settings.upi_name && !['S.P. Badminton Club', 'ABHISHEK SHUKLA'].includes(settings.upi_name)) ? settings.upi_name : "Hemant Kalra";
+      const rawQrUrl = (settings.upi_qr_url && settings.upi_qr_url !== 'qr_code.png' && settings.upi_qr_url !== '/qr_code.png') ? settings.upi_qr_url : "/qr_code.png?v=2";
       const primeFee = (categories && categories.length > 0 && categories[0].fee) ? categories[0].fee : (settings.entry_fee || "1000");
 
-      if (settings.upi_id) {
-        const upiEl = document.getElementById('displayUpiId');
-        if (upiEl) upiEl.innerText = settings.upi_id;
-      }
-      if (settings.upi_name) {
-        const nameEl = document.getElementById('displayPayeeName');
-        if (nameEl) nameEl.innerText = settings.upi_name;
-      }
+      const upiEl = document.getElementById('displayUpiId');
+      if (upiEl) upiEl.innerText = rawUpiId;
+      const nameEl = document.getElementById('displayPayeeName');
+      if (nameEl) nameEl.innerText = rawUpiName.toUpperCase();
       const qrImg = document.getElementById('officialUpiQrImg');
       if (qrImg) {
-        qrImg.src = resolveQrImageUrl(settings.upi_qr_url, currentUpiId, currentUpiName, primeFee);
+        qrImg.src = resolveQrImageUrl(rawQrUrl, rawUpiId, rawUpiName, primeFee);
       }
 
       // Dynamic Registration Modal Fee
@@ -9963,6 +9977,29 @@
         btn.disabled = false;
         btn.innerText = "Enable Alerts";
       }
+    }
+
+    function openQrZoomModal() {
+      const m = document.getElementById('qrZoomModal');
+      if (!m) return;
+      const srcImg = document.getElementById('officialUpiQrImg');
+      const zoomImg = document.getElementById('zoomQrImg');
+      if (srcImg && zoomImg) zoomImg.src = srcImg.src || '/qr_code.png?v=2';
+      const pName = document.getElementById('displayPayeeName')?.innerText || 'HEMANT KALRA';
+      const uId = document.getElementById('displayUpiId')?.innerText || 'hemantkalra2006-2@okhdfcbank';
+      const feeTxt = document.getElementById('displayEntryFee')?.innerText || '₹1000 / Team';
+      const zn = document.getElementById('zoomPayeeName');
+      const zu = document.getElementById('zoomUpiId');
+      const zf = document.getElementById('zoomEntryFee');
+      if (zn) zn.innerText = pName;
+      if (zu) zu.innerText = uId;
+      if (zf) zf.innerText = 'Entry Fee: ' + feeTxt;
+      m.style.display = 'flex';
+    }
+
+    function closeQrZoomModal() {
+      const m = document.getElementById('qrZoomModal');
+      if (m) m.style.display = 'none';
     }
 
     function copyUpiId() {

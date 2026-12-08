@@ -47,7 +47,7 @@
     upi: {
       id: 'hemantkalra2006-2@okhdfcbank',
       name: 'Hemant Kalra',
-      qrUrl: 'qr_code.png'
+      qrUrl: '/qr_code.png?v=2'
     }
   };
 });
