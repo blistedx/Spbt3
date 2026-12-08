@@ -6373,8 +6373,8 @@
         hideCenterLiveCard();
       }
 
-      // Parallel immediate fetch
-      fetch('/api/matches/live?_=' + Date.now(), { cache: 'no-store' })
+      // Parallel immediate fetch (same source as Live TV)
+      fetch('/exec?action=getLiveMatch&_=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (res) {
           const lm = (res && res.success && res.liveMatch) ? res.liveMatch : null;
@@ -6633,7 +6633,7 @@
         <div class="eyebrow"><span class="dot"></span> COURT TIME-TABLE &amp; FIXTURES</div>
         <h2 class="sec-heading">DAILY MATCH<br>SCHEDULE</h2>
         <p class="sec-subtext">
-          Follow scheduled match slots across Court 1 and Court 2. Filter by tournament day or category to track your
+          Follow scheduled match slots on Court 1 at Suryodaya Park. Filter by tournament day or category to track your
           match timings.
         </p>
       </div>
@@ -7697,7 +7697,7 @@
                 <span style="font-size:12px; color:var(--court-deep); background:rgba(30,122,69,0.1); border:1px solid rgba(30,122,69,0.25); padding:4px 10px; border-radius:6px; font-weight:700; white-space:nowrap;">📋 View &amp; Accept &rarr;</span>
               </div>
 
-              <button type="submit" class="btn solid" id="submitBtn" disabled
+              <button type="submit" class="btn solid" id="submitBtn"
                 style="width:100%; justify-content:center; margin-top:6px; padding:13px 20px; font-size:15px;">
                 COMPLETE PAIR REGISTRATION &rarr;
               </button>
@@ -7989,7 +7989,7 @@
     })();
 
     const isGAS = false;
-    let isAgeValid = false;
+    let isAgeValid = true;
     let isDuplicateFound = false;
 
     // Detailed Real Age calculation helper (Years, Months, Days) as of Cutoff: 1 Jan 2027
@@ -9818,7 +9818,7 @@
 
       const handleSuccess = function (res) {
         btn.disabled = false;
-        btn.innerHTML = "Submit Registration &rarr;";
+        btn.innerHTML = "COMPLETE PAIR REGISTRATION &rarr;";
         if (res && res.success) {
           const regId = res.regId || (res.registration && res.registration.regId) || generateCustomRegId(data.player1Phone, data.player1Dob);
           const p1 = data.player1Name || "Player 1";
@@ -9859,7 +9859,7 @@
 
       const handleFailure = function (err) {
         btn.disabled = false;
-        btn.innerHTML = "Submit Registration &rarr;";
+        btn.innerHTML = "COMPLETE PAIR REGISTRATION &rarr;";
         alert("Submission Error: " + err);
       };
 
@@ -10071,6 +10071,9 @@
         renderBracketTree();
         if (typeof updateLiveNavbarStatus === 'function') {
           updateLiveNavbarStatus();
+        }
+        if (typeof window._refreshLiveBanner === 'function') {
+          window._refreshLiveBanner();
         }
       };
 
@@ -10397,11 +10400,43 @@
       }
       window.updateLiveNavbarStatus = updateLiveNavbarStatus;
 
+      function showNextFixtureOrHideTicker() {
+        updateLiveNavbarStatus(false);
+        updateSlidingLiveWindow(false);
+        const upcoming = (typeof allMatchesSchedule !== 'undefined' && Array.isArray(allMatchesSchedule))
+          ? allMatchesSchedule.find(m => {
+              const st = String(m.status || 'UPCOMING').toUpperCase();
+              const p1 = (m.pair1 || m.team1_name || m.team1Name || m.p1Name || '').trim();
+              const p2 = (m.pair2 || m.team2_name || m.team2Name || m.p2Name || '').trim();
+              return (st === 'UPCOMING' || st === 'SCHEDULED') && p1 && p2 && !p1.startsWith('Winner') && !p2.startsWith('Winner');
+            })
+          : null;
+
+        if (!upcoming) {
+          ticker.style.display = 'none';
+          return;
+        }
+
+        const p1 = (upcoming.pair1 || upcoming.team1_name || upcoming.team1Name || upcoming.p1Name).trim();
+        const p2 = (upcoming.pair2 || upcoming.team2_name || upcoming.team2Name || upcoming.p2Name).trim();
+        const tm = upcoming.time || upcoming.scheduledTime || upcoming.scheduled_time || '05:00 PM';
+        const pill = ticker.querySelector('.ticker-live-pill');
+        if (pill) {
+          pill.innerHTML = '<span class="dot" style="background:#38bdf8;"></span> NEXT MATCH';
+          pill.style.background = 'rgba(56, 189, 248, 0.14)';
+          pill.style.color = '#0284c7';
+          pill.style.borderColor = '#38bdf8';
+        }
+        if (titleEl) titleEl.textContent = 'Next match: ' + p1 + ' vs ' + p2;
+        if (scoreEl) scoreEl.textContent = tm;
+        if (metaEl) metaEl.textContent = (upcoming.date ? upcoming.date + ' · ' : '') + (upcoming.court || 'Court 1') + ' · ' + (upcoming.category || 'Below 35');
+        ticker.style.display = 'block';
+      }
+
       function renderTickerData(data) {
         if (!data) {
-          ticker.style.display = 'none';
-          updateLiveNavbarStatus(false);
-          updateSlidingLiveWindow(false);
+          window._currentLiveMatchData = null;
+          showNextFixtureOrHideTicker();
           return;
         }
 
@@ -10415,22 +10450,14 @@
         const p2Name = (data.p2Name || data.pair2 || data.team2_name || data.player2 || '').trim();
         const hasPlayers = (p1Name.length > 0 && p2Name.length > 0);
 
-        if (!hasPlayers && !data.customMessage) {
-          ticker.style.display = 'none';
-          updateLiveNavbarStatus(false);
-          updateSlidingLiveWindow(false);
-          return;
-        }
-
         const statusStr = String(data.status || '').toUpperCase();
-        const isCompleted = (statusStr === 'COMPLETED' || data.isComplete === true || data.is_complete === true || statusStr === 'NO_LIVE_MATCH');
-        const isLive = (data.isLive === true || data.is_live === true || statusStr === 'LIVE' || statusStr === 'IN PROGRESS') && !isCompleted && hasPlayers;
+        const isCompleted = (statusStr === 'COMPLETED' || data.isComplete === true || data.is_complete === true || statusStr === 'NO_LIVE_MATCH' || statusStr === 'UPCOMING');
+        const isLive = (statusStr === 'LIVE' || statusStr === 'IN PROGRESS') && !isCompleted && hasPlayers;
 
-        // Strictly hide top ticker banner and floating alert when no match is actively LIVE on court
+        // Strictly show LIVE banner only when a match status is actually LIVE in DB
         if (!isLive) {
-          ticker.style.display = 'none';
-          updateLiveNavbarStatus(false);
-          updateSlidingLiveWindow(false);
+          window._currentLiveMatchData = null;
+          showNextFixtureOrHideTicker();
           return;
         }
 
@@ -10456,36 +10483,29 @@
         if (scoreEl) scoreEl.textContent = "G" + (g + 1) + " · " + p1Pts + " - " + p2Pts + " (" + sWon[0] + "-" + sWon[1] + ")";
         ticker.style.display = 'block';
       }
+      window._refreshLiveBanner = function () {
+        renderTickerData(window._currentLiveMatchData || null);
+      };
 
       function fetchLiveMatchFromSheet() {
         const onLiveSuccess = function (res) {
           if (res && res.success && res.liveMatch) {
             renderTickerData(res.liveMatch);
           } else {
-            ticker.style.display = 'none';
-            updateLiveNavbarStatus(false);
+            renderTickerData(null);
           }
         };
 
-        // Try direct backend API first, fallback to SCRIPT_URL or Google Apps Script
-        fetch('/api/matches/live')
+        // Use the exact same source as Live TV (/exec?action=getLiveMatch)
+        const execUrl = (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ? SCRIPT_URL : '/exec';
+        fetch(execUrl + "?action=getLiveMatch&_=" + Date.now(), { cache: "no-store" })
           .then(r => r.json())
           .then(onLiveSuccess)
           .catch(() => {
-            if (isGAS) {
-              google.script.run
-                .withSuccessHandler(onLiveSuccess)
-                .getLiveMatch();
-            } else if (SCRIPT_URL) {
-              fetch(SCRIPT_URL + "?action=getLiveMatch" + "&_=" + Date.now(), { cache: "no-store" })
-                .then(r => r.json())
-                .then(onLiveSuccess)
-                .catch(() => {
-                  updateLiveNavbarStatus(false);
-                });
-            } else {
-              updateLiveNavbarStatus(false);
-            }
+            fetch('/api/matches/live?_=' + Date.now(), { cache: "no-store" })
+              .then(r => r.json())
+              .then(onLiveSuccess)
+              .catch(() => renderTickerData(null));
           });
       }
 

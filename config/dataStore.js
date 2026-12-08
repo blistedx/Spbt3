@@ -300,6 +300,10 @@ const dataStore = {
     return [...registrationsCache];
   },
   addOrUpdateRegistration(reg) {
+    this.addOrUpdateRegistrationAsync(reg).catch(() => {});
+    return reg;
+  },
+  async addOrUpdateRegistrationAsync(reg) {
     const regId = reg.regId || `REG-${Date.now()}`;
     const idx = registrationsCache.findIndex(r => r.regId === regId);
     if (idx >= 0) {
@@ -308,7 +312,8 @@ const dataStore = {
       registrationsCache.unshift({ ...reg, regId, createdAt: reg.createdAt || new Date().toISOString() });
     }
 
-    query(`
+    try {
+      await query(`
       INSERT INTO registrations (
         reg_id, category, p1_name, p1_phone, p1_email, p1_dob, p1_tshirt, p1_id_type, p1_id_number,
         p2_name, p2_phone, p2_email, p2_dob, p2_tshirt, p2_id_type, p2_id_number,
@@ -342,29 +347,32 @@ const dataStore = {
         raw_payload = EXCLUDED.raw_payload,
         updated_at = NOW()
     `, [
-      regId,
-      reg.category || 'Below 35',
-      reg.p1Name || reg.p1_name || '',
-      reg.p1Phone || reg.p1_phone || '',
-      reg.p1Email || reg.p1_email || '',
-      reg.p1Dob || reg.p1_dob || '',
-      reg.p1Tshirt || reg.p1_tshirt || '',
-      reg.p1IdType || reg.p1_id_type || '',
-      reg.p1IdNumber || reg.p1_id_number || '',
-      reg.p2Name || reg.p2_name || '',
-      reg.p2Phone || reg.p2_phone || '',
-      reg.p2Email || reg.p2_email || '',
-      reg.p2Dob || reg.p2_dob || '',
-      reg.p2Tshirt || reg.p2_tshirt || '',
-      reg.p2IdType || reg.p2_id_type || '',
-      reg.p2IdNumber || reg.p2_id_number || '',
-      reg.upiUtr || reg.upi_utr || '',
-      reg.paymentScreenshotUrl || reg.payment_screenshot_url || '',
-      reg.paymentStatus || reg.payment_status || 'PENDING',
-      reg.status || 'PENDING',
-      reg.adminNotes || reg.admin_notes || '',
-      JSON.stringify(reg)
-    ]).catch(e => console.error('[PostgreSQL] addOrUpdateRegistration error:', e.message));
+        regId,
+        reg.category || 'Below 35',
+        reg.p1Name || reg.p1_name || '',
+        reg.p1Phone || reg.p1_phone || '',
+        reg.p1Email || reg.p1_email || '',
+        reg.p1Dob || reg.p1_dob || '',
+        reg.p1Tshirt || reg.p1_tshirt || '',
+        reg.p1IdType || reg.p1_id_type || '',
+        reg.p1IdNumber || reg.p1_id_number || '',
+        reg.p2Name || reg.p2_name || '',
+        reg.p2Phone || reg.p2_phone || '',
+        reg.p2Email || reg.p2_email || '',
+        reg.p2Dob || reg.p2_dob || '',
+        reg.p2Tshirt || reg.p2_tshirt || '',
+        reg.p2IdType || reg.p2_id_type || '',
+        reg.p2IdNumber || reg.p2_id_number || '',
+        reg.upiUtr || reg.upi_utr || '',
+        reg.paymentScreenshotUrl || reg.payment_screenshot_url || '',
+        reg.paymentStatus || reg.payment_status || 'PENDING',
+        reg.status || 'PENDING',
+        reg.adminNotes || reg.admin_notes || '',
+        JSON.stringify(reg)
+      ]);
+    } catch (e) {
+      console.error('[PostgreSQL] addOrUpdateRegistration error:', e.message);
+    }
 
     return reg;
   },

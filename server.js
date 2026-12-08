@@ -1414,7 +1414,7 @@ async function processLegacyRegistration(body, res) {
     };
 
     // Save to PostgreSQL
-    dataStore.addOrUpdateRegistration(regData);
+    await dataStore.addOrUpdateRegistrationAsync(regData);
 
     // Trigger automated email notifications (dispatched via pooled SMTP)
     emailService.sendPlayerRegistrationReceipt(regData).catch(e => console.error('❌ Player receipt email dispatch error:', e.message));
