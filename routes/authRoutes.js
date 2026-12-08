@@ -76,11 +76,11 @@ router.post('/login', async (req, res) => {
     if (!user) {
       const { adminPin, scorerPin } = await getAuthPins();
       const u = username.toLowerCase().trim();
-      if ((u === 'admin' || u === 'organizer') && (password === adminPin || password === 'admin123' || password === 'sp3admin')) {
+      if ((u === 'admin' || u === 'organizer') && password === adminPin) {
         const token = jwt.sign({ role: 'admin', username: 'admin' }, JWT_SECRET, { expiresIn: '7d' });
         return res.json({ success: true, token, user: { id: 'admin', username: 'admin', name: 'Tournament Director', role: 'admin' } });
       }
-      if (u === 'scorer' && (password === scorerPin || password === 'scorer123')) {
+      if (u === 'scorer' && password === scorerPin) {
         const token = jwt.sign({ role: 'scorer', username: 'scorer' }, JWT_SECRET, { expiresIn: '7d' });
         return res.json({ success: true, token, user: { id: 'scorer', username: 'scorer', name: 'Match Scorer', role: 'scorer' } });
       }

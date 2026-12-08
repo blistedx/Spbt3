@@ -3845,7 +3845,7 @@
             };
 
             // ─── SCORER PASSCODE AUTHENTICATION ───
-            const SCORER_PASSCODE = "123499";
+            // Scorer Passcode Authentication (Server-Verified)
 
             function togglePassVisibility(inputId, btn) {
                 const inp = document.getElementById(inputId);
@@ -3860,7 +3860,7 @@
             }
 
             function checkScorerAuth() {
-                if (sessionStorage.getItem('sp3_scorer_auth') === 'true') {
+                if (sessionStorage.getItem('sp3_scorer_auth') === 'true' && sessionStorage.getItem('sp3_scorer_token')) {
                     const modal = document.getElementById('scorerAuthModal');
                     if (modal) modal.style.display = 'none';
                     return true;
@@ -3884,7 +3884,23 @@
                 if (!inp) return;
 
                 const val = inp.value.trim();
-                if (val === SCORER_PASSCODE || val === '9903') {
+                if (!val) return;
+                (async () => {
+                    let ok = false;
+                    try {
+                        const r = await fetch('/api/auth/verify-pin', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ pin: val, role: 'scorer' })
+                        });
+                        const data = await r.json();
+                        if (r.ok && data && data.success && data.token) {
+                            sessionStorage.setItem('sp3_scorer_auth', 'true');
+                            sessionStorage.setItem('sp3_scorer_token', data.token);
+                            ok = true;
+                        }
+                    } catch (_) {}
+                    if (ok) {
                     sessionStorage.setItem('sp3_scorer_auth', 'true');
                     if (err) err.style.display = 'none';
                     if (modal) modal.style.display = 'none';
@@ -3905,6 +3921,7 @@
                     inp.value = '';
                     inp.focus();
                 }
+                })();
             }
 
             // ─── INIT ───

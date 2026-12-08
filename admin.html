@@ -2905,7 +2905,7 @@
                                 <option value="WAITLIST">WAITLIST (Collect Waitlist Without Payment)</option>
                                 <option value="CLOSED">CLOSED (Block New Submissions)</option>
                             </select>
-                            <input type="hidden" id="cfg_admin_pin" value="9903">
+                            <input type="hidden" id="cfg_admin_pin" value="">
                         </div>
 
                         <!-- 3. CATEGORIES CONFIGURATION -->
@@ -3875,7 +3875,7 @@
         })();
         const isGAS = false;
 
-        let adminPin = localStorage.getItem('sp3_admin_pin') || "9903";
+        let adminPin = sessionStorage.getItem('sp3_admin_pin') || "";
         let allRegistrations = [];
         let currentSettings = {};
         let currentCategories = [];
@@ -4001,7 +4001,7 @@
             if (document.getElementById('cfg_flash_message')) document.getElementById('cfg_flash_message').value = currentSettings.flash_message || "Registrations are OPEN! Limited team slots available.";
             if (document.getElementById('cfg_flash_active')) document.getElementById('cfg_flash_active').value = currentSettings.flash_active || "YES";
             if (document.getElementById('cfg_registration_status')) document.getElementById('cfg_registration_status').value = currentSettings.registration_status || "OPEN";
-            if (document.getElementById('cfg_admin_pin')) document.getElementById('cfg_admin_pin').value = currentSettings.admin_pin || "9903";
+            if (document.getElementById('cfg_admin_pin')) document.getElementById('cfg_admin_pin').value = currentSettings.admin_pin || adminPin || "";
             if (document.getElementById('cfg_upi_id')) document.getElementById('cfg_upi_id').value = (currentSettings.upi_id && currentSettings.upi_id !== 'blistedx@okhdfcbank') ? currentSettings.upi_id : "hemantkalra2006-2@okhdfcbank";
             if (document.getElementById('cfg_upi_name')) document.getElementById('cfg_upi_name').value = currentSettings.upi_name || "S.P. Badminton Club";
             if (document.getElementById('cfg_upi_qr_url')) document.getElementById('cfg_upi_qr_url').value = currentSettings.upi_qr_url || "";
@@ -4116,7 +4116,7 @@
                 if (forceNotify) showToast("Connection Error: " + (err ? (err.message || err.toString()) : "Could not connect"), "error");
             };
 
-            const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
+            const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || "";
             if (SCRIPT_URL) {
                 fetch(SCRIPT_URL + "?action=adminGetRegistrations&pin=" + encodeURIComponent(currentPin) + "&_=" + Date.now(), { cache: "no-store" })
                     .then(r => r.json())
@@ -4589,7 +4589,7 @@
             renderAdminScheduleList();
             syncAdminScheduleToSheet();
             if (matchId && SCRIPT_URL) {
-                const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
+                const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || "";
                 fetch(SCRIPT_URL, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -4599,7 +4599,7 @@
         }
 
         function syncAdminScheduleToSheet() {
-            const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
+            const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || "";
             if (!currentPin) return;
             if (SCRIPT_URL) {
                 fetch(SCRIPT_URL, {
@@ -5175,7 +5175,7 @@
         }
 
         function saveAndPublishBracketSchedule() {
-            const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
+            const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || "";
             if (!currentPin) {
                 alert('Please authenticate as admin first.');
                 return;
@@ -5571,7 +5571,7 @@
                 } catch (e) { }
             };
 
-            const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
+            const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || "";
             if (SCRIPT_URL) {
                 fetch(SCRIPT_URL + "?action=adminGetSettings&pin=" + encodeURIComponent(currentPin) + "&_=" + Date.now(), { cache: "no-store" })
                     .then(r => {
@@ -5607,7 +5607,7 @@
             const tUpiName = (document.getElementById('cfg_upi_name') && document.getElementById('cfg_upi_name').value.trim()) || (currentSettings && currentSettings.upi_name) || "Hemant Kalra";
             const tUpiQrUrl = (document.getElementById('cfg_upi_qr_url') && document.getElementById('cfg_upi_qr_url').value.trim()) || (currentSettings && currentSettings.upi_qr_url) || "qr_code.png";
             const tLogoUrl = (document.getElementById('cfg_logo_url') && document.getElementById('cfg_logo_url').value.trim()) || (currentSettings && (currentSettings.logo_url || currentSettings.logoUrl)) || "/logo.png";
-            const newAdminPin = (document.getElementById('cfg_admin_pin') && document.getElementById('cfg_admin_pin').value.trim()) || adminPin || "9903";
+            const newAdminPin = (document.getElementById('cfg_admin_pin') && document.getElementById('cfg_admin_pin').value.trim()) || adminPin || "";
 
             const payload = {
                 settings: {
@@ -5666,7 +5666,7 @@
                 }
             };
 
-            const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
+            const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || "";
             if (SCRIPT_URL) {
                 fetch(SCRIPT_URL, {
                     method: "POST",
@@ -5901,21 +5901,31 @@
             if (!inp) return;
 
             const val = inp.value.trim();
-            const storedPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
-            if (val === "9903" || val === adminPin || val === storedPin) {
-                adminPin = val;
-                try { localStorage.setItem('sp3_admin_pin', val); } catch (e) { }
-                sessionStorage.setItem('sp3_admin_auth', 'true');
-                if (err) err.style.display = 'none';
-                if (modal) modal.style.display = 'none';
-                allRegistrations = [];
-                initDashboardUI(allRegistrations);
-                fetchAdminRegistrations();
-                fetchTournamentSettings();
-                fetchAdminSchedule();
-                renderAdminBracketTree();
-                fetchFinancialData();
-            } else {
+            if (!val) return;
+            (async () => {
+                try {
+                    const r = await fetch('/api/auth/verify-pin', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ pin: val, role: 'admin' })
+                    });
+                    const data = await r.json();
+                    if (r.ok && data && data.success && data.token) {
+                        adminPin = val;
+                        try { sessionStorage.setItem('sp3_admin_pin', val); sessionStorage.setItem('sp3_admin_token', data.token); } catch (e) { }
+                        sessionStorage.setItem('sp3_admin_auth', 'true');
+                        if (err) err.style.display = 'none';
+                        if (modal) modal.style.display = 'none';
+                        allRegistrations = [];
+                        initDashboardUI(allRegistrations);
+                        fetchAdminRegistrations();
+                        fetchTournamentSettings();
+                        fetchAdminSchedule();
+                        renderAdminBracketTree();
+                        fetchFinancialData();
+                        return;
+                    }
+                } catch (_) {}
                 if (err) {
                     err.textContent = "Incorrect passcode. Please try again.";
                     err.style.display = 'block';
@@ -5927,7 +5937,7 @@
                 }
                 inp.value = '';
                 inp.focus();
-            }
+            })();
         }
 
         function handleLogout() {
@@ -6383,7 +6393,7 @@
         }
 
         async function fetchPushStats(forceNotify) {
-            const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
+            const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || "";
             const baseUrl = (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ? SCRIPT_URL : '/exec';
 
             try {
@@ -6436,7 +6446,7 @@
         async function handleSendPushNotification(e) {
             if (e) e.preventDefault();
             const btn = document.getElementById('sendPushBtn');
-            const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
+            const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || "";
 
             const title = (document.getElementById('pushTitleInput') && document.getElementById('pushTitleInput').value.trim()) || 'S.M. Badminton Tourney 3';
             const message = (document.getElementById('pushMessageInput') && document.getElementById('pushMessageInput').value.trim()) || '';
@@ -6493,7 +6503,7 @@
 
         async function sendTestPushToSelf() {
             const btn = document.getElementById('testPushBtn');
-            const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
+            const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || "";
 
             if (!("Notification" in window)) {
                 alert("This browser does not support desktop push notifications.");
@@ -6622,7 +6632,7 @@
                         auth,
                         subscription: { endpoint, keys: { p256dh, auth } },
                         audienceType: 'ADMINS',
-                        userIdentifier: 'admin_' + (localStorage.getItem('sp3_admin_pin') || '9903')
+                        userIdentifier: 'admin_' + (sessionStorage.getItem('sp3_admin_pin') ? 'auth' : 'anon')
                     })
                 });
 

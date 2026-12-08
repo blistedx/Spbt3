@@ -7934,13 +7934,14 @@
       </div>
       <div class="modal-content">
         <div style="font-size:13.5px; margin-bottom:14px;" class="status-modal-subtext">
-          Enter your <strong>Registration ID</strong> (e.g. <code>SM2-8412</code>) or registered 10-digit mobile number
-          to check approval status.
+          Enter your <strong>Registration ID</strong> (e.g. <code>SM2-8412</code>) or <strong>last 4 digits</strong> of your registered mobile. Add last 4 digits to unlock your full Digital Pass.
         </div>
 
-        <form onsubmit="event.preventDefault(); handleCheckStatus();" style="display:flex; gap:8px; margin-bottom:18px;">
-          <input type="text" class="form-input" id="statusQueryInput" placeholder="Enter Registration ID or Mobile..."
-            style="text-transform:uppercase;" autocomplete="off">
+        <form onsubmit="event.preventDefault(); handleCheckStatus();" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+          <input type="text" class="form-input" id="statusQueryInput" placeholder="Reg ID (SM2-8412) or Last 4 digits"
+            style="text-transform:uppercase; flex:1 1 180px;" autocomplete="off">
+          <input type="text" class="form-input" id="statusLast4Input" placeholder="Last 4 digits (optional)"
+            maxlength="4" inputmode="numeric" style="flex:0 1 155px;" autocomplete="off">
           <button type="submit" class="btn solid" style="white-space:nowrap; padding:11px 18px;" id="checkStatusBtn">
             Check &rarr;
           </button>
@@ -9083,7 +9084,9 @@
 
     function handleCheckStatus() {
       const inputEl = document.getElementById('statusQueryInput');
+      const last4El = document.getElementById('statusLast4Input');
       const q = (inputEl ? inputEl.value : '').trim();
+      const last4 = (last4El ? last4El.value : '').replace(/\D/g, '').slice(-4);
       const resBox = document.getElementById('statusResultBox');
       const notFound = document.getElementById('statusNotFoundMsg');
       if (resBox) resBox.style.display = "none";
@@ -9091,7 +9094,7 @@
 
       if (!q) {
         if (notFound) {
-          notFound.innerText = "Please enter your Registration ID or 10-digit Mobile Number.";
+          notFound.innerText = "Please enter your Registration ID or last 4 digits of your registered mobile.";
           notFound.style.display = "block";
         }
         return;
@@ -9110,10 +9113,10 @@
           btn.innerHTML = "Check &rarr;";
         }
         if (res && (res.found || res.success) && res.registration) {
-          renderStatusResult(res.registration);
+          renderStatusResult(res.registration, res.verified === true);
           if (resBox) resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else if (notFound) {
-          notFound.innerText = res && res.message ? res.message : "No registration found matching this ID or Mobile number. Please check again.";
+          notFound.innerText = res && res.message ? res.message : "No matching registration found. Please check your Registration ID or last 4 mobile digits.";
           notFound.style.display = "block";
           notFound.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
@@ -9130,7 +9133,7 @@
         }
       };
 
-      const statusUrl = (SCRIPT_URL || (window.location.origin + "/exec")) + "?action=checkStatus&query=" + encodeURIComponent(q) + "&_=" + Date.now();
+      const statusUrl = (SCRIPT_URL || (window.location.origin + "/exec")) + "?action=checkStatus&query=" + encodeURIComponent(q) + (last4.length === 4 ? ("&last4=" + encodeURIComponent(last4)) : "") + "&_=" + Date.now();
       fetch(statusUrl, { cache: "no-store" })
         .then(r => {
           if (!r.ok) throw new Error("HTTP " + r.status);
@@ -9142,14 +9145,14 @@
 
     let activeVerifiedRegistration = null;
 
-    function renderStatusResult(reg) {
-      activeVerifiedRegistration = reg;
+    function renderStatusResult(reg, isVerified) {
+      activeVerifiedRegistration = isVerified ? reg : null;
       const statusVal = (reg.status || "").toUpperCase();
       const resBox = document.getElementById('statusResultBox');
       const normalCard = document.getElementById('statusNormalCard');
       const approvedCard = document.getElementById('statusApprovedReceipt');
 
-      if (statusVal === "APPROVED" || statusVal === "CONFIRMED") {
+      if (isVerified && (statusVal === "APPROVED" || statusVal === "CONFIRMED")) {
         if (normalCard) normalCard.style.display = "none";
         if (approvedCard) {
           approvedCard.style.display = "block";
@@ -9181,22 +9184,38 @@
           document.getElementById('resCategory').innerText = reg.category || reg.categoryName || 'Below 35';
           document.getElementById('resP1').innerText = reg.player1Name;
           document.getElementById('resP2').innerText = reg.player2Name;
-          let formattedTime = reg.timestamp || "Recent";
-          try {
-            const rawD = reg.createdAt || reg.timestamp;
-            if (rawD) {
-              const d = new Date(rawD);
-              if (!isNaN(d.getTime())) {
-                formattedTime = d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
-              }
+          const timeEl = document.getElementById('resTime');
+          if (timeEl) {
+            if (!isVerified && !reg.timestamp) {
+              timeEl.parentElement.style.display = 'none';
+            } else {
+              timeEl.parentElement.style.display = 'block';
+              let formattedTime = reg.timestamp || "Recent";
+              try {
+                const rawD = reg.createdAt || reg.timestamp;
+                if (rawD) {
+                  const d = new Date(rawD);
+                  if (!isNaN(d.getTime())) {
+                    formattedTime = d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+                  }
+                }
+              } catch(e) {}
+              timeEl.innerText = formattedTime;
             }
-          } catch(e) {}
-          document.getElementById('resTime').innerText = formattedTime;
+          }
 
           const badge = document.getElementById('resBadge');
           const desc = document.getElementById('statusDescText');
 
-          if (statusVal === "REJECTED") {
+          if (statusVal === "APPROVED" || statusVal === "CONFIRMED") {
+            badge.innerText = "APPROVED";
+            badge.className = "status-pill status-pill-approved";
+            badge.style.background = "#dcfce7";
+            badge.style.color = "#15803d";
+            normalCard.className = "status-card";
+            normalCard.style.borderColor = "#16a34a";
+            desc.innerHTML = "<span style='color:#15803d;'>Registration is <strong>APPROVED</strong>. Enter your registered mobile's last 4 digits above to verify &amp; unlock your full Digital Pass.</span>";
+          } else if (statusVal === "REJECTED") {
             badge.innerText = "REJECTED";
             badge.className = "status-pill status-pill-rejected";
             badge.style.background = "";
@@ -10028,8 +10047,16 @@
       const file = e.target.files[0];
       if (!file) return;
 
+      const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+      if (!allowedTypes.includes(String(file.type || '').toLowerCase())) {
+        alert("Invalid file type. Please upload a PNG, JPG, or WEBP screenshot.");
+        e.target.value = "";
+        return;
+      }
+
       if (file.size > 5 * 1024 * 1024) {
         alert("File size exceeds 5MB. Please choose a smaller image.");
+        e.target.value = "";
         return;
       }
 

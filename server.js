@@ -160,6 +160,29 @@ async function getMergedSettings() {
   return dataStore.getSettings();
 }
 
+const _rateBuckets = new Map();
+function checkRateLimit(req, scope, maxHits, windowMs) {
+  const ip = (req.headers['x-forwarded-for'] || req.ip || 'unknown').toString().split(',')[0].trim();
+  const key = `${scope}:${ip}`;
+  const now = Date.now();
+  const hits = (_rateBuckets.get(key) || []).filter(ts => now - ts < windowMs);
+  if (hits.length >= maxHits) {
+    _rateBuckets.set(key, hits);
+    return false;
+  }
+  hits.push(now);
+  _rateBuckets.set(key, hits);
+  return true;
+}
+
+function sanitizeText(val, maxLen = 100) {
+  return String(val || '')
+    .replace(/[\u0000-\u001F\u007F<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
 // Universal Compatibility Bridge for Action-based Query & POST Requests
 async function handleActionBridge(req, res, next) {
   const body = req.body || {};
@@ -168,6 +191,9 @@ async function handleActionBridge(req, res, next) {
   const pin = queryParams.pin || body.pin || body.adminPin;
 
   if (!action && req.method === 'POST' && (req.body.p1Name || req.body.player1Name)) {
+    if (!checkRateLimit(req, 'register', 10, 10 * 60 * 1000)) {
+      return res.status(429).json({ success: false, error: 'Too many registration attempts. Please wait a few minutes and try again.' });
+    }
     // Implicit registration POST
     return processLegacyRegistration(req.body, res);
   }
@@ -243,6 +269,9 @@ async function handleActionBridge(req, res, next) {
       }
 
       case 'checkDuplicate': {
+        if (!checkRateLimit(req, 'checkDup', 30, 60 * 1000)) {
+          return res.status(429).json({ success: false, error: 'Too many requests. Please slow down.' });
+        }
         const p1Mobile = (req.query.p1Mobile || (req.body && req.body.p1Mobile) || '').trim();
         const p1Email = (req.query.p1Email || (req.body && req.body.p1Email) || '').trim().toLowerCase();
         const p2Mobile = (req.query.p2Mobile || (req.body && req.body.p2Mobile) || '').trim();
@@ -286,79 +315,93 @@ async function handleActionBridge(req, res, next) {
 
       case 'register':
       case 'submitRegistration': {
+        if (!checkRateLimit(req, 'register', 10, 10 * 60 * 1000)) {
+          return res.status(429).json({ success: false, error: 'Too many registration attempts. Please wait a few minutes and try again.' });
+        }
         return processLegacyRegistration(req.body, res);
       }
 
       case 'checkStatus': {
+        if (!checkRateLimit(req, 'checkStatus', 15, 60 * 1000)) {
+          return res.status(429).json({ success: false, found: false, message: 'Too many status check attempts. Please wait a minute and try again.' });
+        }
         const q = (req.query.query || (req.body && req.body.query) || '').trim();
+        const last4Raw = (req.query.last4 || (req.body && req.body.last4) || '').toString().replace(/\D/g, '');
         const cleanQ = q.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-        const digitsOnly = q.replace(/\D/g, '');
-        let reg = null;
+        const isLast4Only = /^\d{4}$/.test(q);
+        const maskName = (name) => {
+          const s = String(name || '').trim();
+          if (!s) return 'Player';
+          return s.split(/\s+/).map(w => (w.length <= 2 ? w[0] + '***' : w.slice(0, 2) + '***')).join(' ');
+        };
 
-        try {
-          if (mongoose.connection.readyState === 1 && q) {
-            const orConditions = [
-              { regId: new RegExp(`^${q}$`, 'i') },
-              { regId: new RegExp(cleanQ, 'i') },
-              { p1Phone: q },
-              { p2Phone: q },
-              { p1Email: q.toLowerCase() },
-              { p2Email: q.toLowerCase() }
-            ];
-            if (digitsOnly.length >= 4) {
-              orConditions.push({ p1Phone: new RegExp(digitsOnly + '$') });
-              orConditions.push({ p2Phone: new RegExp(digitsOnly + '$') });
-              orConditions.push({ regId: new RegExp(digitsOnly + '$') });
+        if (!q || (!isLast4Only && cleanQ.length < 4)) {
+          return res.status(400).json({ success: false, found: false, message: 'Enter your Registration ID (e.g. SM2-8412) or last 4 digits of your registered mobile.' });
+        }
+
+        if (!dataStore.isSynced) {
+          try { await dataStore.syncFromDb(); } catch (e) {}
+        }
+        const allRegs = dataStore.getRegistrations();
+        let reg = allRegs.find(r => {
+          const rId = (r.regId || '').toLowerCase();
+          const rIdClean = (r.regId || '').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+          const p1P = (r.p1Phone || r.player1Phone || '').replace(/\D/g, '');
+          const p2P = (r.p2Phone || r.player2Phone || '').replace(/\D/g, '');
+          if (isLast4Only) {
+            return (p1P.length >= 4 && p1P.slice(-4) === q) || (p2P.length >= 4 && p2P.slice(-4) === q);
+          }
+          return rId === q.toLowerCase() || rIdClean === cleanQ;
+        });
+
+        if (!reg) return res.json({ success: false, found: false, notFound: true, message: 'No matching registration found. Please check your Registration ID or last 4 mobile digits.' });
+
+        const p1P = (reg.p1Phone || reg.player1Phone || '').replace(/\D/g, '');
+        const p2P = (reg.p2Phone || reg.player2Phone || '').replace(/\D/g, '');
+        const checkDigits = last4Raw.length === 4 ? last4Raw : (isLast4Only ? q : '');
+        const verified = Boolean(
+          last4Raw.length === 4 &&
+          ((p1P.length >= 4 && p1P.slice(-4) === checkDigits) || (p2P.length >= 4 && p2P.slice(-4) === checkDigits))
+        );
+
+        const p1NameRaw = reg.p1Name || reg.player1Name || 'Player 1';
+        const p2NameRaw = reg.p2Name || reg.player2Name || 'Player 2';
+
+        if (!verified) {
+          return res.json({
+            success: true,
+            found: true,
+            verified: false,
+            registration: {
+              regId: reg.regId,
+              category: reg.category || 'Below 35',
+              categoryName: reg.categoryName || reg.category || 'Below 35',
+              p1Name: maskName(p1NameRaw),
+              player1Name: maskName(p1NameRaw),
+              p2Name: maskName(p2NameRaw),
+              player2Name: maskName(p2NameRaw),
+              status: reg.status || 'Pending'
             }
-            reg = await Registration.findOne({ $or: orConditions }).lean();
-          }
-        } catch (e) {}
-
-        if (!reg) {
-          if (!dataStore.isSynced) {
-            try { await dataStore.syncFromDb(); } catch (e) {}
-          }
-          const allRegs = dataStore.getRegistrations();
-          reg = allRegs.find(r => {
-            const rId = (r.regId || '').toLowerCase();
-            const rIdClean = (r.regId || '').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-            const qLow = q.toLowerCase();
-            const p1P = (r.p1Phone || r.player1Phone || '').replace(/\D/g, '');
-            const p2P = (r.p2Phone || r.player2Phone || '').replace(/\D/g, '');
-
-            return rId === qLow ||
-              rIdClean === cleanQ ||
-              (cleanQ && rIdClean.includes(cleanQ)) ||
-              (digitsOnly && digitsOnly.length >= 4 && (rIdClean.includes(digitsOnly) || p1P.includes(digitsOnly) || p2P.includes(digitsOnly))) ||
-              (r.p1Phone && r.p1Phone.includes(q)) ||
-              (r.player1Phone && r.player1Phone.includes(q)) ||
-              (r.p2Phone && r.p2Phone.includes(q)) ||
-              (r.player2Phone && r.player2Phone.includes(q)) ||
-              (r.p1Email && r.p1Email.toLowerCase() === qLow) ||
-              (r.player1Email && r.player1Email.toLowerCase() === qLow);
           });
         }
 
-        if (!reg) return res.json({ success: false, found: false, notFound: true, message: `No registration found matching "${q}". Please check again.` });
-        
-        const p1P = reg.p1Phone || reg.player1Phone || '';
         const maskedPhone = p1P.length >= 4 ? p1P.slice(0, 2) + '******' + p1P.slice(-2) : p1P;
-        const p2P = reg.p2Phone || reg.player2Phone || '';
         const maskedPhone2 = p2P.length >= 4 ? p2P.slice(0, 2) + '******' + p2P.slice(-2) : p2P;
-        
+
         return res.json({
           success: true,
           found: true,
+          verified: true,
           registration: {
             regId: reg.regId,
             category: reg.category || 'Below 35',
             categoryName: reg.categoryName || reg.category || 'Below 35',
-            p1Name: reg.p1Name || reg.player1Name,
-            player1Name: reg.p1Name || reg.player1Name,
+            p1Name: p1NameRaw,
+            player1Name: p1NameRaw,
             p1Phone: maskedPhone,
             player1Phone: maskedPhone,
-            p2Name: reg.p2Name || reg.player2Name,
-            player2Name: reg.p2Name || reg.player2Name,
+            p2Name: p2NameRaw,
+            player2Name: p2NameRaw,
             p2Phone: maskedPhone2,
             player2Phone: maskedPhone2,
             status: reg.status || 'Pending',
@@ -1334,11 +1377,16 @@ async function handleActionBridge(req, res, next) {
 
 async function processLegacyRegistration(body, res) {
   try {
-    const p1Phone = body.p1Phone || body.player1Phone;
-    const p1Dob = body.p1Dob || body.player1Dob;
-    const p1Name = body.p1Name || body.player1Name;
-    const p1Email = body.p1Email || body.player1Email;
-    const category = body.category || 'Below 35';
+    const p1Phone = String(body.p1Phone || body.player1Phone || '').replace(/\D/g, '').slice(-10);
+    const p1Dob = sanitizeText(body.p1Dob || body.player1Dob || '', 20);
+    const p1Name = sanitizeText(body.p1Name || body.player1Name || '', 80);
+    const p1Email = sanitizeText(body.p1Email || body.player1Email || '', 120).toLowerCase();
+    const p2Name = sanitizeText(body.p2Name || body.player2Name || '', 80);
+    const p2Phone = String(body.p2Phone || body.player2Phone || '').replace(/\D/g, '').slice(-10);
+    const p2Email = sanitizeText(body.p2Email || body.player2Email || '', 120).toLowerCase();
+    const rawCat = sanitizeText(body.category || 'Below 35', 30);
+    const category = rawCat.toLowerCase().includes('above') ? 'Above 35' : 'Below 35';
+    const upiUtrSanitized = sanitizeText(body.paymentUtr || body.upiUtr || '', 40).replace(/[^a-zA-Z0-9_-]/g, '');
 
     const curSettings = await dataStore.getSettingsAsync();
     const globalRegStatus = String((curSettings && (curSettings.registration_status || curSettings.registrationStatus)) || 'OPEN').toUpperCase();
@@ -1353,21 +1401,45 @@ async function processLegacyRegistration(body, res) {
       return res.status(403).json({ success: false, error: `Registrations for ${category} are currently CLOSED.` });
     }
 
-    if (!p1Name || !p1Phone) {
-      return res.status(400).json({ success: false, error: 'Please provide Player 1 Full Name and Mobile Number.' });
+    if (p1Name.length < 2 || !/^\d{10}$/.test(p1Phone)) {
+      return res.status(400).json({ success: false, error: 'Please provide a valid Player 1 Full Name and 10-digit Mobile Number.' });
+    }
+    if (!isWaitlistMode) {
+      if (p2Name.length < 2 || !/^\d{10}$/.test(p2Phone)) {
+        return res.status(400).json({ success: false, error: 'Please provide a valid Partner Full Name and 10-digit Mobile Number.' });
+      }
+      if (p1Phone === p2Phone) {
+        return res.status(400).json({ success: false, error: 'Player 1 and Partner cannot use the same mobile number.' });
+      }
+      if (p1Email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p1Email)) {
+        return res.status(400).json({ success: false, error: 'Please provide a valid email address.' });
+      }
+      if (!upiUtrSanitized || upiUtrSanitized.length < 6) {
+        return res.status(400).json({ success: false, error: 'Please provide a valid UPI UTR / Reference number.' });
+      }
     }
 
     const regId = await generateUniqueRegId(p1Phone, p1Dob);
 
-    // Save screenshot if base64 provided
-    let paymentScreenshotUrl = body.paymentScreenshotUrl || body.receiptUrl || '';
-    if (body.receiptBase64 || body.receiptFileBase64) {
-      const b64 = (body.receiptBase64 || body.receiptFileBase64).replace(/^data:image\/\w+;base64,/, '');
-      const filename = `receipt_${Date.now()}_${Math.round(Math.random() * 1e6)}.png`;
+    // Validate & save screenshot if base64 provided (PNG/JPG/WEBP only, max 5MB)
+    let paymentScreenshotUrl = sanitizeText(body.paymentScreenshotUrl || body.receiptUrl || '', 300);
+    const rawReceiptB64 = body.receiptBase64 || body.receiptFileBase64;
+    if (rawReceiptB64) {
+      const mimeMatch = String(rawReceiptB64).match(/^data:image\/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=\s]+)$/i);
+      if (!mimeMatch) {
+        return res.status(400).json({ success: false, error: 'Invalid payment screenshot format. Only PNG, JPG, or WEBP images are allowed.' });
+      }
+      const ext = mimeMatch[1].toLowerCase() === 'jpeg' ? 'jpg' : mimeMatch[1].toLowerCase();
+      const b64Clean = mimeMatch[2].replace(/\s+/g, '');
+      const buf = Buffer.from(b64Clean, 'base64');
+      if (buf.length > 5 * 1024 * 1024) {
+        return res.status(400).json({ success: false, error: 'Payment screenshot exceeds the 5MB size limit.' });
+      }
+      const filename = `receipt_${Date.now()}_${Math.round(Math.random() * 1e6)}.${ext}`;
       const uploadDir = path.join(__dirname, 'uploads', 'receipts');
       try {
         if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
-        fs.writeFileSync(path.join(uploadDir, filename), b64, 'base64');
+        fs.writeFileSync(path.join(uploadDir, filename), buf);
         paymentScreenshotUrl = `/uploads/receipts/${filename}`;
       } catch (err) {
         console.warn('Screenshot write error:', err.message);
@@ -1378,36 +1450,36 @@ async function processLegacyRegistration(body, res) {
       regId,
       category,
       categoryName: category,
-      p1Name: p1Name.trim(),
-      player1Name: p1Name.trim(),
-      p1Phone: p1Phone.trim(),
-      player1Phone: p1Phone.trim(),
-      p1Email: (p1Email || '').trim().toLowerCase(),
-      player1Email: (p1Email || '').trim().toLowerCase(),
+      p1Name,
+      player1Name: p1Name,
+      p1Phone,
+      player1Phone: p1Phone,
+      p1Email,
+      player1Email: p1Email,
       p1Dob,
       player1Dob: p1Dob,
-      p1Age: body.p1Age || body.player1Age || '',
-      player1Age: body.p1Age || body.player1Age || '',
-      p1Tshirt: body.p1Tshirt || body.player1Tshirt || 'L',
-      player1Tshirt: body.p1Tshirt || body.player1Tshirt || 'L',
-      p1BloodGroup: body.p1BloodGroup || '',
+      p1Age: sanitizeText(body.p1Age || body.player1Age || '', 10),
+      player1Age: sanitizeText(body.p1Age || body.player1Age || '', 10),
+      p1Tshirt: sanitizeText(body.p1Tshirt || body.player1Tshirt || 'L', 10),
+      player1Tshirt: sanitizeText(body.p1Tshirt || body.player1Tshirt || 'L', 10),
+      p1BloodGroup: sanitizeText(body.p1BloodGroup || '', 10),
 
-      p2Name: (body.p2Name || body.player2Name || '').trim(),
-      player2Name: (body.p2Name || body.player2Name || '').trim(),
-      p2Phone: (body.p2Phone || body.player2Phone || '').trim(),
-      player2Phone: (body.p2Phone || body.player2Phone || '').trim(),
-      p2Email: (body.p2Email || body.player2Email || '').trim().toLowerCase(),
-      player2Email: (body.p2Email || body.player2Email || '').trim().toLowerCase(),
-      p2Dob: body.p2Dob || body.player2Dob || '',
-      player2Dob: body.p2Dob || body.player2Dob || '',
-      p2Age: body.p2Age || body.player2Age || '',
-      player2Age: body.p2Age || body.player2Age || '',
-      p2Tshirt: body.p2Tshirt || body.player2Tshirt || '',
-      player2Tshirt: body.p2Tshirt || body.player2Tshirt || '',
+      p2Name,
+      player2Name: p2Name,
+      p2Phone,
+      player2Phone: p2Phone,
+      p2Email,
+      player2Email: p2Email,
+      p2Dob: sanitizeText(body.p2Dob || body.player2Dob || '', 20),
+      player2Dob: sanitizeText(body.p2Dob || body.player2Dob || '', 20),
+      p2Age: sanitizeText(body.p2Age || body.player2Age || '', 10),
+      player2Age: sanitizeText(body.p2Age || body.player2Age || '', 10),
+      p2Tshirt: sanitizeText(body.p2Tshirt || body.player2Tshirt || '', 10),
+      player2Tshirt: sanitizeText(body.p2Tshirt || body.player2Tshirt || '', 10),
 
       paymentAmount: isWaitlistMode ? 0 : (Number(body.paymentAmount) || Number(TOURNEY_CONFIG.entryFee) || 1000),
-      paymentUtr: isWaitlistMode ? 'WAITLIST' : (body.paymentUtr || body.upiUtr || '').trim(),
-      upiUtr: isWaitlistMode ? 'WAITLIST' : (body.paymentUtr || body.upiUtr || '').trim(),
+      paymentUtr: isWaitlistMode ? 'WAITLIST' : upiUtrSanitized,
+      upiUtr: isWaitlistMode ? 'WAITLIST' : upiUtrSanitized,
       paymentScreenshotUrl,
       receiptUrl: paymentScreenshotUrl,
       status: isWaitlistMode ? 'WAITLIST' : 'Pending',
