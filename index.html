@@ -20,11 +20,48 @@
   <meta property="og:site_name" content="S.M. Badminton Tourney 3">
   <meta property="og:title" content="S.M. Badminton Tourney 3 · Official Portal">
   <meta property="og:description" content="Official Men's Doubles knockout tournament at Suryodaya Park. Live courtside TV scoring, bracket trees, instant player passes & pair registrations.">
-  <meta property="og:image" content="/logo.png">
+  <meta property="og:image" content="/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="S.M. Badminton Tourney 3 · Suryodaya Park">
-  <meta name="twitter:description" content="Men's Doubles knockout tournament. Register your pair, view fixtures, and follow live scores!">
-  <meta name="twitter:image" content="/logo.png">
+  <meta name="twitter:title" content="S.M. Badminton Tourney 3 · Suryodaya Park, Lucknow">
+  <meta name="twitter:description" content="Men's Doubles knockout tournament (15–17 Jan 2027). Register your pair, view fixtures, and follow live scores!">
+  <meta name="twitter:image" content="/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    "name": "S.M. Badminton Tourney 3",
+    "description": "Official Men's Doubles knockout badminton tournament at Suryodaya Park, Lucknow.",
+    "startDate": "2027-01-15",
+    "endDate": "2027-01-17",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "image": ["https://spbt3.vercel.app/og-image.png"],
+    "location": {
+      "@type": "Place",
+      "name": "Suryodaya Park",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Suryodaya Park",
+        "addressLocality": "Lucknow",
+        "addressRegion": "UP",
+        "addressCountry": "IN"
+      }
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "799",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "url": "https://spbt3.vercel.app/"
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "Suryodaya Park Badminton Club",
+      "url": "https://spbt3.vercel.app/"
+    }
+  }
+  </script>
 
   <!-- Performance Preconnect & Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -8434,6 +8471,7 @@
 
       const onSuccess = function (res) {
         if (res && res.success) {
+          if (typeof window.sp3TrackEvent === 'function') window.sp3TrackEvent('form_submit', { category: data.category });
           publicConfigCache = res;
           try { localStorage.setItem('sp3_public_config', JSON.stringify(res)); } catch (e) {}
           applyPublicConfig(res);
@@ -9134,6 +9172,7 @@
       };
 
       const statusUrl = (SCRIPT_URL || (window.location.origin + "/exec")) + "?action=checkStatus&query=" + encodeURIComponent(q) + (last4.length === 4 ? ("&last4=" + encodeURIComponent(last4)) : "") + "&_=" + Date.now();
+      if (typeof window.sp3TrackEvent === 'function') window.sp3TrackEvent('status_check', { hasLast4: last4.length === 4 });
       fetch(statusUrl, { cache: "no-store" })
         .then(r => {
           if (!r.ok) throw new Error("HTTP " + r.status);
@@ -10141,6 +10180,7 @@
         btn.disabled = false;
         btn.innerHTML = "COMPLETE PAIR REGISTRATION &rarr;";
         if (res && res.success) {
+          if (typeof window.sp3TrackEvent === 'function') window.sp3TrackEvent('form_submit', { category: data.category });
           const regId = res.regId || (res.registration && res.registration.regId) || generateCustomRegId(data.player1Phone, data.player1Dob);
           const p1 = data.player1Name || "Player 1";
           const p2 = data.player2Name || "Player 2";
@@ -10173,12 +10213,14 @@
           showToast("🎉 Registration submitted successfully! Reg ID: " + regId);
           triggerCelebrationConfetti();
         } else {
+          if (typeof window.sp3TrackEvent === 'function') window.sp3TrackEvent('form_error', { reason: (res && res.error) || 'rejected' });
           showDuplicateAlert(res?.error || "This email or mobile number is already registered.");
           showToast("⚠️ " + (res?.error || "Registration could not be completed."));
         }
       };
 
       const handleFailure = function (err) {
+        if (typeof window.sp3TrackEvent === 'function') window.sp3TrackEvent('form_error', { reason: 'network_or_server' });
         btn.disabled = false;
         btn.innerHTML = "COMPLETE PAIR REGISTRATION &rarr;";
         alert("Submission Error: " + err);

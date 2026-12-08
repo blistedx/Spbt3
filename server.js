@@ -1707,6 +1707,15 @@ app.get('/favicon.ico', (req, res) => res.sendFile(path.join(__dirname, 'favicon
 app.get('/favicon.png', (req, res) => res.sendFile(path.join(__dirname, 'favicon.png')));
 app.get('/apple-touch-icon.png', (req, res) => res.sendFile(path.join(__dirname, 'apple-touch-icon.png')));
 app.get('/qr_code.png', (req, res) => res.sendFile(path.join(__dirname, 'qr_code.png')));
+app.get('/og-image.png', (req, res) => res.sendFile(path.join(__dirname, 'og-image.png')));
+app.get('/sitemap.xml', (req, res) => {
+  res.setHeader('Content-Type', 'application/xml');
+  res.sendFile(path.join(__dirname, 'sitemap.xml'));
+});
+app.get('/robots.txt', (req, res) => {
+  res.setHeader('Content-Type', 'text/plain');
+  res.sendFile(path.join(__dirname, 'robots.txt'));
+});
 app.get('/logo.png', (req, res) => res.sendFile(path.join(__dirname, 'logo.png')));
 app.get('/config.js', (req, res) => res.sendFile(path.join(__dirname, 'config.js')));
 app.get('/alert-modal.js', (req, res) => {

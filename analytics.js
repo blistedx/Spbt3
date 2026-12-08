@@ -1,20 +1,38 @@
 /**
- * S.P. Badminton Tourney 3 · Privacy-Conscious Lightweight Analytics
- * Automatically tracks page views, CTA interactions, and registration milestones.
+ * S.M. Badminton Tourney 3 · Privacy-First Analytics (GA4 + First-Party)
+ * Respects Cookie Settings (sp3_cookie_consent / sp3_cookie_preferences.analytics).
+ * Tracks: register_click, form_start, form_submit, form_error, status_check, tv_view.
  */
 (function () {
   const ENDPOINT = '/api/analytics/event';
+  let gaLoaded = false;
+  let formStarted = false;
 
   function canTrack() {
     try {
       const consent = localStorage.getItem('sp3_cookie_consent');
-      if (consent === 'essential') return false; // Respect Essential-Only consent
+      if (consent === 'essential') return false;
       const prefs = localStorage.getItem('sp3_cookie_preferences');
       if (prefs && JSON.parse(prefs).analytics === false) return false;
       return true;
     } catch (e) {
-      return true;
+      return false;
     }
+  }
+
+  function initGa4IfConfigured() {
+    if (gaLoaded || !canTrack()) return;
+    const gaId = window.SP3_GA4_ID || (window.TOURNEY_CONFIG && window.TOURNEY_CONFIG.ga4MeasurementId);
+    if (!gaId) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { anonymize_ip: true });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+    document.head.appendChild(s);
   }
 
   function getSessionId() {
@@ -32,6 +50,11 @@
 
   function sendEvent(eventType, eventData = {}) {
     if (!canTrack()) return;
+    initGa4IfConfigured();
+
+    if (typeof window.gtag === 'function') {
+      try { window.gtag('event', eventType, eventData); } catch (e) {}
+    }
 
     const payload = {
       event: eventType,
@@ -53,7 +76,6 @@
       } catch (e) {}
     }
 
-    // Fallback fetch
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -64,30 +86,34 @@
 
   window.sp3TrackEvent = sendEvent;
 
-  // Track Pageview
-  window.addEventListener('DOMContentLoaded', () => {
-    sendEvent('page_view', { title: document.title });
+  window.addEventListener('sp3_cookie_consent_updated', () => {
+    if (canTrack()) initGa4IfConfigured();
+  });
 
-    // Track user clicks on CTAs & Actions
+  window.addEventListener('DOMContentLoaded', () => {
+    initGa4IfConfigured();
+    const p = window.location.pathname || '/';
+    if (p.includes('/tv')) {
+      sendEvent('tv_view', { title: document.title });
+    } else {
+      sendEvent('page_view', { title: document.title });
+    }
+
+    document.addEventListener('focusin', (e) => {
+      if (!formStarted && e.target && e.target.closest && e.target.closest('#pairForm')) {
+        formStarted = true;
+        sendEvent('form_start', { form: 'pairForm' });
+      }
+    });
+
     document.addEventListener('click', (e) => {
       const target = e.target.closest('a, button, [data-track]');
       if (!target) return;
 
-      const trackName = target.getAttribute('data-track');
-      if (trackName) {
-        sendEvent('cta_click', { target: trackName, text: target.innerText.trim().slice(0, 40) });
-        return;
-      }
-
-      // Auto-identify key tournament buttons
       if (target.matches('.cta-main-btn, .header-reg-btn, [onclick*="openRegister"]')) {
-        sendEvent('cta_click', { target: 'register_pair_btn', text: 'Register Pair' });
-      } else if (target.matches('.cta-verify-btn, [onclick*="openStatusModal"]')) {
-        sendEvent('cta_click', { target: 'verify_status_btn', text: 'Check Status' });
-      } else if (target.matches('[href="#draws"]')) {
-        sendEvent('cta_click', { target: 'draws_link', text: 'View Draws' });
+        sendEvent('register_click', { label: target.innerText.trim().slice(0, 40) });
       } else if (target.matches('.nav-pill-live, [href*="/tv"]')) {
-        sendEvent('cta_click', { target: 'live_tv_click', text: 'Live TV' });
+        sendEvent('tv_view', { source: 'nav_click' });
       } else if (target.matches('#themeToggleBtn, .theme-toggle-btn')) {
         sendEvent('theme_toggle', { nextTheme: document.documentElement.getAttribute('data-theme') });
       }
