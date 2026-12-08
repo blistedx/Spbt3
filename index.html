@@ -6863,6 +6863,76 @@
     </div>
   </section>
 
+  <!-- ================= SPONSOR MODULE SECTION ================= -->
+  <section class="prizes-section" id="sponsors">
+    <div class="container">
+      <div class="bracket-section-header">
+        <div class="eyebrow"><span class="dot"></span> PARTNERSHIPS &amp; CUSTOM OFFERS</div>
+        <h2 class="sec-heading">SPONSOR THE<br>TOURNAMENT</h2>
+        <p class="sec-subtext">
+          Local businesses, brands, and community supporters can submit any sponsorship offer &mdash; cash support, trophies, shuttlecocks, refreshments, or custom stalls.
+        </p>
+      </div>
+
+      <div class="prizes-grid">
+        <div class="cat-info-card">
+          <div>
+            <div class="cat-badge-pill">FLEXIBLE SPONSORSHIP OPTIONS</div>
+            <h3 class="cat-card-title" style="margin-top:12px;">ANY OFFER WELCOME</h3>
+            <p class="cat-card-desc">
+              Promote your brand courtside, on our Live TV broadcast overlay, player digital passes, and social announcements. Pick any format that fits your budget:
+            </p>
+            <div class="prize-tier-list">
+              <div class="prize-tier-row winner">
+                <div class="prize-tier-label"><span>🏆</span><span>Title / Prize Sponsor</span></div>
+                <div class="prize-tier-val" style="font-size:14px;">Banner + Live TV Shoutout</div>
+              </div>
+              <div class="prize-tier-row">
+                <div class="prize-tier-label"><span>🏸</span><span>Gear / Shuttle / Refreshments</span></div>
+                <div class="prize-tier-val" style="font-size:14px;">In-Kind or Stall Setup</div>
+              </div>
+              <div class="prize-tier-row">
+                <div class="prize-tier-label"><span>✨</span><span>Custom Community Offer</span></div>
+                <div class="prize-tier-val" style="font-size:14px;">Your Own Terms &amp; Budget</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-info-card">
+          <div>
+            <div class="cat-badge-pill">SUBMIT YOUR OFFER</div>
+            <h3 class="cat-card-title" style="margin-top:12px;">SPONSOR OFFER FORM</h3>
+            <form id="sponsorOfferForm" onsubmit="submitSponsorOffer(event)" style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+              <input type="text" class="form-input" id="sponName" placeholder="Your Name / Brand / Shop Name *" required maxlength="80">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <input type="tel" class="form-input" id="sponPhone" placeholder="10-digit Mobile *" maxlength="10" inputmode="numeric" oninput="sanitizePhoneInput(this)" required>
+                <input type="number" class="form-input" id="sponAmount" placeholder="Offer Amount ₹ (Optional)" min="0">
+              </div>
+              <select class="form-input" id="sponOfferType">
+                <option value="Custom Offer">Custom Offer (Flexible)</option>
+                <option value="Cash Sponsorship">Cash Sponsorship</option>
+                <option value="Trophies & Prizes">Trophies &amp; Winner Prizes</option>
+                <option value="Shuttlecocks & Gear">Shuttlecocks &amp; Gear</option>
+                <option value="Refreshments / Stall">Refreshments / Courtside Stall</option>
+              </select>
+              <textarea class="form-input" id="sponOfferDetails" rows="3" placeholder="Describe your sponsorship offer (e.g. ₹2000 banner, 10 boxes of shuttles, water/drinks stall, etc.) *" required maxlength="400" style="resize:vertical;"></textarea>
+              <button type="submit" class="btn solid" id="sponSubmitBtn" style="width:100%; justify-content:center; padding:12px 18px;">
+                Submit Sponsor Offer &rarr;
+              </button>
+              <div id="sponSuccessMsg" style="display:none; padding:10px 12px; border-radius:10px; background:rgba(22,163,74,0.12); color:#15803d; font-size:13px; font-weight:700;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div id="publicSponsorsWall" style="display:none; margin-top:26px;">
+        <div style="font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--court-deep); margin-bottom:10px;">CONFIRMED TOURNAMENT SPONSORS</div>
+        <div id="publicSponsorsList" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= MATCH SCHEDULE & TIMELINE SECTION ================= -->
   <section class="schedule-section" id="schedule">
     <div class="container">
@@ -10059,6 +10129,85 @@
       const m = document.getElementById('qrZoomModal');
       if (m) m.style.display = 'none';
     }
+
+    async function submitSponsorOffer(e) {
+      e.preventDefault();
+      const btn = document.getElementById('sponSubmitBtn');
+      const msgEl = document.getElementById('sponSuccessMsg');
+      if (msgEl) msgEl.style.display = 'none';
+
+      const name = (document.getElementById('sponName')?.value || '').trim();
+      const phone = (document.getElementById('sponPhone')?.value || '').replace(/\D/g, '').slice(-10);
+      const amount = Number(document.getElementById('sponAmount')?.value || 0) || 0;
+      const offerType = (document.getElementById('sponOfferType')?.value || 'Custom Offer').trim();
+      const offerDetails = (document.getElementById('sponOfferDetails')?.value || '').trim();
+
+      if (name.length < 2 || phone.length !== 10 || offerDetails.length < 5) {
+        alert("Please fill your Name/Brand, 10-digit Mobile Number, and Offer Details.");
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = "Submitting Offer...";
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL || '/exec', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'submitSponsorOffer',
+            name, phone, amount, offerType, offerDetails
+          })
+        });
+        const j = await res.json();
+        if (res.ok && j && j.success) {
+          document.getElementById('sponsorOfferForm')?.reset();
+          if (msgEl) {
+            msgEl.innerText = "✓ " + (j.message || "Sponsor offer submitted! Reference: " + (j.offerId || ""));
+            msgEl.style.display = 'block';
+          }
+          showToast("🤝 Sponsor offer submitted! Thank you!");
+        } else {
+          alert((j && j.error) || "Could not submit sponsor offer. Please try again.");
+        }
+      } catch (err) {
+        alert("Network error submitting sponsor offer. Please try again.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = "Submit Sponsor Offer &rarr;";
+        }
+      }
+    }
+
+    (function loadPublicSponsors() {
+      const url = (SCRIPT_URL || '/exec') + '?action=getPublicSponsors&_=' + Date.now();
+      fetch(url, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(j => {
+          if (!j || !j.success || !Array.isArray(j.sponsors) || j.sponsors.length === 0) return;
+          const wall = document.getElementById('publicSponsorsWall');
+          const list = document.getElementById('publicSponsorsList');
+          if (!wall || !list) return;
+          list.innerHTML = '';
+          j.sponsors.forEach(s => {
+            const chip = document.createElement('div');
+            chip.style.cssText = 'padding:10px 16px; border-radius:12px; border:1px solid var(--line); background:var(--paper); font-size:13px; font-weight:700;';
+            const b = document.createElement('span');
+            b.textContent = s.name + ' ';
+            const t = document.createElement('span');
+            t.style.cssText = 'font-size:11px; opacity:0.75; font-weight:600;';
+            t.textContent = '· ' + (s.tier || 'Partner');
+            chip.appendChild(b);
+            chip.appendChild(t);
+            list.appendChild(chip);
+          });
+          wall.style.display = 'block';
+        })
+        .catch(() => {});
+    })();
 
     function copyUpiId() {
       const upiId = document.getElementById('displayUpiId').innerText || "hemantkalra2006-2@okhdfcbank";

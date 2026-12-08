@@ -820,14 +820,23 @@ const dataStore = {
     return true;
   },
   saveSponsor(sponsor) {
+    const newSpon = this._buildSponsorObj(sponsor);
+    this.saveSponsorAsync(sponsor).catch(() => {});
+    return newSpon;
+  },
+  _buildSponsorObj(sponsor) {
     if (!financialsCache.sponsors) financialsCache.sponsors = [];
     const id = sponsor.id || `SPON-${Date.now().toString().slice(-4)}`;
-    const newSpon = {
+    return {
       ...sponsor,
       id,
       promisedAmount: Number(sponsor.promisedAmount || 0),
       receivedAmount: Number(sponsor.receivedAmount || 0)
     };
+  },
+  async saveSponsorAsync(sponsor) {
+    const newSpon = this._buildSponsorObj(sponsor);
+    const id = newSpon.id;
     const idx = financialsCache.sponsors.findIndex(s => s.id === id);
     if (idx >= 0) {
       financialsCache.sponsors[idx] = newSpon;
@@ -835,27 +844,31 @@ const dataStore = {
       financialsCache.sponsors.unshift(newSpon);
     }
 
-    query(`
-      INSERT INTO sponsors (id, name, tier, contact, promised_amount, received_amount, payment_mode, status)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-      ON CONFLICT (id) DO UPDATE SET
-        name = EXCLUDED.name,
-        tier = EXCLUDED.tier,
-        contact = EXCLUDED.contact,
-        promised_amount = EXCLUDED.promised_amount,
-        received_amount = EXCLUDED.received_amount,
-        payment_mode = EXCLUDED.payment_mode,
-        status = EXCLUDED.status
-    `, [
-      id,
-      newSpon.name || 'Sponsor',
-      newSpon.tier || 'Sponsor',
-      newSpon.contact || '',
-      newSpon.promisedAmount || 0,
-      newSpon.receivedAmount || 0,
-      newSpon.paymentMode || 'UPI',
-      newSpon.status || 'RECEIVED'
-    ]).catch(e => console.error('[PostgreSQL] saveSponsor error:', e.message));
+    try {
+      await query(`
+        INSERT INTO sponsors (id, name, tier, contact, promised_amount, received_amount, payment_mode, status)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        ON CONFLICT (id) DO UPDATE SET
+          name = EXCLUDED.name,
+          tier = EXCLUDED.tier,
+          contact = EXCLUDED.contact,
+          promised_amount = EXCLUDED.promised_amount,
+          received_amount = EXCLUDED.received_amount,
+          payment_mode = EXCLUDED.payment_mode,
+          status = EXCLUDED.status
+      `, [
+        id,
+        newSpon.name || 'Sponsor',
+        newSpon.tier || 'Sponsor',
+        newSpon.contact || '',
+        newSpon.promisedAmount || 0,
+        newSpon.receivedAmount || 0,
+        newSpon.paymentMode || 'UPI',
+        newSpon.status || 'RECEIVED'
+      ]);
+    } catch (e) {
+      console.error('[PostgreSQL] saveSponsor error:', e.message);
+    }
 
     return newSpon;
   },

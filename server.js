@@ -804,6 +804,60 @@ async function handleActionBridge(req, res, next) {
         return res.json({ success: true, message: 'All match schedules & fixtures cleared successfully', schedule: [] });
       }
 
+      case 'getPublicSponsors': {
+        if (!dataStore.isSynced) {
+          try { await dataStore.syncFromDb(); } catch (e) {}
+        }
+        const fin = dataStore.getFinancials();
+        const approved = (fin.sponsors || [])
+          .filter(s => ['RECEIVED', 'APPROVED', 'CONFIRMED'].includes(String(s.status || '').toUpperCase()))
+          .map(s => ({
+            id: s.id,
+            name: s.name || 'Sponsor',
+            tier: s.tier || 'Partner',
+            offer: s.paymentMode && s.paymentMode !== 'UPI' ? s.paymentMode : ''
+          }));
+        return res.json({ success: true, sponsors: approved });
+      }
+
+      case 'submitSponsorOffer': {
+        if (!checkRateLimit(req, 'sponsorOffer', 8, 10 * 60 * 1000)) {
+          return res.status(429).json({ success: false, error: 'Too many sponsor offers submitted. Please try again later.' });
+        }
+        const b = req.body || {};
+        const name = sanitizeText(b.name || b.sponsorName || '', 80);
+        const phone = String(b.phone || b.contact || '').replace(/\D/g, '').slice(-10);
+        const offerType = sanitizeText(b.offerType || b.tier || 'Custom Offer', 40);
+        const offerDetails = sanitizeText(b.offerDetails || b.details || '', 400);
+        const amountNum = Math.max(0, Number(b.amount || b.promisedAmount || 0) || 0);
+
+        if (name.length < 2) {
+          return res.status(400).json({ success: false, error: 'Please enter your Name or Brand Name.' });
+        }
+        if (!/^\d{10}$/.test(phone)) {
+          return res.status(400).json({ success: false, error: 'Please enter a valid 10-digit WhatsApp / Mobile number.' });
+        }
+        if (offerDetails.length < 5) {
+          return res.status(400).json({ success: false, error: 'Please describe your sponsorship offer (at least 5 characters).' });
+        }
+
+        const saved = await dataStore.saveSponsorAsync({
+          name,
+          tier: offerType,
+          contact: phone,
+          promisedAmount: amountNum,
+          receivedAmount: 0,
+          paymentMode: offerDetails,
+          status: 'PENDING_OFFER'
+        });
+
+        return res.json({
+          success: true,
+          message: 'Thank you! Your sponsorship offer has been received. Our organizer will contact you shortly.',
+          offerId: saved.id
+        });
+      }
+
       case 'getSponsors': {
         let sponsorsList = [];
         try {
