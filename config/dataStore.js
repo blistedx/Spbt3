@@ -687,6 +687,10 @@ const dataStore = {
     if (!payload || typeof payload !== 'object') {
       return { __rejected: true, reason: 'invalid_payload', liveMatch: { ...liveMatchCache } };
     }
+    // Always sync from PostgreSQL first so multi-container serverless instances share the latest version
+    if (process.env.DATABASE_URL) {
+      await this.getLiveMatchAsync();
+    }
     const isExplicitReset = payload.explicitReset === true || payload.actionType === 'RESET_MATCH' || payload.actionType === 'NEW_MATCH';
     const currentVersion = Number(liveMatchCache.version) || 0;
     const incomingVersion = (typeof payload.version === 'number' && !Number.isNaN(payload.version)) ? payload.version : null;
@@ -703,7 +707,7 @@ const dataStore = {
     const isLive = payload.status === 'LIVE' || payload.status === 'IN PROGRESS' || (payload.isLive === true);
     const isComplete = payload.status === 'COMPLETED' || (payload.status !== 'UPCOMING' && payload.status !== 'NO_LIVE_MATCH' && !isLive && payload.isComplete === true);
     const nowMs = Date.now();
-    const nextVersion = currentVersion + 1;
+    const nextVersion = Math.max(currentVersion, incomingVersion || 0) + 1;
 
     liveMatchCache = {
       ...liveMatchCache,

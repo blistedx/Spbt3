@@ -28,6 +28,7 @@
     <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" defer></script>
     <script src="/alert-modal.js" defer></script>
     <style>
+        :focus-visible { outline: 2px solid #22c55e; outline-offset: 2px; }
         *,
         *::before,
         *::after {
@@ -2350,6 +2351,8 @@
                 tvIntervalCard.classList.remove('critical-10s');
                 tvIntervalClock.classList.remove('critical-10s');
                 renderIntervalOverlay();
+                consecutiveFetchErrors = 0;
+                setTvReconnectIndicator(false);
                 persistLastGoodTvState();
                 renderTV();
             };
@@ -2790,6 +2793,15 @@
             }
 
             // ─── BWF BREAK DETECTION & DATA APPLICATION ─────────────────
+            let isFetchingServer = false;
+            let consecutiveFetchErrors = 0;
+            let activeFetchId = 0;
+
+            function setTvReconnectIndicator(show) {
+                const el = document.getElementById('tvReconnectBadge');
+                if (el) el.style.display = show ? 'inline-flex' : 'none';
+            }
+
             function applyLiveMatchData(d) {
                 if (!d || typeof d !== 'object') return;
                 if (Object.keys(d).length === 0) return;
@@ -2816,9 +2828,6 @@
                 // Version guard: reject any packet with a lower version (unless explicit reset)
                 if (!isExplicitReset && incomingVersion !== null) {
                     if (incomingVersion < currentVersion) {
-                        return;
-                    }
-                    if (incomingVersion === currentVersion && !isFirstPacket) {
                         return;
                     }
                 }
@@ -3070,6 +3079,8 @@
                     bwfTracking.lastProcessedGame = 0;
                 }
 
+                consecutiveFetchErrors = 0;
+                setTvReconnectIndicator(false);
                 persistLastGoodTvState();
                 renderTV();
             }
@@ -3134,9 +3145,12 @@
                 'wss://broker.hivemq.com:8884/mqtt'
             ];
             let tvMqttClients = [];
+            let tvMqttStarted = false;
 
             function initTvMqtt() {
                 if (typeof mqtt === 'undefined') return;
+                if (tvMqttStarted) return;
+                tvMqttStarted = true;
                 try {
                     tvBrokerUrls.forEach((url, i) => {
                         try {
@@ -3311,17 +3325,11 @@
 
             // ─── SERVER REST API SYNC (FALLBACK / CROSS-DEVICE) ─────────
             const isGAS = false;
-            let isFetchingServer = false;
-            let consecutiveFetchErrors = 0;
-
-            function setTvReconnectIndicator(show) {
-                const el = document.getElementById('tvReconnectBadge');
-                if (el) el.style.display = show ? 'inline-flex' : 'none';
-            }
 
             function fetchLiveScoreFromServer() {
                 if (isFetchingServer) return;
                 isFetchingServer = true;
+                const reqId = ++activeFetchId;
 
                 if (!CONFIG.SCRIPT_URL) {
                     isFetchingServer = false;
@@ -3331,10 +3339,7 @@
                 const controller = (window.AbortController) ? new AbortController() : null;
                 const timeoutId = controller ? setTimeout(() => {
                     try { controller.abort(); } catch (e) { }
-                    isFetchingServer = false;
-                    consecutiveFetchErrors++;
-                    if (consecutiveFetchErrors >= 2) setTvReconnectIndicator(true);
-                }, 1800) : null;
+                }, 8000) : null;
 
                 fetch(CONFIG.SCRIPT_URL + "?action=getLiveMatch&_=" + Date.now(), {
                     cache: 'no-store',
@@ -3346,7 +3351,7 @@
                     })
                     .then(res => {
                         if (timeoutId) clearTimeout(timeoutId);
-                        isFetchingServer = false;
+                        if (reqId === activeFetchId) isFetchingServer = false;
                         consecutiveFetchErrors = 0;
                         setTvReconnectIndicator(false);
                         if (res && res.success && res.liveMatch && typeof res.liveMatch === 'object') {
@@ -3355,9 +3360,9 @@
                     })
                     .catch(() => {
                         if (timeoutId) clearTimeout(timeoutId);
-                        isFetchingServer = false;
+                        if (reqId === activeFetchId) isFetchingServer = false;
                         consecutiveFetchErrors++;
-                        if (consecutiveFetchErrors >= 2) setTvReconnectIndicator(true);
+                        if (consecutiveFetchErrors >= 3) setTvReconnectIndicator(true);
                     });
             }
 
@@ -3466,8 +3471,8 @@
             fetchLiveScoreFromServer();
             renderTV();
 
-            // Continuous Cross-Device Sync Polling (3s fallback; Socket.io+MQTT handle real-time)
-            setInterval(fetchLiveScoreFromServer, 3000);
+            // Continuous Cross-Device Sync Polling (1.5s fallback; MQTT handles real-time)
+            setInterval(fetchLiveScoreFromServer, 1500);
 
         })();
     </script>

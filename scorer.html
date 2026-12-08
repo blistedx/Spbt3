@@ -1950,11 +1950,9 @@
                         });
 
                         scorerSocket.on('disconnect', function () {
-                            updateRealtimeBadge(false);
                         });
 
                         scorerSocket.on('connect_error', function () {
-                            updateRealtimeBadge(false);
                         });
 
                         scorerSocket.on('match_state', function (data) {
@@ -2516,9 +2514,12 @@
                 'wss://broker.hivemq.com:8884/mqtt'
             ];
             let scorerClients = [];
+            let scorerMqttStarted = false;
 
             function initScorerMqtt() {
                 if (typeof mqtt === 'undefined') return;
+                if (scorerMqttStarted) return;
+                scorerMqttStarted = true;
                 try {
                     brokerUrls.forEach((url, i) => {
                         try {
@@ -2756,6 +2757,8 @@
                 const currentDurationFormatted = currentDurationMins > 0 ? (currentDurationMins + ' Mins') : (currentDurationSec + ' Secs');
 
                 const winnerName = (state.setsWon[0] > state.setsWon[1]) ? state.p1Name : (state.setsWon[1] > state.setsWon[0] ? state.p2Name : '');
+                const nextVersion = (Number(state.version) || 0) + 1;
+                state.version = nextVersion;
 
                 return {
                     action: 'updateLiveMatch',
@@ -2785,7 +2788,7 @@
                     durationFormatted: state.durationFormatted || currentDurationFormatted,
                     winner: winnerName,
                     customMessage: state.customMessage || '',
-                    version: Number(state.version) || 0,
+                    version: nextVersion,
                     actionType: options.actionType || 'EXPLICIT_UPDATE',
                     explicitReset: !!options.explicitReset,
                     updatedAt: nowTs
@@ -2816,21 +2819,25 @@
                 .then(r => r.json())
                 .then(res => {
                     if (res && res.success) {
-                        if (res.liveMatch && typeof res.liveMatch.version === 'number') {
+                        updateRealtimeBadge(true);
+                        if (res.liveMatch && typeof res.liveMatch.version === 'number' && res.liveMatch.version > (Number(state.version) || 0)) {
                             state.version = res.liveMatch.version;
                         }
                         if (lastPendingPayload && lastPendingPayload.updatedAt === payloadTs) {
                             if (syncRetryTimer) { clearTimeout(syncRetryTimer); syncRetryTimer = null; }
                         }
                     } else if (res && res.stale && res.liveMatch) {
+                        updateRealtimeBadge(true);
                         if (syncRetryTimer) { clearTimeout(syncRetryTimer); syncRetryTimer = null; }
                         lastPendingPayload = null;
                         applyScorerIncomingState(res.liveMatch);
                     } else {
+                        updateRealtimeBadge(false);
                         scheduleHttpRetry();
                     }
                 })
                 .catch(() => {
+                    updateRealtimeBadge(false);
                     scheduleHttpRetry();
                 });
             }

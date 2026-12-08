@@ -1330,6 +1330,7 @@ async function handleActionBridge(req, res, next) {
       }
 
       case 'getLiveMatch': {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
         const finalLive = await dataStore.getLiveMatchAsync();
         return res.json({
           success: true,
