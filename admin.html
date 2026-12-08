@@ -2135,11 +2135,13 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04) !important;
             display: block !important;
         }
+
         .match-report-card:hover {
-            border-color: rgba(30,122,69,0.5) !important;
-            box-shadow: 0 8px 22px rgba(30,122,69,0.1) !important;
+            border-color: rgba(30, 122, 69, 0.5) !important;
+            box-shadow: 0 8px 22px rgba(30, 122, 69, 0.1) !important;
             transform: translateY(-1px);
         }
+
         .match-report-header {
             display: flex !important;
             justify-content: space-between !important;
@@ -2150,6 +2152,7 @@
             border-bottom: 1px dashed #e2e8f0 !important;
             margin-bottom: 14px !important;
         }
+
         .match-report-teams {
             display: grid !important;
             grid-template-columns: 1fr auto 1fr !important;
@@ -2157,16 +2160,19 @@
             gap: 12px !important;
             margin-bottom: 14px !important;
         }
+
         .team-box-rep {
             background: #f8fafc !important;
             border: 1.5px solid #e2e8f0 !important;
             border-radius: 10px !important;
             padding: 12px 14px !important;
         }
+
         .team-box-rep.winner {
-            background: rgba(30,122,69,0.06) !important;
+            background: rgba(30, 122, 69, 0.06) !important;
             border-color: var(--court) !important;
         }
+
         .match-report-footer {
             display: flex !important;
             justify-content: space-between !important;
@@ -2178,6 +2184,7 @@
             padding-top: 10px !important;
             border-top: 1px solid #f1f5f9 !important;
         }
+
         .set-score-pill {
             display: inline-block !important;
             background: #1e293b !important;
@@ -2189,6 +2196,7 @@
             font-size: 11.5px !important;
             margin-right: 4px !important;
         }
+
         .tv-device-item {
             display: flex !important;
             justify-content: space-between !important;
@@ -2199,16 +2207,29 @@
             border-radius: 12px !important;
             margin-bottom: 8px !important;
         }
+
         @keyframes pulseDot {
-            0% { transform: scale(0.95); opacity: 0.8; }
-            50% { transform: scale(1.15); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.8; }
+            0% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
         }
+
         .live-pulse-dot {
             animation: pulseDot 1.8s infinite;
         }
     </style>
-  <script src="/config.js"></script>
+    <script src="/config.js"></script>
 </head>
 
 <body>
@@ -2248,8 +2269,8 @@
     <aside class="sidebar">
         <a href="javascript:void(0)" onclick="handlePublicNav(event)" class="logo">
             <div class="logo-squircle">
-                <img id="adminSidebarLogoImg" src="logo.png"
-                    alt="S.M. Badminton Tourney 3" class="mark dyn-tourney-logo" />
+                <img id="adminSidebarLogoImg" src="logo.png" alt="S.M. Badminton Tourney 3"
+                    class="mark dyn-tourney-logo" />
             </div>
             <div class="brand-text">
                 <b id="adminSidebarBrandName" class="dyn-tourney-name">S.M. BADMINTON TOURNEY 2</b>
@@ -2333,7 +2354,8 @@
                 <li>
                     <a href="javascript:void(0)" id="nav-notifications" onclick="switchNav('notifications', this)"
                         title="Push Notifications">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                         </svg>
@@ -2341,8 +2363,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="/scorer" id="scorerNavLink" onclick="handleScorerNav(event)"
-                        title="Live Scorer">
+                    <a href="/scorer" id="scorerNavLink" onclick="handleScorerNav(event)" title="Live Scorer">
                         <svg class="nav-icon" viewBox="0 0 24 24">
                             <circle cx="12" cy="12" r="10" />
                             <path d="M12 6v6l4 2" />
@@ -2362,8 +2383,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="/" id="publicWebLink" onclick="handlePublicNav(event)"
-                        title="Public Website">
+                    <a href="/" id="publicWebLink" onclick="handlePublicNav(event)" title="Public Website">
                         <svg class="nav-icon" viewBox="0 0 24 24">
                             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                             <polyline points="15 3 21 3 21 9" />
@@ -2407,20 +2427,25 @@
                     <small id="pageSubTitle">· Tourney 3 control</small>
                 </h2>
                 <div class="topbar-actions" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <div id="adminTvPresencePill" onclick="window.showTvPresenceModal()" style="display:inline-flex; align-items:center; gap:7px; background:rgba(30,122,69,0.08); border:1.5px solid var(--court); padding:6px 13px; border-radius:999px; cursor:pointer; font-size:12px; font-weight:700; color:var(--court); transition:all 0.2s;" title="Click to view all active connected TV screens">
-                        <span class="live-pulse-dot" id="adminTvPulse" style="width:8px; height:8px; border-radius:50%; background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,0.25);"></span>
+                    <div id="adminTvPresencePill" onclick="window.showTvPresenceModal()"
+                        style="display:inline-flex; align-items:center; gap:7px; background:rgba(30,122,69,0.08); border:1.5px solid var(--court); padding:6px 13px; border-radius:999px; cursor:pointer; font-size:12px; font-weight:700; color:var(--court); transition:all 0.2s;"
+                        title="Click to view all active connected TV screens">
+                        <span class="live-pulse-dot" id="adminTvPulse"
+                            style="width:8px; height:8px; border-radius:50%; background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,0.25);"></span>
                         <span>📺 Live TVs: <strong id="adminTvCount">0</strong> Active</span>
                     </div>
                     <button class="btn-action-top outline" onclick="exportCsv()">Export CSV</button>
                     <button class="btn-action-top outline"
-                        onclick="fetchAdminRegistrations(true); fetchTournamentSettings(); fetchAdminMatchesReport(true);">Refresh Data</button>
+                        onclick="fetchAdminRegistrations(true); fetchTournamentSettings(); fetchAdminMatchesReport(true);">Refresh
+                        Data</button>
                 </div>
             </div>
 
             <!-- ================= VIEW 1: DASHBOARD ================= -->
             <div id="view-dashboard" class="tab-view active">
                 <!-- STATS -->
-                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 20px;">
+                <div class="stats-grid"
+                    style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 20px;">
                     <div class="stat-card"
                         onclick="switchNav('registrations', document.getElementById('nav-registrations'))">
                         <div class="num" id="statTotalPlayers">0</div>
@@ -2432,25 +2457,37 @@
                         <div class="lbl">Pending Review</div>
                         <span class="change pending-pill" id="statPendingBadge">Requires Action</span>
                     </div>
-                    <div class="stat-card" onclick="switchNav('financials', document.getElementById('nav-financials'))" style="border-left: 3.5px solid #16a34a; cursor:pointer;">
+                    <div class="stat-card" onclick="switchNav('financials', document.getElementById('nav-financials'))"
+                        style="border-left: 3.5px solid #16a34a; cursor:pointer;">
                         <div class="num" id="statRegRevenue" style="color:#16a34a;">₹0</div>
                         <div class="lbl">Registration Collections</div>
-                        <span class="change" id="statRegRevenuePairs" style="background:#dcfce7; color:#166534; font-weight:700;">₹1,000 / Pair</span>
+                        <span class="change" id="statRegRevenuePairs"
+                            style="background:#dcfce7; color:#166534; font-weight:700;">₹1,000 / Pair</span>
                     </div>
-                    <div class="stat-card" onclick="switchNav('financials', document.getElementById('nav-financials'))" style="border-left: 3.5px solid #d9722c; cursor:pointer;">
+                    <div class="stat-card" onclick="switchNav('financials', document.getElementById('nav-financials'))"
+                        style="border-left: 3.5px solid #d9722c; cursor:pointer;">
                         <div class="num" id="statSponsorsMoney" style="color:#d9722c;">₹0</div>
                         <div class="lbl">Sponsors Funds</div>
-                        <span class="change" id="statSponsorsBadge" style="background:#ffedd5; color:#9a3412; font-weight:700;">Incoming Partner Funds</span>
+                        <span class="change" id="statSponsorsBadge"
+                            style="background:#ffedd5; color:#9a3412; font-weight:700;">Incoming Partner Funds</span>
                     </div>
-                    <div class="stat-card" onclick="switchNav('financials', document.getElementById('nav-financials'))" style="border-left: 3.5px solid #dc2626; cursor:pointer;">
+                    <div class="stat-card" onclick="switchNav('financials', document.getElementById('nav-financials'))"
+                        style="border-left: 3.5px solid #dc2626; cursor:pointer;">
                         <div class="num" id="statTotalExpenses" style="color:#dc2626;">₹0</div>
                         <div class="lbl">Tournament Expenses</div>
-                        <span class="change" id="statExpensesBadge" style="background:#fee2e2; color:#991b1b; font-weight:700;">Shuttles, Ground, Prizes</span>
+                        <span class="change" id="statExpensesBadge"
+                            style="background:#fee2e2; color:#991b1b; font-weight:700;">Shuttles, Ground, Prizes</span>
                     </div>
-                    <div class="stat-card" id="statPnlCard" onclick="switchNav('financials', document.getElementById('nav-financials'))" style="background: linear-gradient(135deg, #092614 0%, #15803d 100%); color: #fff; border: 1.5px solid #22c55e; cursor:pointer;">
-                        <div class="num" id="statNetPnl" style="color: #4ade80; text-shadow: 0 2px 8px rgba(0,0,0,0.3);">₹0</div>
-                        <div class="lbl" style="color: rgba(255,255,255,0.9); font-weight: 700;">NET P&amp;L STATUS</div>
-                        <span class="change" id="statPnlMarginBadge" style="background: rgba(255,255,255,0.22); color: #fff; font-weight: 800;">PROFIT (+0.0%)</span>
+                    <div class="stat-card" id="statPnlCard"
+                        onclick="switchNav('financials', document.getElementById('nav-financials'))"
+                        style="background: linear-gradient(135deg, #092614 0%, #15803d 100%); color: #fff; border: 1.5px solid #22c55e; cursor:pointer;">
+                        <div class="num" id="statNetPnl"
+                            style="color: #4ade80; text-shadow: 0 2px 8px rgba(0,0,0,0.3);">₹0</div>
+                        <div class="lbl" style="color: rgba(255,255,255,0.9); font-weight: 700;">NET P&amp;L STATUS
+                        </div>
+                        <span class="change" id="statPnlMarginBadge"
+                            style="background: rgba(255,255,255,0.22); color: #fff; font-weight: 800;">PROFIT
+                            (+0.0%)</span>
                     </div>
                 </div>
 
@@ -2496,9 +2533,12 @@
                 <div class="section-head">
                     <div style="display:flex; align-items:center; gap:10px;">
                         <h3 style="margin:0;">All Pair Registrations</h3>
-                        <span id="regTableCount" class="pending-pill" style="font-size:12px; font-weight:700; background:rgba(30,122,69,0.1); color:var(--court); border:1px solid var(--court); padding:2px 8px; border-radius:999px;">0 Pairs Found</span>
+                        <span id="regTableCount" class="pending-pill"
+                            style="font-size:12px; font-weight:700; background:rgba(30,122,69,0.1); color:var(--court); border:1px solid var(--court); padding:2px 8px; border-radius:999px;">0
+                            Pairs Found</span>
                     </div>
-                    <span class="action-link" style="cursor:pointer;" onclick="fetchAdminRegistrations(true)">🔄 Refresh from Database</span>
+                    <span class="action-link" style="cursor:pointer;" onclick="fetchAdminRegistrations(true)">🔄 Refresh
+                        from Database</span>
                 </div>
 
                 <!-- FILTER & SEARCH TOOLBAR -->
@@ -2554,50 +2594,68 @@
                 <div class="bracket-scheduler-card">
                     <div class="sched-toolbar">
                         <div>
-                            <h3 style="font-size:18px; font-weight:800; margin:0 0 4px; display:flex; align-items:center; gap:8px;">
+                            <h3
+                                style="font-size:18px; font-weight:800; margin:0 0 4px; display:flex; align-items:center; gap:8px;">
                                 <span>🏸 Visual Drag &amp; Drop Bracket Scheduler</span>
-                                <span class="pending-pill" style="background:rgba(30,122,69,0.12); color:var(--court); border:1px solid rgba(30,122,69,0.25); font-size:11px; padding:2px 8px;">Auto-Scales 8 / 16 / 32 Teams</span>
+                                <span class="pending-pill"
+                                    style="background:rgba(30,122,69,0.12); color:var(--court); border:1px solid rgba(30,122,69,0.25); font-size:11px; padding:2px 8px;">Auto-Scales
+                                    8 / 16 / 32 Teams</span>
                             </h3>
-                            <p style="font-size:12px; color:#64748b; margin:0;">Drag and drop registered teams into tournament match slots. Teams are locked on placement with 0 duplicates guaranteed.</p>
+                            <p style="font-size:12px; color:#64748b; margin:0;">Drag and drop registered teams into
+                                tournament match slots. Teams are locked on placement with 0 duplicates guaranteed.</p>
                         </div>
 
                         <!-- Category Switcher Pills -->
                         <div class="sched-cat-pills">
-                            <button type="button" class="sched-cat-pill active" id="btnSchedCatUnder35" onclick="switchSchedulerCategory('Below 35')">
+                            <button type="button" class="sched-cat-pill active" id="btnSchedCatUnder35"
+                                onclick="switchSchedulerCategory('Below 35')">
                                 <span>Below 35</span>
-                                <span id="schedCountBadgeUnder35" style="font-size:11px; opacity:0.85;">(32 Teams)</span>
+                                <span id="schedCountBadgeUnder35" style="font-size:11px; opacity:0.85;">(32
+                                    Teams)</span>
                             </button>
-                            <button type="button" class="sched-cat-pill" id="btnSchedCatAbove35" onclick="switchSchedulerCategory('Above 35')">
+                            <button type="button" class="sched-cat-pill" id="btnSchedCatAbove35"
+                                onclick="switchSchedulerCategory('Above 35')">
                                 <span>Above 35</span>
-                                <span id="schedCountBadgeAbove35" style="font-size:11px; opacity:0.85;">(32 Teams)</span>
+                                <span id="schedCountBadgeAbove35" style="font-size:11px; opacity:0.85;">(32
+                                    Teams)</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Actions & Controls Toolbar -->
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; background:#f8fafc; padding:10px 14px; border-radius:12px; border:1px solid #e2e8f0;">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; background:#f8fafc; padding:10px 14px; border-radius:12px; border:1px solid #e2e8f0;">
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                            <label style="font-size:11.5px; font-weight:700; color:#475569; margin:0;">Bracket Size:</label>
-                            <select id="schedBracketSizeSelect" class="sched-size-select" onchange="changeSchedulerBracketSize(this.value)">
+                            <label style="font-size:11.5px; font-weight:700; color:#475569; margin:0;">Bracket
+                                Size:</label>
+                            <select id="schedBracketSizeSelect" class="sched-size-select"
+                                onchange="changeSchedulerBracketSize(this.value)">
                                 <option value="auto">Auto-Detect from Registrations</option>
                                 <option value="32">32 Teams (Round of 32 · 16 Matches)</option>
                                 <option value="16">16 Teams (Round of 16 · 8 Matches)</option>
                                 <option value="8">8 Teams (Quarter-Finals · 4 Matches)</option>
                             </select>
-                            <span id="schedSizeIndicator" style="font-size:11px; font-weight:700; color:var(--court); background:rgba(30,122,69,0.08); padding:3px 8px; border-radius:6px;">Auto (32 Teams)</span>
+                            <span id="schedSizeIndicator"
+                                style="font-size:11px; font-weight:700; color:var(--court); background:rgba(30,122,69,0.08); padding:3px 8px; border-radius:6px;">Auto
+                                (32 Teams)</span>
                         </div>
 
                         <div class="sched-actions-bar">
-                            <button type="button" class="btn-sched-action" onclick="autoSeedBracket(true)" title="Randomly shuffle and pair all available teams with zero duplicates">
+                            <button type="button" class="btn-sched-action" onclick="autoSeedBracket(true)"
+                                title="Randomly shuffle and pair all available teams with zero duplicates">
                                 <span>🎲 Auto-Seed / Shuffle</span>
                             </button>
-                            <button type="button" class="btn-sched-action" onclick="autoSequenceTimesAndCourts()" title="Sequentially assign match times and alternate Court 1 / Court 2">
+                            <button type="button" class="btn-sched-action" onclick="autoSequenceTimesAndCourts()"
+                                title="Sequentially assign match times and alternate Court 1 / Court 2">
                                 <span>⏱️ Auto-Schedule Times &amp; Courts</span>
                             </button>
-                            <button type="button" class="btn-sched-action danger" onclick="clearBracketScheduler()" title="Remove all teams from slots back into pool">
+                            <button type="button" class="btn-sched-action danger" onclick="clearBracketScheduler()"
+                                title="Remove all teams from slots back into pool">
                                 <span>🧹 Clear Bracket</span>
                             </button>
-                            <button type="button" class="btn-sched-action primary" onclick="saveAndPublishBracketSchedule()" title="Save all bracket fixtures directly to server database">
+                            <button type="button" class="btn-sched-action primary"
+                                onclick="saveAndPublishBracketSchedule()"
+                                title="Save all bracket fixtures directly to server database">
                                 <span>💾 Save &amp; Publish Schedule</span>
                             </button>
                         </div>
@@ -2613,10 +2671,13 @@
                                 </div>
                                 <span id="schedPoolCountBadge" class="sched-pool-badge">32 Available</span>
                             </div>
-                            <input type="text" id="schedPoolSearchInput" class="sched-pool-search" placeholder="🔍 Search team, player, seed..." oninput="renderSchedulerTeamPool()" />
-                            <div style="font-size:10.5px; color:#64748b; margin-top:-4px; display:flex; justify-content:space-between;">
+                            <input type="text" id="schedPoolSearchInput" class="sched-pool-search"
+                                placeholder="🔍 Search team, player, seed..." oninput="renderSchedulerTeamPool()" />
+                            <div
+                                style="font-size:10.5px; color:#64748b; margin-top:-4px; display:flex; justify-content:space-between;">
                                 <span>💡 Drag card or click to place</span>
-                                <span id="schedSelectionHint" style="color:var(--court); font-weight:700; display:none;">Tap slot to assign</span>
+                                <span id="schedSelectionHint"
+                                    style="color:var(--court); font-weight:700; display:none;">Tap slot to assign</span>
                             </div>
                             <div id="schedPoolContainer" class="sched-pool-list">
                                 <!-- Dynamic Team Cards -->
@@ -2648,13 +2709,17 @@
                             <select id="matchPair1Select">
                                 <option value="">Select Pair 1 (Approved Teams)</option>
                             </select>
-                            <input type="text" id="matchPair1Custom" placeholder="Or enter Team 1 / Player names manually" style="margin-top:5px; font-size:12px; padding:7px 10px; border-radius:6px; border:1px solid #cbd5e1; width:100%; box-sizing:border-box;" />
+                            <input type="text" id="matchPair1Custom"
+                                placeholder="Or enter Team 1 / Player names manually"
+                                style="margin-top:5px; font-size:12px; padding:7px 10px; border-radius:6px; border:1px solid #cbd5e1; width:100%; box-sizing:border-box;" />
 
                             <label style="margin-top:10px;">Pair 2 (Select Registered Pair or Type Names)</label>
                             <select id="matchPair2Select">
                                 <option value="">Select Pair 2 (Approved Teams)</option>
                             </select>
-                            <input type="text" id="matchPair2Custom" placeholder="Or enter Team 2 / Player names manually" style="margin-top:5px; font-size:12px; padding:7px 10px; border-radius:6px; border:1px solid #cbd5e1; width:100%; box-sizing:border-box;" />
+                            <input type="text" id="matchPair2Custom"
+                                placeholder="Or enter Team 2 / Player names manually"
+                                style="margin-top:5px; font-size:12px; padding:7px 10px; border-radius:6px; border:1px solid #cbd5e1; width:100%; box-sizing:border-box;" />
 
                             <label>Tournament Round (Dropdown)</label>
                             <select id="matchRoundSelect">
@@ -2677,44 +2742,70 @@
                             <button type="submit" class="btn-submit">Schedule Match</button>
                         </form>
                         <div style="margin-top:16px; border-top:1px solid var(--line); padding-top:12px;">
-                            <h5 style="margin:0 0 8px 0; font-size:12px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Scheduled Fixtures Preview</h5>
+                            <h5
+                                style="margin:0 0 8px 0; font-size:12px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">
+                                Scheduled Fixtures Preview</h5>
                             <div id="scheduledFixturesList" style="max-height:220px; overflow-y:auto;"></div>
                         </div>
                     </div>
 
                     <!-- TOURNAMENT MATCH RESULTS & RECORDS HISTORY LIST -->
                     <div class="card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                             <div>
                                 <h4 style="margin:0 0 4px 0; display:flex; align-items:center; gap:8px;">
                                     <span>🏆 Match Results &amp; Tournament History</span>
-                                    <span id="matchResultsCountBadge" class="pending-pill" style="background:rgba(30,122,69,0.1); color:var(--court); border:1px solid var(--court); font-size:11px; padding:2px 8px; font-weight:800;">0 Matches</span>
+                                    <span id="matchResultsCountBadge" class="pending-pill"
+                                        style="background:rgba(30,122,69,0.1); color:var(--court); border:1px solid var(--court); font-size:11px; padding:2px 8px; font-weight:800;">0
+                                        Matches</span>
                                 </h4>
-                                <p style="margin:0; font-size:12px; color:#64748b;">Live scorecard and set breakdown of all tournament fixtures.</p>
+                                <p style="margin:0; font-size:12px; color:#64748b;">Live scorecard and set breakdown of
+                                    all tournament fixtures.</p>
                             </div>
                             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                                <button type="button" class="btn-action-top outline" onclick="window.fetchAdminMatchesReport(true)" style="font-size:12px; font-weight:700; cursor:pointer;" title="Refresh list from database">
+                                <button type="button" class="btn-action-top outline"
+                                    onclick="window.fetchAdminMatchesReport(true)"
+                                    style="font-size:12px; font-weight:700; cursor:pointer;"
+                                    title="Refresh list from database">
                                     🔄 Refresh
                                 </button>
-                                <button type="button" class="btn-action-top outline" onclick="window.exportAllTournamentMatchesCsv()" style="font-size:12px; border-color:var(--court); color:var(--court); font-weight:700; cursor:pointer;" title="Download full CSV spreadsheet">
+                                <button type="button" class="btn-action-top outline"
+                                    onclick="window.exportAllTournamentMatchesCsv()"
+                                    style="font-size:12px; border-color:var(--court); color:var(--court); font-weight:700; cursor:pointer;"
+                                    title="Download full CSV spreadsheet">
                                     📥 Export (.CSV)
                                 </button>
-                                <button type="button" class="btn-action-top outline" onclick="window.clearAllTournamentMatches()" style="font-size:12px; border-color:#ef4444; color:#ef4444; font-weight:700; cursor:pointer; background:rgba(239,68,68,0.05);" title="Delete all completed match records permanently from database">
+                                <button type="button" class="btn-action-top outline"
+                                    onclick="window.clearAllTournamentMatches()"
+                                    style="font-size:12px; border-color:#ef4444; color:#ef4444; font-weight:700; cursor:pointer; background:rgba(239,68,68,0.05);"
+                                    title="Delete all completed match records permanently from database">
                                     🗑️ Clear All History
                                 </button>
                             </div>
                         </div>
 
                         <!-- Category Filter & Search Bar -->
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; background:#f8fafc; padding:8px 12px; border-radius:10px; border:1px solid #e2e8f0;">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; background:#f8fafc; padding:8px 12px; border-radius:10px; border:1px solid #e2e8f0;">
                             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <button type="button" class="btn-action-top outline active" id="btnFilterCatAll" onclick="filterMatchReports('ALL')" style="font-size:11.5px; padding:4px 10px; border-radius:6px; background:var(--court); color:#fff; border-color:var(--court);">All</button>
-                                <button type="button" class="btn-action-top outline" id="btnFilterCatUnder35" onclick="filterMatchReports('Below 35')" style="font-size:11.5px; padding:4px 10px; border-radius:6px;">Below 35</button>
-                                <button type="button" class="btn-action-top outline" id="btnFilterCatAbove35" onclick="filterMatchReports('Above 35')" style="font-size:11.5px; padding:4px 10px; border-radius:6px;">Above 35</button>
+                                <button type="button" class="btn-action-top outline active" id="btnFilterCatAll"
+                                    onclick="filterMatchReports('ALL')"
+                                    style="font-size:11.5px; padding:4px 10px; border-radius:6px; background:var(--court); color:#fff; border-color:var(--court);">All</button>
+                                <button type="button" class="btn-action-top outline" id="btnFilterCatUnder35"
+                                    onclick="filterMatchReports('Below 35')"
+                                    style="font-size:11.5px; padding:4px 10px; border-radius:6px;">Below 35</button>
+                                <button type="button" class="btn-action-top outline" id="btnFilterCatAbove35"
+                                    onclick="filterMatchReports('Above 35')"
+                                    style="font-size:11.5px; padding:4px 10px; border-radius:6px;">Above 35</button>
                             </div>
                             <div style="position:relative; min-width:200px; flex:1; max-width:320px;">
-                                <input type="text" id="matchReportSearchInput" oninput="handleMatchReportSearch(this.value)" placeholder="🔍 Search player, court or winner..." style="width:100%; padding:6px 10px 6px 28px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px; outline:none;" />
-                                <span style="position:absolute; left:8px; top:50%; transform:translateY(-50%); font-size:11px; color:#94a3b8;">🔍</span>
+                                <input type="text" id="matchReportSearchInput"
+                                    oninput="handleMatchReportSearch(this.value)"
+                                    placeholder="🔍 Search player, court or winner..."
+                                    style="width:100%; padding:6px 10px 6px 28px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px; outline:none;" />
+                                <span
+                                    style="position:absolute; left:8px; top:50%; transform:translateY(-50%); font-size:11px; color:#94a3b8;">🔍</span>
                             </div>
                         </div>
 
@@ -2754,7 +2845,8 @@
             <div id="view-settings" class="tab-view">
                 <div class="section-head">
                     <h3>Tournament Settings &amp; Configuration</h3>
-                    <span class="action-link" onclick="fetchTournamentSettings()">🔄 Reload Settings from Database</span>
+                    <span class="action-link" onclick="fetchTournamentSettings()">🔄 Reload Settings from
+                        Database</span>
                 </div>
 
                 <div class="settings-box">
@@ -2839,6 +2931,14 @@
                                         <label>Max Pairs</label>
                                         <input type="number" id="cfg_cat_below35_max" value="32">
                                     </div>
+                                    <div>
+                                        <label>Winner Prize (INR)</label>
+                                        <input type="number" id="cfg_cat_below35_winner" value="7100">
+                                    </div>
+                                    <div>
+                                        <label>Runner-up Prize (INR)</label>
+                                        <input type="number" id="cfg_cat_below35_runner" value="2500">
+                                    </div>
                                 </div>
                             </div>
 
@@ -2861,20 +2961,31 @@
                                         <label>Max Pairs</label>
                                         <input type="number" id="cfg_cat_above35_max" value="32">
                                     </div>
+                                    <div>
+                                        <label>Winner Prize (INR)</label>
+                                        <input type="number" id="cfg_cat_above35_winner" value="7100">
+                                    </div>
+                                    <div>
+                                        <label>Runner-up Prize (INR)</label>
+                                        <input type="number" id="cfg_cat_above35_runner" value="2500">
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- 4. UPI PAYMENT INFO & DIRECT QR CODE UPLOAD -->
-                        <div class="settings-section-title" style="margin-top:14px;">UPI Payment Information &amp; QR Code</div>
+                        <div class="settings-section-title" style="margin-top:14px;">UPI Payment Information &amp; QR
+                            Code</div>
                         <div class="form-grid-2">
                             <div>
                                 <label>UPI ID (For Player QR/UPI)</label>
-                                <input type="text" id="cfg_upi_id" value="blistedx@okhdfcbank" placeholder="blistedx@okhdfcbank">
+                                <input type="text" id="cfg_upi_id" value="hemantkalra2006-2@okhdfcbank"
+                                    placeholder="hemantkalra2006-2@okhdfcbank">
                             </div>
                             <div>
                                 <label>Payee Name</label>
-                                <input type="text" id="cfg_upi_name" value="S.P. Badminton Club" placeholder="S.P. Badminton Club">
+                                <input type="text" id="cfg_upi_name" value="S.P. Badminton Club"
+                                    placeholder="S.P. Badminton Club">
                             </div>
                         </div>
 
@@ -2888,21 +2999,28 @@
                                     Official Payment QR Code
                                 </div>
                                 <div style="font-size:11px; color:#666; margin-bottom:10px; line-height:1.45;">
-                                    Directly upload a new QR Code image (PNG/JPG) or enter an image URL. Automatically updates server database &amp; player registration screens.
+                                    Directly upload a new QR Code image (PNG/JPG) or enter an image URL. Automatically
+                                    updates server database &amp; player registration screens.
                                 </div>
                                 <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
                                     <label class="btn-upload-qr" for="cfg_qr_file_input">
                                         📷 Upload New QR Image
                                     </label>
-                                    <input type="file" id="cfg_qr_file_input" accept="image/*" style="display:none;" onchange="handleAdminQrFileSelect(event)">
-                                    <button type="button" class="btn-reset-qr" id="cfg_qr_reset_btn" onclick="handleResetQrCode()" style="display:none;">
+                                    <input type="file" id="cfg_qr_file_input" accept="image/*" style="display:none;"
+                                        onchange="handleAdminQrFileSelect(event)">
+                                    <button type="button" class="btn-reset-qr" id="cfg_qr_reset_btn"
+                                        onclick="handleResetQrCode()" style="display:none;">
                                         ✕ Remove Upload
                                     </button>
-                                    <span id="cfg_qr_file_status" style="font-size:11px; color:var(--court); font-weight:600;"></span>
+                                    <span id="cfg_qr_file_status"
+                                        style="font-size:11px; color:var(--court); font-weight:600;"></span>
                                 </div>
                                 <div style="margin-top:10px;">
-                                    <label style="font-size:11px; color:#555;">Custom QR Code Image URL (Optional)</label>
-                                    <input type="text" id="cfg_upi_qr_url" value="qr_code.png" placeholder="qr_code.png or https://... image link" oninput="handleQrUrlInput(this.value)" style="margin-top:3px; font-size:12px;">
+                                    <label style="font-size:11px; color:#555;">Custom QR Code Image URL
+                                        (Optional)</label>
+                                    <input type="text" id="cfg_upi_qr_url" value="qr_code.png"
+                                        placeholder="qr_code.png or https://... image link"
+                                        oninput="handleQrUrlInput(this.value)" style="margin-top:3px; font-size:12px;">
                                 </div>
                                 <input type="hidden" id="cfg_qr_base64">
                                 <input type="hidden" id="cfg_qr_filename">
@@ -2913,28 +3031,37 @@
                         <div class="settings-section-title" style="margin-top:14px;">Official Tournament Logo</div>
                         <div class="admin-qr-card">
                             <div class="admin-qr-preview-box" style="background:#fff;">
-                                <img id="cfg_logo_preview_img" src="logo.png" alt="Tournament Logo Preview" style="object-fit:contain;">
+                                <img id="cfg_logo_preview_img" src="logo.png" alt="Tournament Logo Preview"
+                                    style="object-fit:contain;">
                             </div>
                             <div class="admin-qr-details">
                                 <div style="font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">
                                     Official Tournament Logo
                                 </div>
                                 <div style="font-size:11px; color:#666; margin-bottom:10px; line-height:1.45;">
-                                    Directly upload a new tournament logo (PNG/JPG/SVG) or enter an image URL. Automatically updates public dashboard, admin sidebar, TV screens, and player passes.
+                                    Directly upload a new tournament logo (PNG/JPG/SVG) or enter an image URL.
+                                    Automatically updates public dashboard, admin sidebar, TV screens, and player
+                                    passes.
                                 </div>
                                 <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
                                     <label class="btn-upload-qr" for="cfg_logo_file_input">
                                         📷 Upload New Logo Image
                                     </label>
-                                    <input type="file" id="cfg_logo_file_input" accept="image/*" style="display:none;" onchange="handleAdminLogoFileSelect(event)">
-                                    <button type="button" class="btn-reset-qr" id="cfg_logo_reset_btn" onclick="handleResetLogo()" style="display:none;">
+                                    <input type="file" id="cfg_logo_file_input" accept="image/*" style="display:none;"
+                                        onchange="handleAdminLogoFileSelect(event)">
+                                    <button type="button" class="btn-reset-qr" id="cfg_logo_reset_btn"
+                                        onclick="handleResetLogo()" style="display:none;">
                                         ✕ Remove Upload
                                     </button>
-                                    <span id="cfg_logo_file_status" style="font-size:11px; color:var(--court); font-weight:600;"></span>
+                                    <span id="cfg_logo_file_status"
+                                        style="font-size:11px; color:var(--court); font-weight:600;"></span>
                                 </div>
                                 <div style="margin-top:10px;">
                                     <label style="font-size:11px; color:#555;">Custom Logo Image URL (Optional)</label>
-                                    <input type="text" id="cfg_logo_url" value="/logo.png" placeholder="/logo.png or https://... image link" oninput="handleLogoUrlInput(this.value)" style="margin-top:3px; font-size:12px;">
+                                    <input type="text" id="cfg_logo_url" value="/logo.png"
+                                        placeholder="/logo.png or https://... image link"
+                                        oninput="handleLogoUrlInput(this.value)"
+                                        style="margin-top:3px; font-size:12px;">
                                 </div>
                                 <input type="hidden" id="cfg_logo_base64">
                                 <input type="hidden" id="cfg_logo_filename">
@@ -2954,42 +3081,51 @@
             <!-- ================= VIEW 6: WEB PUSH NOTIFICATIONS ================= -->
             <div id="view-notifications" class="tab-view">
                 <!-- METRICS STRIP -->
-                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 20px;">
+                <div class="stats-grid"
+                    style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 20px;">
                     <div class="stat-card" style="border-left: 3.5px solid #3b82f6;">
                         <div class="num" id="statPushTotalSubs" style="color:#3b82f6;">0</div>
                         <div class="lbl">Total Subscribers</div>
-                        <span class="change" id="statPushTotalBadge" style="background:#eff6ff; color:#1d4ed8; font-weight:700;">All Target Devices</span>
+                        <span class="change" id="statPushTotalBadge"
+                            style="background:#eff6ff; color:#1d4ed8; font-weight:700;">All Target Devices</span>
                     </div>
                     <div class="stat-card" style="border-left: 3.5px solid #16a34a;">
                         <div class="num" id="statPushPlayersSubs" style="color:#16a34a;">0</div>
                         <div class="lbl">Registered Players</div>
-                        <span class="change" id="statPushPlayersBadge" style="background:#dcfce7; color:#15803d; font-weight:700;">Subscribed Teams</span>
+                        <span class="change" id="statPushPlayersBadge"
+                            style="background:#dcfce7; color:#15803d; font-weight:700;">Subscribed Teams</span>
                     </div>
                     <div class="stat-card" style="border-left: 3.5px solid #f59e0b;">
                         <div class="num" id="statPushAdminSubs" style="color:#f59e0b;">0</div>
                         <div class="lbl">Tournament Admins</div>
-                        <span class="change" id="statPushAdminBadge" style="background:#fef3c7; color:#b45309; font-weight:700;">Admin Desk Devices</span>
+                        <span class="change" id="statPushAdminBadge"
+                            style="background:#fef3c7; color:#b45309; font-weight:700;">Admin Desk Devices</span>
                     </div>
                     <div class="stat-card" style="border-left: 3.5px solid #8b5cf6;">
                         <div class="num" id="statPushPublicSubs" style="color:#8b5cf6;">0</div>
                         <div class="lbl">General Visitors</div>
-                        <span class="change" id="statPushPublicBadge" style="background:#f5f3ff; color:#6d28d9; font-weight:700;">Public Spectators</span>
+                        <span class="change" id="statPushPublicBadge"
+                            style="background:#f5f3ff; color:#6d28d9; font-weight:700;">Public Spectators</span>
                     </div>
                 </div>
 
                 <div class="two-col" style="grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start;">
                     <!-- COMPOSE NOTIFICATION CARD -->
-                    <div class="card" style="background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:24px;">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+                    <div class="card"
+                        style="background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:24px;">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
                             <div>
-                                <h3 style="font-family:'Anton', sans-serif; font-size:22px; color:var(--ink); letter-spacing:0.02em; margin:0;">
+                                <h3
+                                    style="font-family:'Anton', sans-serif; font-size:22px; color:var(--ink); letter-spacing:0.02em; margin:0;">
                                     📢 Compose &amp; Broadcast Push Notification
                                 </h3>
                                 <div style="font-size:12px; color:#666; margin-top:3px;">
                                     Deliver encrypted instant native OS alerts to players, admins, or all subscribers.
                                 </div>
                             </div>
-                            <span style="background:rgba(30,122,69,0.1); color:var(--court); font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; border:1px solid rgba(30,122,69,0.25);">
+                            <span
+                                style="background:rgba(30,122,69,0.1); color:var(--court); font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; border:1px solid rgba(30,122,69,0.25);">
                                 VAPID ENCRYPTED
                             </span>
                         </div>
@@ -2997,26 +3133,34 @@
                         <form id="pushComposerForm" onsubmit="handleSendPushNotification(event)">
                             <!-- 1. AUDIENCE SELECTOR -->
                             <div style="margin-bottom:16px;">
-                                <label style="font-size:12px; font-weight:800; color:var(--ink); text-transform:uppercase; letter-spacing:0.04em; display:block; margin-bottom:8px;">
+                                <label
+                                    style="font-size:12px; font-weight:800; color:var(--ink); text-transform:uppercase; letter-spacing:0.04em; display:block; margin-bottom:8px;">
                                     Target Audience *
                                 </label>
-                                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
-                                    <label class="push-audience-card" style="cursor:pointer; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px; transition:all 0.2s; background:var(--paper);">
-                                        <input type="radio" name="pushAudience" value="ALL" checked onchange="updatePushAudienceUI()" style="accent-color:var(--court);">
+                                <div
+                                    style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
+                                    <label class="push-audience-card"
+                                        style="cursor:pointer; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px; transition:all 0.2s; background:var(--paper);">
+                                        <input type="radio" name="pushAudience" value="ALL" checked
+                                            onchange="updatePushAudienceUI()" style="accent-color:var(--court);">
                                         <div>
                                             <div style="font-size:12.5px; font-weight:700;">👥 All Users</div>
                                             <div style="font-size:10.5px; color:#666;">Public + Players + Admins</div>
                                         </div>
                                     </label>
-                                    <label class="push-audience-card" style="cursor:pointer; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px; transition:all 0.2s; background:var(--paper);">
-                                        <input type="radio" name="pushAudience" value="PLAYERS" onchange="updatePushAudienceUI()" style="accent-color:var(--court);">
+                                    <label class="push-audience-card"
+                                        style="cursor:pointer; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px; transition:all 0.2s; background:var(--paper);">
+                                        <input type="radio" name="pushAudience" value="PLAYERS"
+                                            onchange="updatePushAudienceUI()" style="accent-color:var(--court);">
                                         <div>
                                             <div style="font-size:12.5px; font-weight:700;">🏸 Players Only</div>
                                             <div style="font-size:10.5px; color:#666;">Registered Teams</div>
                                         </div>
                                     </label>
-                                    <label class="push-audience-card" style="cursor:pointer; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px; transition:all 0.2s; background:var(--paper);">
-                                        <input type="radio" name="pushAudience" value="ADMINS" onchange="updatePushAudienceUI()" style="accent-color:var(--court);">
+                                    <label class="push-audience-card"
+                                        style="cursor:pointer; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px; transition:all 0.2s; background:var(--paper);">
+                                        <input type="radio" name="pushAudience" value="ADMINS"
+                                            onchange="updatePushAudienceUI()" style="accent-color:var(--court);">
                                         <div>
                                             <div style="font-size:12.5px; font-weight:700;">🛡️ Admins Only</div>
                                             <div style="font-size:10.5px; color:#666;">Tournament Desk</div>
@@ -3027,39 +3171,56 @@
 
                             <!-- 2. QUICK TEMPLATE PRESET -->
                             <div style="margin-bottom:16px;">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                                    <label style="font-size:12px; font-weight:700; color:#444;">Quick Template Preset</label>
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                                    <label style="font-size:12px; font-weight:700; color:#444;">Quick Template
+                                        Preset</label>
                                     <span style="font-size:11px; color:#888;">Select to auto-fill</span>
                                 </div>
-                                <select id="pushTemplateSelect" onchange="applyPushTemplate(this.value)" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:12.5px; background:var(--paper); font-weight:600;">
+                                <select id="pushTemplateSelect" onchange="applyPushTemplate(this.value)"
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:12.5px; background:var(--paper); font-weight:600;">
                                     <option value="">-- Choose a Preset Template or write custom --</option>
-                                    <option value="schedule_out">📅 Match Schedule &amp; Court Timings Published</option>
+                                    <option value="schedule_out">📅 Match Schedule &amp; Court Timings Published
+                                    </option>
                                     <option value="live_score">⚡ Live Match In Progress on Court 1</option>
                                     <option value="reg_closing">⚠️ Registration Slots Closing in 24 Hours</option>
-                                    <option value="reg_status_approved">✅ Pair Registration Approved &amp; Pass Ready</option>
+                                    <option value="reg_status_approved">✅ Pair Registration Approved &amp; Pass Ready
+                                    </option>
                                     <option value="finals_alert">🏆 Grand Championship Finals Starting Now!</option>
                                 </select>
                             </div>
 
                             <!-- 3. NOTIFICATION TITLE -->
                             <div style="margin-bottom:14px;">
-                                <label style="font-size:12px; font-weight:700; color:#333; display:block; margin-bottom:4px;">Notification Title *</label>
-                                <input type="text" id="pushTitleInput" required placeholder="e.g. S.P. Tourney 3 · Schedule Live" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; font-weight:600;" oninput="updatePushPreview()">
+                                <label
+                                    style="font-size:12px; font-weight:700; color:#333; display:block; margin-bottom:4px;">Notification
+                                    Title *</label>
+                                <input type="text" id="pushTitleInput" required
+                                    placeholder="e.g. S.P. Tourney 3 · Schedule Live"
+                                    style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; font-weight:600;"
+                                    oninput="updatePushPreview()">
                                 <input type="hidden" id="pushUrlInput" value="/">
                             </div>
 
                             <!-- 4. MESSAGE BODY -->
                             <div style="margin-bottom:18px;">
-                                <label style="font-size:12px; font-weight:700; color:#333; display:block; margin-bottom:4px;">Notification Message Body *</label>
-                                <textarea id="pushMessageInput" rows="3" required placeholder="Type the update message to display on player/admin lock screens..." style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; resize:vertical; line-height:1.4;" oninput="updatePushPreview()"></textarea>
+                                <label
+                                    style="font-size:12px; font-weight:700; color:#333; display:block; margin-bottom:4px;">Notification
+                                    Message Body *</label>
+                                <textarea id="pushMessageInput" rows="3" required
+                                    placeholder="Type the update message to display on player/admin lock screens..."
+                                    style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; resize:vertical; line-height:1.4;"
+                                    oninput="updatePushPreview()"></textarea>
                             </div>
 
                             <!-- 5. ACTIONS -->
                             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                                <button type="submit" class="btn-submit" id="sendPushBtn" style="padding:12px 26px; font-size:13px; font-weight:700; background:linear-gradient(135deg, #16a34a 0%, #15803d 100%);">
+                                <button type="submit" class="btn-submit" id="sendPushBtn"
+                                    style="padding:12px 26px; font-size:13px; font-weight:700; background:linear-gradient(135deg, #16a34a 0%, #15803d 100%);">
                                     🚀 Broadcast Push Notification
                                 </button>
-                                <button type="button" class="btn-action-top outline" onclick="sendTestPushToSelf()" id="testPushBtn" style="padding:11px 18px; font-size:12.5px;">
+                                <button type="button" class="btn-action-top outline" onclick="sendTestPushToSelf()"
+                                    id="testPushBtn" style="padding:11px 18px; font-size:12.5px;">
                                     🧪 Send Test to My Browser
                                 </button>
                             </div>
@@ -3069,46 +3230,63 @@
                     <!-- PREVIEW & ADMIN DEVICE SUBSCRIPTION CARD -->
                     <div style="display:flex; flex-direction:column; gap:20px;">
                         <!-- ADMIN DEVICE SUBSCRIPTION STATUS CARD -->
-                        <div class="card" style="background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:20px;">
-                            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                        <div class="card"
+                            style="background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:20px;">
+                            <div
+                                style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
                                 <div style="display:flex; align-items:center; gap:8px;">
-                                    <div style="width:34px; height:34px; border-radius:50%; background:rgba(30,122,69,0.1); color:var(--court); display:flex; align-items:center; justify-content:center; font-size:16px;">
+                                    <div
+                                        style="width:34px; height:34px; border-radius:50%; background:rgba(30,122,69,0.1); color:var(--court); display:flex; align-items:center; justify-content:center; font-size:16px;">
                                         🔔
                                     </div>
                                     <div>
                                         <b style="font-size:13px; display:block;">Admin Device Subscription</b>
-                                        <span style="font-size:11px; color:#666;" id="adminSubStatusText">Checking permission...</span>
+                                        <span style="font-size:11px; color:#666;" id="adminSubStatusText">Checking
+                                            permission...</span>
                                     </div>
                                 </div>
-                                <span class="status-badge" id="adminSubBadge" style="background:#f1f5f9; color:#475569; font-size:10.5px;">CHECKING</span>
+                                <span class="status-badge" id="adminSubBadge"
+                                    style="background:#f1f5f9; color:#475569; font-size:10.5px;">CHECKING</span>
                             </div>
                             <div style="font-size:11.5px; color:#666; margin-bottom:14px; line-height:1.45;">
-                                Enable push notifications on this browser to receive instant admin alerts when new teams register or fixtures are completed.
+                                Enable push notifications on this browser to receive instant admin alerts when new teams
+                                register or fixtures are completed.
                             </div>
-                            <button type="button" class="btn-action-top outline" id="btnToggleAdminPush" onclick="handleToggleAdminPushSubscription()" style="width:100%; justify-content:center; font-weight:700;">
+                            <button type="button" class="btn-action-top outline" id="btnToggleAdminPush"
+                                onclick="handleToggleAdminPushSubscription()"
+                                style="width:100%; justify-content:center; font-weight:700;">
                                 Enable Push on this Device
                             </button>
                         </div>
 
                         <!-- LIVE MOBILE NOTIFICATION PREVIEW -->
-                        <div class="card" style="background:#090e0c; color:#fff; border:1.5px solid rgba(255,255,255,0.15); border-radius:18px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,0.4);">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; opacity:0.8; font-size:11px; text-transform:uppercase; letter-spacing:0.06em;">
+                        <div class="card"
+                            style="background:#090e0c; color:#fff; border:1.5px solid rgba(255,255,255,0.15); border-radius:18px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,0.4);">
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; opacity:0.8; font-size:11px; text-transform:uppercase; letter-spacing:0.06em;">
                                 <span>📱 Lock Screen Notification Preview</span>
                                 <span>Just Now</span>
                             </div>
 
                             <!-- SIMULATED OS NOTIFICATION SHADE -->
-                            <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:14px; backdrop-filter:blur(10px);">
+                            <div
+                                style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:14px; backdrop-filter:blur(10px);">
                                 <div style="display:flex; align-items:flex-start; gap:12px;">
-                                    <img id="previewNotifLogo" src="/logo.png" alt="Logo" style="width:38px; height:38px; object-fit:contain; border-radius:8px; background:#fff; padding:2px; flex-shrink:0;">
+                                    <img id="previewNotifLogo" src="/logo.png" alt="Logo"
+                                        style="width:38px; height:38px; object-fit:contain; border-radius:8px; background:#fff; padding:2px; flex-shrink:0;">
                                     <div style="flex:1; min-width:0;">
-                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
-                                            <span style="font-size:11px; font-weight:700; color:#4ade80; text-transform:uppercase; letter-spacing:0.05em;" id="previewNotifApp">SP BADMINTON · NOW</span>
+                                        <div
+                                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                                            <span
+                                                style="font-size:11px; font-weight:700; color:#4ade80; text-transform:uppercase; letter-spacing:0.05em;"
+                                                id="previewNotifApp">SP BADMINTON · NOW</span>
                                         </div>
-                                        <div style="font-size:13.5px; font-weight:800; color:#fff; line-height:1.2; margin-bottom:3px;" id="previewNotifTitle">
+                                        <div style="font-size:13.5px; font-weight:800; color:#fff; line-height:1.2; margin-bottom:3px;"
+                                            id="previewNotifTitle">
                                             S.M. Badminton Tourney 3
                                         </div>
-                                        <div style="font-size:12px; color:#cbd5e1; line-height:1.35;" id="previewNotifBody">
+                                        <div style="font-size:12px; color:#cbd5e1; line-height:1.35;"
+                                            id="previewNotifBody">
                                             Live Tournament Notification will be displayed here as you type.
                                         </div>
                                     </div>
@@ -3119,15 +3297,19 @@
                 </div>
 
                 <!-- RECENT DISPATCH HISTORY / DELIVERY LOG -->
-                <div class="card" style="margin-top:20px; background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:20px;">
+                <div class="card"
+                    style="margin-top:20px; background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:20px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                        <h4 style="margin:0; font-size:15px; font-weight:800; color:var(--ink);">📋 Push Notification Dispatch History</h4>
-                        <button type="button" class="btn-action-top outline" onclick="fetchPushStats(true)" style="padding:5px 12px; font-size:11px;">Refresh Logs</button>
+                        <h4 style="margin:0; font-size:15px; font-weight:800; color:var(--ink);">📋 Push Notification
+                            Dispatch History</h4>
+                        <button type="button" class="btn-action-top outline" onclick="fetchPushStats(true)"
+                            style="padding:5px 12px; font-size:11px;">Refresh Logs</button>
                     </div>
                     <div class="table-wrap">
                         <table style="width:100%; border-collapse:collapse; font-size:12px;">
                             <thead>
-                                <tr style="background:var(--paper); border-bottom:1.5px solid var(--line); text-align:left;">
+                                <tr
+                                    style="background:var(--paper); border-bottom:1.5px solid var(--line); text-align:left;">
                                     <th style="padding:10px 12px;">Time</th>
                                     <th style="padding:10px 12px;">Audience</th>
                                     <th style="padding:10px 12px;">Title</th>
@@ -3152,12 +3334,15 @@
             <div id="view-financials" class="tab-view">
                 <!-- MASTER P&L HERO CARD -->
                 <div class="pnl-hero-card">
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
                         <div>
-                            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; opacity:0.85; font-weight:700;">
+                            <div
+                                style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; opacity:0.85; font-weight:700;">
                                 Tournament Balance Sheet · Live P&amp;L Tracker
                             </div>
-                            <h2 id="finHeroTourneyTitle" style="font-family:'Anton', sans-serif; font-size:28px; letter-spacing:0.02em; margin-top:2px;">
+                            <h2 id="finHeroTourneyTitle"
+                                style="font-family:'Anton', sans-serif; font-size:28px; letter-spacing:0.02em; margin-top:2px;">
                                 S.P. BADMINTON TOURNEY 3 FINANCIALS
                             </h2>
                             <div style="font-size:12px; opacity:0.9; margin-top:3px;">
@@ -3165,8 +3350,10 @@
                             </div>
                         </div>
                         <div style="text-align:right;">
-                            <div style="font-size:10.5px; opacity:0.85; text-transform:uppercase; font-weight:700;">Net Financial Standing</div>
-                            <div style="font-family:'Space Mono', monospace; font-size:26px; font-weight:800; color:#4ade80;" id="heroNetPnlText">
+                            <div style="font-size:10.5px; opacity:0.85; text-transform:uppercase; font-weight:700;">Net
+                                Financial Standing</div>
+                            <div style="font-family:'Space Mono', monospace; font-size:26px; font-weight:800; color:#4ade80;"
+                                id="heroNetPnlText">
                                 +₹0
                             </div>
                             <div style="margin-top:4px;">
@@ -3179,34 +3366,42 @@
                         <div class="pnl-stat-chip">
                             <div class="chip-lbl">🏸 Registration Inflow</div>
                             <div class="chip-val" id="finRegInflow" style="color:#86efac;">₹0</div>
-                            <div style="font-size:10px; opacity:0.85; margin-top:3px;" id="finRegInflowSub">0 Approved Pairs × ₹1,000</div>
+                            <div style="font-size:10px; opacity:0.85; margin-top:3px;" id="finRegInflowSub">0 Approved
+                                Pairs × ₹1,000</div>
                         </div>
                         <div class="pnl-stat-chip">
                             <div class="chip-lbl">🤝 Sponsors Income</div>
                             <div class="chip-val" id="finSponsorsInflow" style="color:#fed7aa;">₹0</div>
-                            <div style="font-size:10px; opacity:0.85; margin-top:3px;" id="finSponsorsInflowSub">Received from Partners</div>
+                            <div style="font-size:10px; opacity:0.85; margin-top:3px;" id="finSponsorsInflowSub">
+                                Received from Partners</div>
                         </div>
                         <div class="pnl-stat-chip">
                             <div class="chip-lbl">💸 Total Outflow / Expenses</div>
                             <div class="chip-val" id="finTotalExpenses" style="color:#fca5a5;">₹0</div>
-                            <div style="font-size:10px; opacity:0.85; margin-top:3px;" id="finExpensesCountSub">0 Expense Entries</div>
+                            <div style="font-size:10px; opacity:0.85; margin-top:3px;" id="finExpensesCountSub">0
+                                Expense Entries</div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ACTION TOOLBAR -->
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
                     <div style="display:flex; gap:10px;">
-                        <button class="btn-submit" onclick="openAddExpenseModal()" style="padding:10px 18px; font-size:13px;">
+                        <button class="btn-submit" onclick="openAddExpenseModal()"
+                            style="padding:10px 18px; font-size:13px;">
                             + Add New Expense
                         </button>
-                        <button class="btn-submit" onclick="openAddSponsorModal()" style="background:#fff; color:var(--ink); border:1.5px solid var(--line); padding:10px 18px; font-size:13px;">
+                        <button class="btn-submit" onclick="openAddSponsorModal()"
+                            style="background:#fff; color:var(--ink); border:1.5px solid var(--line); padding:10px 18px; font-size:13px;">
                             + Add / Edit Sponsor Fund
                         </button>
                     </div>
                     <div style="display:flex; gap:10px;">
-                        <button class="btn-action-top outline" onclick="exportFinancialsCsv()">📥 Export P&amp;L CSV</button>
-                        <button class="btn-action-top outline" onclick="printFinancialsReport()">🖨️ Print Statement</button>
+                        <button class="btn-action-top outline" onclick="exportFinancialsCsv()">📥 Export P&amp;L
+                            CSV</button>
+                        <button class="btn-action-top outline" onclick="printFinancialsReport()">🖨️ Print
+                            Statement</button>
                         <button class="btn-action-top outline" onclick="fetchFinancialData(true)">🔄 Refresh</button>
                     </div>
                 </div>
@@ -3215,12 +3410,14 @@
                 <div class="two-col" style="grid-template-columns: 1.2fr 0.8fr; align-items:start;">
                     <!-- EXPENSES TABLE -->
                     <div class="card" style="padding:18px 20px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                             <div>
                                 <h4 style="margin-bottom:2px;">Tournament Expenses Ledger</h4>
                                 <div style="font-size:11.5px; color:#666;">All operational costs and vendor bills</div>
                             </div>
-                            <select id="expenseFilterCat" onchange="renderExpensesTable()" style="padding:6px 12px; border-radius:8px; border:1px solid var(--line); font-size:12px; font-weight:600;">
+                            <select id="expenseFilterCat" onchange="renderExpensesTable()"
+                                style="padding:6px 12px; border-radius:8px; border:1px solid var(--line); font-size:12px; font-weight:600;">
                                 <option value="ALL">All Categories</option>
                                 <option value="Shuttlecocks">Shuttlecocks</option>
                                 <option value="Trophies & Medals">Trophies &amp; Medals</option>
@@ -3258,7 +3455,8 @@
 
                     <!-- SPONSORS FUNDS TABLE -->
                     <div class="card" style="padding:18px 20px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                             <div>
                                 <h4 style="margin-bottom:2px;">Sponsorship Funds</h4>
                                 <div style="font-size:11.5px; color:#666;">Incoming partner contributions</div>
@@ -3292,15 +3490,21 @@
             <!-- MODAL: ADD / EDIT EXPENSE -->
             <div id="expenseModal" class="admin-modal-overlay">
                 <div class="admin-modal-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid var(--line); padding-bottom:12px;">
-                        <h3 style="font-family:'Anton', sans-serif; font-size:19px;" id="expenseModalTitle">Add Tournament Expense</h3>
-                        <button type="button" onclick="closeAdminModals()" style="background:none; border:none; font-size:20px; cursor:pointer; color:#777;">✕</button>
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid var(--line); padding-bottom:12px;">
+                        <h3 style="font-family:'Anton', sans-serif; font-size:19px;" id="expenseModalTitle">Add
+                            Tournament Expense</h3>
+                        <button type="button" onclick="closeAdminModals()"
+                            style="background:none; border:none; font-size:20px; cursor:pointer; color:#777;">✕</button>
                     </div>
                     <form onsubmit="saveExpenseSubmit(event)">
                         <input type="hidden" id="expIdInput">
                         <div style="margin-bottom:12px;">
-                            <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Expense Category *</label>
-                            <select id="expCategoryInput" required style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                            <label
+                                style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Expense
+                                Category *</label>
+                            <select id="expCategoryInput" required
+                                style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                                 <option value="Shuttlecocks">Shuttlecocks</option>
                                 <option value="Trophies & Medals">Trophies &amp; Medals</option>
                                 <option value="Court & Lighting">Court &amp; Lighting</option>
@@ -3312,27 +3516,43 @@
                             </select>
                         </div>
                         <div style="margin-bottom:12px;">
-                            <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Item / Description *</label>
-                            <input type="text" id="expItemInput" required placeholder="e.g. Yonex Mavis 350 Shuttles (6 Boxes)" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                            <label
+                                style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Item
+                                / Description *</label>
+                            <input type="text" id="expItemInput" required
+                                placeholder="e.g. Yonex Mavis 350 Shuttles (6 Boxes)"
+                                style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                         </div>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
                             <div>
-                                <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Amount in ₹ *</label>
-                                <input type="number" id="expAmountInput" required min="1" step="1" placeholder="4800" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; font-family:monospace; font-weight:700;">
+                                <label
+                                    style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Amount
+                                    in ₹ *</label>
+                                <input type="number" id="expAmountInput" required min="1" step="1" placeholder="4800"
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; font-family:monospace; font-weight:700;">
                             </div>
                             <div>
-                                <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Date *</label>
-                                <input type="date" id="expDateInput" required style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                                <label
+                                    style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Date
+                                    *</label>
+                                <input type="date" id="expDateInput" required
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                             </div>
                         </div>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
                             <div>
-                                <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Paid To / Vendor</label>
-                                <input type="text" id="expPaidToInput" placeholder="e.g. Yonex Sports" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                                <label
+                                    style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Paid
+                                    To / Vendor</label>
+                                <input type="text" id="expPaidToInput" placeholder="e.g. Yonex Sports"
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                             </div>
                             <div>
-                                <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Payment Mode</label>
-                                <select id="expModeInput" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                                <label
+                                    style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Payment
+                                    Mode</label>
+                                <select id="expModeInput"
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                                     <option value="UPI">UPI / Online</option>
                                     <option value="Cash">Cash</option>
                                     <option value="Bank Transfer">Bank Transfer</option>
@@ -3340,12 +3560,17 @@
                             </div>
                         </div>
                         <div style="margin-bottom:18px;">
-                            <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Notes / Invoice Ref (Optional)</label>
-                            <input type="text" id="expNotesInput" placeholder="e.g. Bill #881 or Advance paid" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                            <label
+                                style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Notes
+                                / Invoice Ref (Optional)</label>
+                            <input type="text" id="expNotesInput" placeholder="e.g. Bill #881 or Advance paid"
+                                style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                         </div>
                         <div style="display:flex; justify-content:flex-end; gap:10px;">
-                            <button type="button" class="btn-action-top outline" onclick="closeAdminModals()">Cancel</button>
-                            <button type="submit" class="btn-submit" id="saveExpenseBtn" style="padding:10px 22px;">Save Expense</button>
+                            <button type="button" class="btn-action-top outline"
+                                onclick="closeAdminModals()">Cancel</button>
+                            <button type="submit" class="btn-submit" id="saveExpenseBtn" style="padding:10px 22px;">Save
+                                Expense</button>
                         </div>
                     </form>
                 </div>
@@ -3354,40 +3579,61 @@
             <!-- MODAL: ADD / EDIT SPONSOR FUND -->
             <div id="sponsorModal" class="admin-modal-overlay">
                 <div class="admin-modal-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid var(--line); padding-bottom:12px;">
-                        <h3 style="font-family:'Anton', sans-serif; font-size:19px;" id="sponsorModalTitle">Add / Update Sponsor Fund</h3>
-                        <button type="button" onclick="closeAdminModals()" style="background:none; border:none; font-size:20px; cursor:pointer; color:#777;">✕</button>
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid var(--line); padding-bottom:12px;">
+                        <h3 style="font-family:'Anton', sans-serif; font-size:19px;" id="sponsorModalTitle">Add / Update
+                            Sponsor Fund</h3>
+                        <button type="button" onclick="closeAdminModals()"
+                            style="background:none; border:none; font-size:20px; cursor:pointer; color:#777;">✕</button>
                     </div>
                     <form onsubmit="saveSponsorFundSubmit(event)">
                         <input type="hidden" id="sponIdInput">
                         <div style="margin-bottom:12px;">
-                            <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Sponsor / Partner Name *</label>
-                            <input type="text" id="sponNameInput" required placeholder="e.g. Suryodaya Badminton Club" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                            <label
+                                style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Sponsor
+                                / Partner Name *</label>
+                            <input type="text" id="sponNameInput" required placeholder="e.g. Suryodaya Badminton Club"
+                                style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                         </div>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
                             <div>
-                                <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Sponsorship Tier</label>
-                                <input type="text" id="sponTierInput" placeholder="Title Host / Partner" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                                <label
+                                    style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Sponsorship
+                                    Tier</label>
+                                <input type="text" id="sponTierInput" placeholder="Title Host / Partner"
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                             </div>
                             <div>
-                                <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Contact Person / Phone</label>
-                                <input type="text" id="sponContactInput" placeholder="Name or Contact" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                                <label
+                                    style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Contact
+                                    Person / Phone</label>
+                                <input type="text" id="sponContactInput" placeholder="Name or Contact"
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                             </div>
                         </div>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
                             <div>
-                                <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Promised Amount (₹) *</label>
-                                <input type="number" id="sponPromisedInput" required min="0" placeholder="10000" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; font-family:monospace; font-weight:700;">
+                                <label
+                                    style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Promised
+                                    Amount (₹) *</label>
+                                <input type="number" id="sponPromisedInput" required min="0" placeholder="10000"
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; font-family:monospace; font-weight:700;">
                             </div>
                             <div>
-                                <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Received Amount (₹) *</label>
-                                <input type="number" id="sponReceivedInput" required min="0" placeholder="10000" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; font-family:monospace; font-weight:700;">
+                                <label
+                                    style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Received
+                                    Amount (₹) *</label>
+                                <input type="number" id="sponReceivedInput" required min="0" placeholder="10000"
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; font-family:monospace; font-weight:700;">
                             </div>
                         </div>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
                             <div>
-                                <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Payment Mode</label>
-                                <select id="sponModeInput" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                                <label
+                                    style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Payment
+                                    Mode</label>
+                                <select id="sponModeInput"
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                                     <option value="Direct Bank">Direct Bank</option>
                                     <option value="UPI">UPI</option>
                                     <option value="Cash">Cash</option>
@@ -3395,8 +3641,10 @@
                                 </select>
                             </div>
                             <div>
-                                <label style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Status</label>
-                                <select id="sponStatusInput" style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
+                                <label
+                                    style="font-size:11.5px; font-weight:700; color:#444; display:block; margin-bottom:4px;">Status</label>
+                                <select id="sponStatusInput"
+                                    style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px;">
                                     <option value="RECEIVED">RECEIVED (Full)</option>
                                     <option value="PARTIAL">PARTIAL (Pending)</option>
                                     <option value="COMMITTED">COMMITTED</option>
@@ -3404,8 +3652,10 @@
                             </div>
                         </div>
                         <div style="display:flex; justify-content:flex-end; gap:10px;">
-                            <button type="button" class="btn-action-top outline" onclick="closeAdminModals()">Cancel</button>
-                            <button type="submit" class="btn-submit" id="saveSponsorBtn" style="padding:10px 22px;">Save Sponsor Fund</button>
+                            <button type="button" class="btn-action-top outline"
+                                onclick="closeAdminModals()">Cancel</button>
+                            <button type="submit" class="btn-submit" id="saveSponsorBtn" style="padding:10px 22px;">Save
+                                Sponsor Fund</button>
                         </div>
                     </form>
                 </div>
@@ -3414,20 +3664,27 @@
             <!-- MODAL: EDIT PLAYER REGISTRATION -->
             <div id="editRegModal" class="admin-modal-overlay">
                 <div class="admin-modal-card" style="max-width:680px; width:100%; max-height:90vh; overflow-y:auto;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:12px;">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:12px;">
                         <div>
-                            <h3 style="font-family:'Anton', sans-serif; font-size:20px; letter-spacing:0.02em; color:var(--court-deep); margin:0;" id="editRegModalTitle">✏️ Edit Player Registration</h3>
-                            <span style="font-size:11.5px; color:#777;" id="editRegSubtitle">Registration ID: SP3-XXXX</span>
+                            <h3 style="font-family:'Anton', sans-serif; font-size:20px; letter-spacing:0.02em; color:var(--court-deep); margin:0;"
+                                id="editRegModalTitle">✏️ Edit Player Registration</h3>
+                            <span style="font-size:11.5px; color:#777;" id="editRegSubtitle">Registration ID:
+                                SP3-XXXX</span>
                         </div>
-                        <button type="button" onclick="closeAdminModals()" style="background:none; border:none; font-size:20px; cursor:pointer; color:#777;">✕</button>
+                        <button type="button" onclick="closeAdminModals()"
+                            style="background:none; border:none; font-size:20px; cursor:pointer; color:#777;">✕</button>
                     </div>
                     <form onsubmit="handleEditRegSubmit(event)">
                         <input type="hidden" id="editRegId">
 
                         <!-- CATEGORY SELECTION -->
                         <div style="margin-bottom:14px;">
-                            <label style="font-size:11.5px; font-weight:700; color:#333; display:block; margin-bottom:4px;">Championship Category *</label>
-                            <select id="editCategory" required style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; font-weight:600; background:var(--paper);">
+                            <label
+                                style="font-size:11.5px; font-weight:700; color:#333; display:block; margin-bottom:4px;">Championship
+                                Category *</label>
+                            <select id="editCategory" required
+                                style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); font-size:13px; font-weight:600; background:var(--paper);">
                                 <option value="Below 35">Below 35</option>
                                 <option value="Above 35">Above 35</option>
                                 <option value="MEN_DOUBLES_OPEN">Men's Doubles Open</option>
@@ -3436,32 +3693,50 @@
                         </div>
 
                         <!-- PLAYER 1 DETAILS -->
-                        <div style="background:rgba(30, 122, 69, 0.06); border:1px solid rgba(30, 122, 69, 0.22); border-radius:12px; padding:12px; margin-bottom:14px;">
-                            <div style="font-size:12.5px; font-weight:800; color:var(--court-deep); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                        <div
+                            style="background:rgba(30, 122, 69, 0.06); border:1px solid rgba(30, 122, 69, 0.22); border-radius:12px; padding:12px; margin-bottom:14px;">
+                            <div
+                                style="font-size:12.5px; font-weight:800; color:var(--court-deep); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
                                 👤 Player 1 (Lead / Contact)
                             </div>
                             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
                                 <div>
-                                    <label style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Full Name *</label>
-                                    <input type="text" id="editP1Name" required placeholder="Player 1 Name" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                                    <label
+                                        style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Full
+                                        Name *</label>
+                                    <input type="text" id="editP1Name" required placeholder="Player 1 Name"
+                                        style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                                 </div>
                                 <div>
-                                    <label style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Mobile (10 digits) *</label>
-                                    <input type="tel" id="editP1Phone" required placeholder="10-digit mobile" maxlength="10" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                                    <label
+                                        style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Mobile
+                                        (10 digits) *</label>
+                                    <input type="tel" id="editP1Phone" required placeholder="10-digit mobile"
+                                        maxlength="10"
+                                        style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                                 </div>
                             </div>
                             <div style="display:grid; grid-template-columns:1.2fr 1fr 0.8fr; gap:10px;">
                                 <div>
-                                    <label style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Email Address *</label>
-                                    <input type="email" id="editP1Email" required placeholder="player@email.com" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                                    <label
+                                        style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Email
+                                        Address *</label>
+                                    <input type="email" id="editP1Email" required placeholder="player@email.com"
+                                        style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                                 </div>
                                 <div>
-                                    <label style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Date of Birth</label>
-                                    <input type="date" id="editP1Dob" onchange="calcEditAge(1)" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                                    <label
+                                        style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Date
+                                        of Birth</label>
+                                    <input type="date" id="editP1Dob" onchange="calcEditAge(1)"
+                                        style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                                 </div>
                                 <div>
-                                    <label style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">T-Shirt Size</label>
-                                    <select id="editP1Tshirt" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                                    <label
+                                        style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">T-Shirt
+                                        Size</label>
+                                    <select id="editP1Tshirt"
+                                        style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                                         <option value="S">S</option>
                                         <option value="M">M</option>
                                         <option value="L">L</option>
@@ -3473,32 +3748,49 @@
                         </div>
 
                         <!-- PLAYER 2 DETAILS -->
-                        <div style="background:rgba(59, 130, 246, 0.06); border:1px solid rgba(59, 130, 246, 0.22); border-radius:12px; padding:12px; margin-bottom:14px;">
-                            <div style="font-size:12.5px; font-weight:800; color:#2563eb; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                        <div
+                            style="background:rgba(59, 130, 246, 0.06); border:1px solid rgba(59, 130, 246, 0.22); border-radius:12px; padding:12px; margin-bottom:14px;">
+                            <div
+                                style="font-size:12.5px; font-weight:800; color:#2563eb; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
                                 👥 Player 2 (Doubles Partner)
                             </div>
                             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
                                 <div>
-                                    <label style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Partner Full Name</label>
-                                    <input type="text" id="editP2Name" placeholder="Partner Name" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                                    <label
+                                        style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Partner
+                                        Full Name</label>
+                                    <input type="text" id="editP2Name" placeholder="Partner Name"
+                                        style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                                 </div>
                                 <div>
-                                    <label style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Partner Mobile</label>
-                                    <input type="tel" id="editP2Phone" placeholder="10-digit mobile" maxlength="10" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                                    <label
+                                        style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Partner
+                                        Mobile</label>
+                                    <input type="tel" id="editP2Phone" placeholder="10-digit mobile" maxlength="10"
+                                        style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                                 </div>
                             </div>
                             <div style="display:grid; grid-template-columns:1.2fr 1fr 0.8fr; gap:10px;">
                                 <div>
-                                    <label style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Partner Email</label>
-                                    <input type="email" id="editP2Email" placeholder="partner@email.com" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                                    <label
+                                        style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Partner
+                                        Email</label>
+                                    <input type="email" id="editP2Email" placeholder="partner@email.com"
+                                        style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                                 </div>
                                 <div>
-                                    <label style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Partner Date of Birth</label>
-                                    <input type="date" id="editP2Dob" onchange="calcEditAge(2)" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                                    <label
+                                        style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">Partner
+                                        Date of Birth</label>
+                                    <input type="date" id="editP2Dob" onchange="calcEditAge(2)"
+                                        style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                                 </div>
                                 <div>
-                                    <label style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">T-Shirt Size</label>
-                                    <select id="editP2Tshirt" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                                    <label
+                                        style="font-size:11px; font-weight:700; color:#555; display:block; margin-bottom:3px;">T-Shirt
+                                        Size</label>
+                                    <select id="editP2Tshirt"
+                                        style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                                         <option value="">None</option>
                                         <option value="S">S</option>
                                         <option value="M">M</option>
@@ -3513,16 +3805,25 @@
                         <!-- PAYMENT & VERIFICATION STATUS -->
                         <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:12px;">
                             <div>
-                                <label style="font-size:11px; font-weight:700; color:#444; display:block; margin-bottom:3px;">UPI UTR / Ref No.</label>
-                                <input type="text" id="editPaymentUtr" placeholder="12-digit UTR" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12px; font-family:monospace; font-weight:700;">
+                                <label
+                                    style="font-size:11px; font-weight:700; color:#444; display:block; margin-bottom:3px;">UPI
+                                    UTR / Ref No.</label>
+                                <input type="text" id="editPaymentUtr" placeholder="12-digit UTR"
+                                    style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12px; font-family:monospace; font-weight:700;">
                             </div>
                             <div>
-                                <label style="font-size:11px; font-weight:700; color:#444; display:block; margin-bottom:3px;">Entry Fee (₹)</label>
-                                <input type="number" id="editPaymentAmount" placeholder="1000" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12px; font-family:monospace; font-weight:700;">
+                                <label
+                                    style="font-size:11px; font-weight:700; color:#444; display:block; margin-bottom:3px;">Entry
+                                    Fee (₹)</label>
+                                <input type="number" id="editPaymentAmount" placeholder="1000"
+                                    style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12px; font-family:monospace; font-weight:700;">
                             </div>
                             <div>
-                                <label style="font-size:11px; font-weight:700; color:#444; display:block; margin-bottom:3px;">Verification Status *</label>
-                                <select id="editStatus" required style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12px; font-weight:700;">
+                                <label
+                                    style="font-size:11px; font-weight:700; color:#444; display:block; margin-bottom:3px;">Verification
+                                    Status *</label>
+                                <select id="editStatus" required
+                                    style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12px; font-weight:700;">
                                     <option value="PENDING">PENDING</option>
                                     <option value="APPROVED">APPROVED</option>
                                     <option value="REJECTED">REJECTED</option>
@@ -3531,13 +3832,18 @@
                         </div>
 
                         <div style="margin-bottom:16px;">
-                            <label style="font-size:11px; font-weight:700; color:#444; display:block; margin-bottom:3px;">Admin Notes / Remarks</label>
-                            <input type="text" id="editAdminNotes" placeholder="e.g. Payment verified, Aadhaar checked" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
+                            <label
+                                style="font-size:11px; font-weight:700; color:#444; display:block; margin-bottom:3px;">Admin
+                                Notes / Remarks</label>
+                            <input type="text" id="editAdminNotes" placeholder="e.g. Payment verified, Aadhaar checked"
+                                style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12.5px;">
                         </div>
 
                         <div style="display:flex; justify-content:flex-end; gap:10px;">
-                            <button type="button" class="btn-action-top outline" onclick="closeAdminModals()">Cancel</button>
-                            <button type="submit" class="btn-submit" id="saveEditRegBtn" style="padding:9px 20px;">💾 Save Changes</button>
+                            <button type="button" class="btn-action-top outline"
+                                onclick="closeAdminModals()">Cancel</button>
+                            <button type="submit" class="btn-submit" id="saveEditRegBtn" style="padding:9px 20px;">💾
+                                Save Changes</button>
                         </div>
                     </form>
                 </div>
@@ -3559,7 +3865,7 @@
             if (oldStored && oldStored.includes('script.google.com')) {
                 localStorage.removeItem('SP3_SCRIPT_URL');
             }
-        } catch (e) {}
+        } catch (e) { }
 
         const SCRIPT_URL = (function () {
             if (typeof window !== "undefined" && window.location && window.location.protocol.startsWith("http")) {
@@ -3581,7 +3887,7 @@
                     const parsed = JSON.parse(cached);
                     if (Array.isArray(parsed) && parsed.length > 0) return parsed;
                 }
-            } catch (e) {}
+            } catch (e) { }
             return [];
         })();
         let allFinancials = { summary: {}, expenses: [], sponsors: [], categoryTotals: {} };
@@ -3624,8 +3930,8 @@
 
             if (viewName === 'schedule') {
                 fetchAdminMatchesReport();
-                try { initBracketScheduler(); } catch (e) {}
-                try { renderAdminBracketTree(); } catch (e) {}
+                try { initBracketScheduler(); } catch (e) { }
+                try { renderAdminBracketTree(); } catch (e) { }
             }
 
             // If switching to settings tab, ensure fields are populated immediately
@@ -3679,7 +3985,7 @@
             try { fetchFinancialData(); } catch (e) { }
         }
 
-        
+
         function applyTournamentSettingsToUI(res) {
             if (!res) return;
             currentSettings = res.settings || {};
@@ -3696,7 +4002,7 @@
             if (document.getElementById('cfg_flash_active')) document.getElementById('cfg_flash_active').value = currentSettings.flash_active || "YES";
             if (document.getElementById('cfg_registration_status')) document.getElementById('cfg_registration_status').value = currentSettings.registration_status || "OPEN";
             if (document.getElementById('cfg_admin_pin')) document.getElementById('cfg_admin_pin').value = currentSettings.admin_pin || "9903";
-            if (document.getElementById('cfg_upi_id')) document.getElementById('cfg_upi_id').value = currentSettings.upi_id || "blistedx@okhdfcbank";
+            if (document.getElementById('cfg_upi_id')) document.getElementById('cfg_upi_id').value = currentSettings.upi_id || "hemantkalra2006-2@okhdfcbank";
             if (document.getElementById('cfg_upi_name')) document.getElementById('cfg_upi_name').value = currentSettings.upi_name || "S.P. Badminton Club";
             if (document.getElementById('cfg_upi_qr_url')) document.getElementById('cfg_upi_qr_url').value = currentSettings.upi_qr_url || "";
             if (document.getElementById('cfg_qr_preview_img')) document.getElementById('cfg_qr_preview_img').src = resolveQrImageUrl(currentSettings.upi_qr_url, currentSettings.upi_id, currentSettings.upi_name, currentSettings.entry_fee || '1000');
@@ -3723,19 +4029,23 @@
                     if (cat.status && document.getElementById('cfg_cat_below35_status')) document.getElementById('cfg_cat_below35_status').value = cat.status;
                     if (document.getElementById('cfg_cat_below35_fee')) document.getElementById('cfg_cat_below35_fee').value = feeVal;
                     if (document.getElementById('cfg_cat_below35_max')) document.getElementById('cfg_cat_below35_max').value = maxVal;
+                    if (document.getElementById('cfg_cat_below35_winner')) document.getElementById('cfg_cat_below35_winner').value = cat.winnerPrize || "7100";
+                    if (document.getElementById('cfg_cat_below35_runner')) document.getElementById('cfg_cat_below35_runner').value = cat.runnerUpPrize || "2500";
                 } else if (cName.includes('above')) {
                     if (cat.status && document.getElementById('cfg_cat_above35_status')) document.getElementById('cfg_cat_above35_status').value = cat.status;
                     if (document.getElementById('cfg_cat_above35_fee')) document.getElementById('cfg_cat_above35_fee').value = feeVal;
                     if (document.getElementById('cfg_cat_above35_max')) document.getElementById('cfg_cat_above35_max').value = maxVal;
+                    if (document.getElementById('cfg_cat_above35_winner')) document.getElementById('cfg_cat_above35_winner').value = cat.winnerPrize || "7100";
+                    if (document.getElementById('cfg_cat_above35_runner')) document.getElementById('cfg_cat_above35_runner').value = cat.runnerUpPrize || "2500";
                 }
             });
 
             // Re-render dashboard stats to reflect any fee changes
             if (allRegistrations && allRegistrations.length > 0) {
-                try { updateDashboardStats(allRegistrations); } catch(e) {}
+                try { updateDashboardStats(allRegistrations); } catch (e) { }
             }
             if (allFinancials && allFinancials.summary) {
-                try { renderFinancialsUI(allFinancials); } catch(e) {}
+                try { renderFinancialsUI(allFinancials); } catch (e) { }
             }
         }
 
@@ -3769,7 +4079,7 @@
                         renderAdminScheduleList();
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function fetchAdminRegistrations(forceNotify) {
@@ -3782,7 +4092,7 @@
             const onSuccess = function (res) {
                 if (res && res.success && Array.isArray(res.registrations)) {
                     allRegistrations = res.registrations;
-                    try { localStorage.setItem('sp3_cache_admin_regs', JSON.stringify(res.registrations)); } catch (e) {}
+                    try { localStorage.setItem('sp3_cache_admin_regs', JSON.stringify(res.registrations)); } catch (e) { }
                     if (forceNotify) showToast("Registrations updated from database!");
                 } else if (res && !res.success) {
                     console.warn("Sync error:", res.error);
@@ -3791,7 +4101,7 @@
                 updateDashboardStats(allRegistrations);
                 applyFilters();
                 populateMatchPairDropdowns();
-                try { initBracketScheduler(); } catch (e) {}
+                try { initBracketScheduler(); } catch (e) { }
                 renderActivityLog(allRegistrations);
             };
 
@@ -4221,10 +4531,10 @@
                 } else if (res && res.success && (!res.schedule || res.schedule.length === 0)) {
                     allAdminSchedule = [];
                 }
-                try { localStorage.setItem('sp3_cached_schedule', JSON.stringify(allAdminSchedule)); } catch (e) {}
+                try { localStorage.setItem('sp3_cached_schedule', JSON.stringify(allAdminSchedule)); } catch (e) { }
                 renderAdminScheduleList();
-                try { initBracketScheduler(); } catch (e) {}
-                try { renderAdminBracketTree(); } catch (e) {}
+                try { initBracketScheduler(); } catch (e) { }
+                try { renderAdminBracketTree(); } catch (e) { }
             };
 
             if (isGAS) {
@@ -4284,7 +4594,7 @@
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ action: "adminDeleteScheduleMatch", pin: currentPin, matchId: matchId })
-                }).catch(() => {});
+                }).catch(() => { });
             }
         }
 
@@ -4297,15 +4607,15 @@
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ action: "adminSaveMatchSchedule", pin: currentPin, schedule: allAdminSchedule })
                 })
-                .then(r => r.json())
-                .then(res => {
-                    if (res && res.success) {
-                        console.log('Match schedule saved to server & database successfully.');
-                    }
-                })
-                .catch(err => {
-                    console.error('Error saving match schedule:', err);
-                });
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res && res.success) {
+                            console.log('Match schedule saved to server & database successfully.');
+                        }
+                    })
+                    .catch(err => {
+                        console.error('Error saving match schedule:', err);
+                    });
             }
         }
 
@@ -4330,7 +4640,7 @@
             const targetCat = cat || currentSchedCat;
             return (allRegistrations || []).filter(r => {
                 const c = (r.category || '').trim();
-                const matchCat = (targetCat === 'Below 35') 
+                const matchCat = (targetCat === 'Below 35')
                     ? (c === 'Below 35' || c === 'Under 35' || c.toLowerCase().includes('below') || c.toLowerCase().includes('under'))
                     : (c === 'Above 35' || c.toLowerCase().includes('above'));
                 const statusOk = (r.status === 'APPROVED' || r.status === 'CONFIRMED' || r.paymentStatus === 'VERIFIED' || r.payment_status === 'VERIFIED');
@@ -4717,7 +5027,7 @@
 
             let data = window._draggingSchedData;
             if (!data && e.dataTransfer) {
-                try { data = JSON.parse(e.dataTransfer.getData('text/plain')); } catch (err) {}
+                try { data = JSON.parse(e.dataTransfer.getData('text/plain')); } catch (err) { }
             }
             if (!data) return;
 
@@ -4923,22 +5233,22 @@
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ action: "adminSaveMatchSchedule", pin: currentPin, schedule: combinedSchedule })
                 })
-                .then(r => r.json())
-                .then(res => {
-                    if (res && res.success) {
-                        allAdminSchedule = combinedSchedule;
-                        try { localStorage.setItem('sp3_cache_admin_schedule', JSON.stringify(combinedSchedule)); } catch (e) {}
-                        renderAdminScheduleList();
-                        renderAdminBracketTree();
-                        showToast(`🎉 ${newCatMatches.length} fixtures for ${currentSchedCat} successfully published to database & live scoreboard!`);
-                    } else {
-                        alert(res?.error || 'Failed to save match schedule.');
-                    }
-                })
-                .catch(err => {
-                    console.error('Error saving match schedule:', err);
-                    alert('Error communicating with server: ' + err.message);
-                });
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res && res.success) {
+                            allAdminSchedule = combinedSchedule;
+                            try { localStorage.setItem('sp3_cache_admin_schedule', JSON.stringify(combinedSchedule)); } catch (e) { }
+                            renderAdminScheduleList();
+                            renderAdminBracketTree();
+                            showToast(`🎉 ${newCatMatches.length} fixtures for ${currentSchedCat} successfully published to database & live scoreboard!`);
+                        } else {
+                            alert(res?.error || 'Failed to save match schedule.');
+                        }
+                    })
+                    .catch(err => {
+                        console.error('Error saving match schedule:', err);
+                        alert('Error communicating with server: ' + err.message);
+                    });
             } else {
                 allAdminSchedule = combinedSchedule;
                 renderAdminScheduleList();
@@ -4977,7 +5287,7 @@
                 try {
                     const d = new Date(dt);
                     formattedTime = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                } catch(err) {}
+                } catch (err) { }
             }
 
             const newMatch = {
@@ -5079,7 +5389,7 @@
             if (filenameInput) filenameInput.value = "";
             if (fileStatus) fileStatus.innerText = "";
             if (resetBtn) resetBtn.style.display = "none";
-            
+
             const fallbackUrl = (qrUrlInput && qrUrlInput.value.trim()) ? qrUrlInput.value.trim() : ((currentSettings && currentSettings.upi_qr_url) ? currentSettings.upi_qr_url : "qr_code.png");
             if (previewImg) previewImg.src = fallbackUrl;
         }
@@ -5146,28 +5456,28 @@
             if (sbLogo) sbLogo.src = fallbackUrl;
         }
 
-        
-    function resolveQrImageUrl(rawUrl, upiId, upiName, amount) {
-      if (!rawUrl || rawUrl.trim() === '') {
-        if (upiId && upiId.includes('@')) {
-          const upiStr = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(upiName || 'S.P. Badminton Club') + '&am=' + encodeURIComponent(amount || '1000') + '&cu=INR';
-          return 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(upiStr);
+
+        function resolveQrImageUrl(rawUrl, upiId, upiName, amount) {
+            if (!rawUrl || rawUrl.trim() === '') {
+                if (upiId && upiId.includes('@')) {
+                    const upiStr = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(upiName || 'S.P. Badminton Club') + '&am=' + encodeURIComponent(amount || '1000') + '&cu=INR';
+                    return 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(upiStr);
+                }
+                return 'qr_code.png';
+            }
+
+            let u = rawUrl.trim();
+            if (u.startsWith('data:image') || u.startsWith('blob:')) return u;
+
+            if (u.includes('drive.google.com') || u.includes('docs.google.com')) {
+                const match = u.match(/(?:id=|\/d\/)([a-zA-Z0-9_-]{20,})/);
+                if (match && match[1]) {
+                    return 'https://lh3.googleusercontent.com/d/' + match[1];
+                }
+            }
+
+            return u;
         }
-        return 'qr_code.png';
-      }
-
-      let u = rawUrl.trim();
-      if (u.startsWith('data:image') || u.startsWith('blob:')) return u;
-
-      if (u.includes('drive.google.com') || u.includes('docs.google.com')) {
-        const match = u.match(/(?:id=|\/d\/)([a-zA-Z0-9_-]{20,})/);
-        if (match && match[1]) {
-          return 'https://lh3.googleusercontent.com/d/' + match[1];
-        }
-      }
-
-      return u;
-    }
 
         function applyTournamentSettingsToUI(res) {
             if (!res) return;
@@ -5243,7 +5553,7 @@
         function fetchTournamentSettings() {
             const onSuccess = function (res) {
                 if (res && res.success) {
-                    try { localStorage.setItem('sp3_cache_admin_settings', JSON.stringify(res)); } catch (e) {}
+                    try { localStorage.setItem('sp3_cache_admin_settings', JSON.stringify(res)); } catch (e) { }
                     applyTournamentSettingsToUI(res);
                 }
             };
@@ -5258,7 +5568,7 @@
                             return;
                         }
                     }
-                } catch (e) {}
+                } catch (e) { }
             };
 
             const currentPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
@@ -5293,7 +5603,7 @@
             const tVenue = (document.getElementById('cfg_venue') && document.getElementById('cfg_venue').value.trim()) || (currentSettings && currentSettings.venue) || "Suryodaya Park Court";
             const tDates = (document.getElementById('cfg_dates') && document.getElementById('cfg_dates').value.trim()) || (currentSettings && currentSettings.dates) || "15–17 Jan 2027";
             const tFlashMsg = (document.getElementById('cfg_flash_message') && document.getElementById('cfg_flash_message').value.trim()) || (currentSettings && currentSettings.flash_message) || "Registrations are OPEN! Limited team slots available.";
-            const tUpiId = (document.getElementById('cfg_upi_id') && document.getElementById('cfg_upi_id').value.trim()) || (currentSettings && currentSettings.upi_id) || "blistedx@okhdfcbank";
+            const tUpiId = (document.getElementById('cfg_upi_id') && document.getElementById('cfg_upi_id').value.trim()) || (currentSettings && currentSettings.upi_id) || "hemantkalra2006-2@okhdfcbank";
             const tUpiName = (document.getElementById('cfg_upi_name') && document.getElementById('cfg_upi_name').value.trim()) || (currentSettings && currentSettings.upi_name) || "S.P. Badminton Club";
             const tUpiQrUrl = (document.getElementById('cfg_upi_qr_url') && document.getElementById('cfg_upi_qr_url').value.trim()) || (currentSettings && currentSettings.upi_qr_url) || "qr_code.png";
             const tLogoUrl = (document.getElementById('cfg_logo_url') && document.getElementById('cfg_logo_url').value.trim()) || (currentSettings && (currentSettings.logo_url || currentSettings.logoUrl)) || "/logo.png";
@@ -5320,8 +5630,8 @@
                     logo_filename: document.getElementById('cfg_logo_filename') ? document.getElementById('cfg_logo_filename').value : ""
                 },
                 categories: [
-                    { name: "Below 35", status: document.getElementById('cfg_cat_below35_status') ? document.getElementById('cfg_cat_below35_status').value : "ACTIVE", fee: belowFee, maxPairs: (document.getElementById('cfg_cat_below35_max') && document.getElementById('cfg_cat_below35_max').value) || "32" },
-                    { name: "Above 35", status: document.getElementById('cfg_cat_above35_status') ? document.getElementById('cfg_cat_above35_status').value : "ACTIVE", fee: aboveFee, maxPairs: (document.getElementById('cfg_cat_above35_max') && document.getElementById('cfg_cat_above35_max').value) || "32" }
+                    { name: "Below 35", status: document.getElementById('cfg_cat_below35_status') ? document.getElementById('cfg_cat_below35_status').value : "ACTIVE", fee: belowFee, maxPairs: (document.getElementById('cfg_cat_below35_max') && document.getElementById('cfg_cat_below35_max').value) || "32", winnerPrize: (document.getElementById('cfg_cat_below35_winner') && document.getElementById('cfg_cat_below35_winner').value) || "7100", runnerUpPrize: (document.getElementById('cfg_cat_below35_runner') && document.getElementById('cfg_cat_below35_runner').value) || "2500", prizeExtra: "+ Trophy" },
+                    { name: "Above 35", status: document.getElementById('cfg_cat_above35_status') ? document.getElementById('cfg_cat_above35_status').value : "ACTIVE", fee: aboveFee, maxPairs: (document.getElementById('cfg_cat_above35_max') && document.getElementById('cfg_cat_above35_max').value) || "32", winnerPrize: (document.getElementById('cfg_cat_above35_winner') && document.getElementById('cfg_cat_above35_winner').value) || "7100", runnerUpPrize: (document.getElementById('cfg_cat_above35_runner') && document.getElementById('cfg_cat_above35_runner').value) || "2500", prizeExtra: "+ Trophy" }
                 ]
             };
 
@@ -5330,7 +5640,7 @@
                 if (res && res.success) {
                     showToast("Settings & Branding Saved to Database!");
                     adminPin = newAdminPin;
-                    try { localStorage.setItem('sp3_admin_pin', newAdminPin); } catch (e) {}
+                    try { localStorage.setItem('sp3_admin_pin', newAdminPin); } catch (e) { }
                     if (res.qrUrl && document.getElementById('cfg_upi_qr_url')) {
                         document.getElementById('cfg_upi_qr_url').value = res.qrUrl;
                         payload.settings.upi_qr_url = res.qrUrl;
@@ -5363,12 +5673,12 @@
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ action: "adminUpdateSettings", pin: currentPin, settings: payload })
                 })
-                .then(r => r.json())
-                .then(onSuccess)
-                .catch((err) => {
-                    if (btn) { btn.disabled = false; btn.innerText = "Save Tournament Settings"; }
-                    alert("Error saving settings: " + (err ? err.message || err : "Network error"));
-                });
+                    .then(r => r.json())
+                    .then(onSuccess)
+                    .catch((err) => {
+                        if (btn) { btn.disabled = false; btn.innerText = "Save Tournament Settings"; }
+                        alert("Error saving settings: " + (err ? err.message || err : "Network error"));
+                    });
             } else {
                 onSuccess({ success: true });
             }
@@ -5408,7 +5718,7 @@
             // Filter real schedule matches for selected category
             const liveMatches = (allAdminSchedule || []).filter(m => {
                 const c = (m.category || '').trim();
-                return (adminBracketCat === 'Below 35') 
+                return (adminBracketCat === 'Below 35')
                     ? (c === 'Below 35' || c === 'Under 35' || c.toLowerCase().includes('below') || c.toLowerCase().includes('under'))
                     : (c === 'Above 35' || c.toLowerCase().includes('above'));
             });
@@ -5457,7 +5767,7 @@
                 const crt = m.court || 'Court 1';
                 const p1 = m.pair1 || m.team1_name || m.team1Name || m.p1 || 'TBD';
                 const p2 = m.pair2 || m.team2_name || m.team2Name || m.p2 || 'TBD';
-                
+
                 let s1 = m.score1;
                 let s2 = m.score2;
                 if (!s1 && !s2) {
@@ -5594,7 +5904,7 @@
             const storedPin = localStorage.getItem('sp3_admin_pin') || adminPin || "9903";
             if (val === "9903" || val === adminPin || val === storedPin) {
                 adminPin = val;
-                try { localStorage.setItem('sp3_admin_pin', val); } catch (e) {}
+                try { localStorage.setItem('sp3_admin_pin', val); } catch (e) { }
                 sessionStorage.setItem('sp3_admin_auth', 'true');
                 if (err) err.style.display = 'none';
                 if (modal) modal.style.display = 'none';
@@ -5635,7 +5945,7 @@
             const onSuccess = function (res) {
                 if (res && res.success) {
                     allFinancials = res;
-                    try { localStorage.setItem('sp3_cache_admin_financials', JSON.stringify(res)); } catch (e) {}
+                    try { localStorage.setItem('sp3_cache_admin_financials', JSON.stringify(res)); } catch (e) { }
                     renderFinancialsUI(allFinancials);
                     updateDashboardStats(allRegistrations);
                     if (forceNotify) showToast("Financials updated!");
@@ -5982,7 +6292,7 @@
                 return;
             }
             let csv = "Type,ID,Category/Tier,Name/Description,Amount (INR),Received/Paid (INR),Paid To/Contact,Mode,Status\n";
-            
+
             // Registrations
             const approved = (allRegistrations || []).filter(r => (r.status || '').toUpperCase() === 'APPROVED');
             const expFee = Number((currentSettings && currentSettings.entry_fee) || (document.getElementById('cfg_cat_below35_fee') && document.getElementById('cfg_cat_below35_fee').value) || 1000);
@@ -6287,7 +6597,7 @@
                 }
 
                 let subJson = {};
-                try { if (typeof sub.toJSON === 'function') subJson = sub.toJSON(); } catch(e) {}
+                try { if (typeof sub.toJSON === 'function') subJson = sub.toJSON(); } catch (e) { }
                 const rawP256dh = sub.getKey ? sub.getKey('p256dh') : null;
                 const rawAuth = sub.getKey ? sub.getKey('auth') : null;
                 function bufToBase64(b) {
@@ -6353,7 +6663,7 @@
                         updateAdminPushBadge(true);
                     } else if (localStorage.getItem('sp3_admin_push_subscribed') === 'true') {
                         // Resubscribe in background to stay permanently ON
-                        ensureAdminSubscribed().then(ok => updateAdminPushBadge(ok)).catch(() => {});
+                        ensureAdminSubscribed().then(ok => updateAdminPushBadge(ok)).catch(() => { });
                     } else {
                         updateAdminPushBadge(false);
                     }
@@ -6415,7 +6725,7 @@
             checkAdminPushSubscriptionStatus();
             window.addEventListener('DOMContentLoaded', checkAdminPushSubscriptionStatus);
             window.addEventListener('load', checkAdminPushSubscriptionStatus);
-        } catch(e) {}
+        } catch (e) { }
 
         window.switchNav = switchNav;
         window.filterByStatusAndGo = filterByStatusAndGo;
@@ -6619,11 +6929,11 @@
                                         }
                                         updateAdminTvUi();
                                     }
-                                } catch(e) {}
+                                } catch (e) { }
                             }
                         });
                         adminTvMqttClients.push(client);
-                    } catch(e) {}
+                    } catch (e) { }
                 });
             }
 
@@ -6661,10 +6971,10 @@
                         updateAdminTvUi(res.count);
                     }
                 })
-                .catch(() => {});
+                .catch(() => { });
         }
 
-        window.showTvPresenceModal = function() {
+        window.showTvPresenceModal = function () {
             const modal = document.getElementById('adminTvPresenceModal');
             const container = document.getElementById('tvPresenceListContainer');
             if (!modal || !container) return;
@@ -6710,7 +7020,7 @@
             modal.classList.add('open');
         };
 
-        window.closeTvPresenceModal = function() {
+        window.closeTvPresenceModal = function () {
             const modal = document.getElementById('adminTvPresenceModal');
             if (modal) {
                 modal.style.display = 'none';
@@ -6723,7 +7033,7 @@
         let activeMatchReportCat = 'ALL';
         let matchReportSearchQuery = '';
 
-        window.fetchAdminMatchesReport = function(isUserTriggered) {
+        window.fetchAdminMatchesReport = function (isUserTriggered) {
             const container = document.getElementById('matchResultsListContainer');
             if (container && isUserTriggered) {
                 container.innerHTML = `
@@ -6750,7 +7060,7 @@
                 });
         };
 
-        window.filterMatchReports = function(category) {
+        window.filterMatchReports = function (category) {
             activeMatchReportCat = category;
             ['btnFilterCatAll', 'btnFilterCatUnder35', 'btnFilterCatAbove35'].forEach(id => {
                 const btn = document.getElementById(id);
@@ -6774,7 +7084,7 @@
             renderMatchResultsList();
         };
 
-        window.handleMatchReportSearch = function(query) {
+        window.handleMatchReportSearch = function (query) {
             matchReportSearchQuery = (query || '').trim().toLowerCase();
             renderMatchResultsList();
         };
@@ -6839,7 +7149,7 @@
                 const winner = m.winner || m.winnerName || '';
                 const setsWon = (m.setsWon && Array.isArray(m.setsWon)) ? `${m.setsWon[0]} - ${m.setsWon[1]}` : '0 - 0';
                 const duration = m.durationFormatted || (m.durationMinutes ? `${m.durationMinutes} Mins` : '');
-                const dateStr = m.completedAt ? new Date(m.completedAt).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:true }) : '';
+                const dateStr = m.completedAt ? new Date(m.completedAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) : '';
 
                 // Build set score pills
                 let setsHtml = '';
@@ -6923,7 +7233,7 @@
             }).join('');
         }
 
-        window.deleteSingleMatchReport = function(recordId) {
+        window.deleteSingleMatchReport = function (recordId) {
             if (!recordId) return;
             if (!confirm(`Are you sure you want to permanently delete this match record from the database?`)) return;
 
@@ -6935,20 +7245,20 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ action: 'deleteMatchReport', recordId: recordId })
             })
-            .then(r => r.json())
-            .then(res => {
-                if (res && res.success) {
-                    fetchAdminMatchesReport(false);
-                } else {
-                    alert(res?.error || 'Could not delete record from database.');
-                }
-            })
-            .catch(err => {
-                console.warn('Delete match network notice:', err.message);
-            });
+                .then(r => r.json())
+                .then(res => {
+                    if (res && res.success) {
+                        fetchAdminMatchesReport(false);
+                    } else {
+                        alert(res?.error || 'Could not delete record from database.');
+                    }
+                })
+                .catch(err => {
+                    console.warn('Delete match network notice:', err.message);
+                });
         };
 
-        window.clearAllTournamentMatches = function() {
+        window.clearAllTournamentMatches = function () {
             if (!confirm(`⚠️ WARNING: Are you sure you want to delete ALL completed tournament match history from the database?\n\nThis action cannot be undone.`)) return;
 
             const container = document.getElementById('matchResultsListContainer');
@@ -6966,16 +7276,16 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ action: 'clearAllMatchReports' })
             })
-            .then(r => r.json())
-            .then(res => {
-                allAdminMatchReports = [];
-                renderMatchResultsList();
-                alert(res?.message || 'All match records deleted successfully.');
-            })
-            .catch(err => {
-                alert('Error clearing match records: ' + err.message);
-                fetchAdminMatchesReport(false);
-            });
+                .then(r => r.json())
+                .then(res => {
+                    allAdminMatchReports = [];
+                    renderMatchResultsList();
+                    alert(res?.message || 'All match records deleted successfully.');
+                })
+                .catch(err => {
+                    alert('Error clearing match records: ' + err.message);
+                    fetchAdminMatchesReport(false);
+                });
         };
 
         window.addEventListener('DOMContentLoaded', function () {
@@ -7014,24 +7324,33 @@
     <!-- CONNECTED TV SCREENS PRESENCE MODAL -->
     <div id="adminTvPresenceModal" class="admin-modal-overlay" style="display:none;">
         <div class="admin-modal-card" style="max-width:540px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+            <div
+                style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
                 <div style="display:flex; align-items:center; gap:8px;">
-                    <div style="width:36px; height:36px; border-radius:10px; background:rgba(30,122,69,0.1); color:var(--court); display:flex; align-items:center; justify-content:center; font-size:18px;">📺</div>
+                    <div
+                        style="width:36px; height:36px; border-radius:10px; background:rgba(30,122,69,0.1); color:var(--court); display:flex; align-items:center; justify-content:center; font-size:18px;">
+                        📺</div>
                     <div>
                         <h4 style="margin:0; font-size:16px;">Connected Live TV Screens</h4>
-                        <span style="font-size:12px; color:#64748b;" id="tvPresenceModalSubtitle">Tracking active broadcast displays in real-time</span>
+                        <span style="font-size:12px; color:#64748b;" id="tvPresenceModalSubtitle">Tracking active
+                            broadcast displays in real-time</span>
                     </div>
                 </div>
-                <button type="button" class="btn-logout" onclick="window.closeTvPresenceModal()" style="border:none; background:transparent; font-size:18px; cursor:pointer; color:#64748b;">✕</button>
+                <button type="button" class="btn-logout" onclick="window.closeTvPresenceModal()"
+                    style="border:none; background:transparent; font-size:18px; cursor:pointer; color:#64748b;">✕</button>
             </div>
 
             <div id="tvPresenceListContainer" style="max-height:340px; overflow-y:auto; margin-bottom:16px;">
-                <div style="padding:20px; text-align:center; color:#888; font-size:13px;">No live TV screens connected currently.</div>
+                <div style="padding:20px; text-align:center; color:#888; font-size:13px;">No live TV screens connected
+                    currently.</div>
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid #e2e8f0; padding-top:14px;">
-                <button type="button" class="auth-btn-cancel" onclick="window.closeTvPresenceModal()" style="padding:9px 16px;">Close</button>
-                <a href="/tv" target="_blank" class="auth-btn-submit" style="padding:9px 16px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+            <div
+                style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid #e2e8f0; padding-top:14px;">
+                <button type="button" class="auth-btn-cancel" onclick="window.closeTvPresenceModal()"
+                    style="padding:9px 16px;">Close</button>
+                <a href="/tv" target="_blank" class="auth-btn-submit"
+                    style="padding:9px 16px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
                     <span>📺 Open New TV Screen</span>
                 </a>
             </div>

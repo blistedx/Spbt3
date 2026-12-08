@@ -1524,6 +1524,143 @@
     transform:translateY(-4px);
     box-shadow:0 18px 40px -10px rgba(20,24,15,0.12);
   }
+  /* Hero Backward Countdown (Mobile-first + Light/Dark) */
+  .hero-countdown{
+    margin-top:18px;
+    padding:14px 16px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.86);
+    border:1px solid var(--line);
+    box-shadow:0 8px 24px -10px rgba(20,24,15,0.08);
+    max-width:460px;
+  }
+  .hero-countdown-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    margin-bottom:10px;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--court-deep);
+  }
+  .hero-countdown-sub{
+    font-size:10px;
+    opacity:0.8;
+    color:var(--ink-soft);
+  }
+  .hero-countdown-grid{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:8px;
+  }
+  .hc-unit{
+    text-align:center;
+    padding:10px 4px;
+    border-radius:12px;
+    background:var(--court-light);
+    border:1px solid rgba(30,122,69,0.18);
+  }
+  .hc-num{
+    font-family:'Outfit','Inter',sans-serif;
+    font-weight:900;
+    font-size:22px;
+    line-height:1.1;
+    color:var(--court-deep);
+  }
+  .hc-lbl{
+    font-family:'Space Mono',monospace;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:3px;
+  }
+  [data-theme="dark"] .hero-countdown{
+    background:#111a15;
+    border-color:rgba(255,255,255,0.12);
+    box-shadow:0 10px 26px rgba(0,0,0,0.45);
+  }
+  [data-theme="dark"] .hero-countdown-head{ color:#4ade80; }
+  [data-theme="dark"] .hero-countdown-sub{ color:#94a3b8; }
+  [data-theme="dark"] .hc-unit{
+    background:rgba(34,197,94,0.1);
+    border-color:rgba(74,222,128,0.22);
+  }
+  [data-theme="dark"] .hc-num{ color:#f8fafc; }
+  [data-theme="dark"] .hc-lbl{ color:#94a3b8; }
+
+  /* Prizes Section (Mobile-first) */
+  .prizes-section{ padding:72px 0; }
+  .prizes-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+    max-width:1100px;
+  }
+  @media (min-width:768px){
+    .prizes-grid{ grid-template-columns:1fr 1fr; gap:26px; }
+    .hc-num{ font-size:26px; }
+  }
+  .prize-tier-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:16px;
+  }
+  .prize-tier-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:14px 16px;
+    border-radius:14px;
+    background:var(--paper);
+    border:1px solid var(--line);
+  }
+  .prize-tier-row.winner{
+    background:linear-gradient(135deg, rgba(234,179,8,0.12), rgba(30,122,69,0.08));
+    border-color:rgba(217,119,6,0.35);
+  }
+  .prize-tier-label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:800;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .prize-tier-val{
+    text-align:right;
+    font-family:'Outfit','Inter',sans-serif;
+    font-weight:900;
+    font-size:20px;
+    color:var(--court-deep);
+    line-height:1.15;
+  }
+  .prize-tier-extra{
+    display:block;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    font-weight:700;
+    color:var(--ink-soft);
+  }
+  [data-theme="dark"] .prize-tier-row{
+    background:rgba(255,255,255,0.04);
+    border-color:rgba(255,255,255,0.1);
+  }
+  [data-theme="dark"] .prize-tier-row.winner{
+    background:linear-gradient(135deg, rgba(234,179,8,0.14), rgba(34,197,94,0.1));
+    border-color:rgba(250,204,21,0.35);
+  }
+  [data-theme="dark"] .prize-tier-label{ color:#f8fafc; }
+  [data-theme="dark"] .prize-tier-val{ color:#4ade80; }
+  [data-theme="dark"] .prize-tier-extra{ color:#cbd5e1; }
   .cat-badge-pill{
     display:inline-flex;
     align-items:center;
@@ -6430,6 +6567,20 @@
           </a>
         </div>
 
+        <!-- BACKWARD COUNTDOWN TO LAST REGISTRATION (7 JAN 2027) & TOURNEY START (15 JAN 2027) -->
+        <div class="hero-countdown" id="heroCountdownWrap">
+          <div class="hero-countdown-head">
+            <span id="heroCountdownTitle">⏳ Registration Closes · 7 Jan 2027</span>
+            <span class="hero-countdown-sub" id="heroCountdownSub">Tourney: 15 Jan 2027</span>
+          </div>
+          <div class="hero-countdown-grid">
+            <div class="hc-unit"><div class="hc-num" id="cdDays">--</div><div class="hc-lbl">Days</div></div>
+            <div class="hc-unit"><div class="hc-num" id="cdHours">--</div><div class="hc-lbl">Hrs</div></div>
+            <div class="hc-unit"><div class="hc-num" id="cdMins">--</div><div class="hc-lbl">Min</div></div>
+            <div class="hc-unit"><div class="hc-num" id="cdSecs">--</div><div class="hc-lbl">Sec</div></div>
+          </div>
+        </div>
+
         <div class="stats" id="heroStatsContainer" title="Click to replay animation">
           <div class="stat">
             <div class="num" id="statCategories">02</div>
@@ -6622,6 +6773,55 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRIZES & TROPHIES SECTION ================= -->
+  <section class="prizes-section" id="prizes">
+    <div class="container">
+      <div class="bracket-section-header">
+        <div class="eyebrow"><span class="dot"></span> CASH PRIZES &amp; CHAMPION TROPHIES</div>
+        <h2 class="sec-heading">TOURNAMENT<br>PRIZES</h2>
+        <p class="sec-subtext">
+          Equal cash rewards and trophies for champions and finalists across both Men's Doubles categories.
+        </p>
+      </div>
+
+      <div class="prizes-grid">
+        <div class="cat-info-card">
+          <div>
+            <div class="cat-badge-pill">BELOW 35 · MEN'S DOUBLES</div>
+            <h3 class="cat-card-title" style="margin-top:12px;">BELOW 35 PRIZES</h3>
+            <div class="prize-tier-list">
+              <div class="prize-tier-row winner">
+                <div class="prize-tier-label"><span>🏆</span><span>Winner</span></div>
+                <div class="prize-tier-val"><span id="below35WinnerPrize">₹7,100</span><span class="prize-tier-extra" id="below35WinnerExtra">+ Trophy</span></div>
+              </div>
+              <div class="prize-tier-row">
+                <div class="prize-tier-label"><span>🥈</span><span>Runner-up</span></div>
+                <div class="prize-tier-val"><span id="below35RunnerPrize">₹2,500</span><span class="prize-tier-extra" id="below35RunnerExtra">+ Trophy</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-info-card">
+          <div>
+            <div class="cat-badge-pill">ABOVE 35 · MEN'S DOUBLES</div>
+            <h3 class="cat-card-title" style="margin-top:12px;">ABOVE 35 PRIZES</h3>
+            <div class="prize-tier-list">
+              <div class="prize-tier-row winner">
+                <div class="prize-tier-label"><span>🏆</span><span>Winner</span></div>
+                <div class="prize-tier-val"><span id="above35WinnerPrize">₹7,100</span><span class="prize-tier-extra" id="above35WinnerExtra">+ Trophy</span></div>
+              </div>
+              <div class="prize-tier-row">
+                <div class="prize-tier-label"><span>🥈</span><span>Runner-up</span></div>
+                <div class="prize-tier-val"><span id="above35RunnerPrize">₹2,500</span><span class="prize-tier-extra" id="above35RunnerExtra">+ Trophy</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -7632,9 +7832,9 @@
                 </div>
                 <div class="payment-qr-info">
                   <div class="payee-tag">OFFICIAL TOURNAMENT ACCOUNT</div>
-                  <div class="payee-name" id="displayPayeeName">ABHISHEK SHUKLA</div>
+                  <div class="payee-name" id="displayPayeeName">HEMANT KALRA</div>
                   <div class="upi-id-pill" onclick="copyUpiId()" title="Click to Copy UPI ID">
-                    <span id="displayUpiId">blistedx@okhdfcbank</span>
+                    <span id="displayUpiId">hemantkalra2006-2@okhdfcbank</span>
                     <button type="button" class="btn-copy-upi">Copy</button>
                   </div>
                   <div class="fee-text">
@@ -8084,7 +8284,7 @@
               const cfg = window.publicConfigCache || {};
               const s = cfg.settings || cfg || {};
               if (qrImg) {
-                qrImg.src = resolveQrImageUrl(s.upi_qr_url, s.upi_id || "blistedx@okhdfcbank", s.upi_name || "S.P. Badminton Club", matched.fee);
+                qrImg.src = resolveQrImageUrl(s.upi_qr_url, s.upi_id || "hemantkalra2006-2@okhdfcbank", s.upi_name || "Hemant Kalra", matched.fee);
               }
             }
           }
@@ -8232,7 +8432,7 @@
           flash_message: "Registrations are CLOSED. Limited team slots filled.",
           flash_active: "NO",
           registration_status: "CLOSED",
-          upi_id: "blistedx@okhdfcbank",
+          upi_id: "hemantkalra2006-2@okhdfcbank",
           upi_name: "S.P. Badminton Club",
           upi_qr_url: "qr_code.png",
           stat_categories: "02",
@@ -8432,7 +8632,7 @@
       }
 
       // 2. Dynamic UPI & Official Payment QR Code
-      const currentUpiId = settings.upi_id || "blistedx@okhdfcbank";
+      const currentUpiId = settings.upi_id || "hemantkalra2006-2@okhdfcbank";
       const currentUpiName = settings.upi_name || "S.P. Badminton Club";
       const primeFee = (categories && categories.length > 0 && categories[0].fee) ? categories[0].fee : (settings.entry_fee || "1000");
 
@@ -8637,6 +8837,10 @@
           const status = (cat.status || "ACTIVE").toUpperCase();
 
           if (catName.toLowerCase().includes('below')) {
+            const bwEl = document.getElementById('below35WinnerPrize');
+            if (bwEl) bwEl.innerText = '₹' + Number(cat.winnerPrize || 7100).toLocaleString('en-IN');
+            const brEl = document.getElementById('below35RunnerPrize');
+            if (brEl) brEl.innerText = '₹' + Number(cat.runnerUpPrize || 2500).toLocaleString('en-IN');
             const bFeeEl = document.getElementById('below35FeeDisplay');
             if (bFeeEl) bFeeEl.innerText = "₹" + fee + " / Pair";
             const bSlotEl = document.getElementById('below35SlotInfo');
@@ -8659,6 +8863,10 @@
               }
             }
           } else if (catName.toLowerCase().includes('above')) {
+            const awEl = document.getElementById('above35WinnerPrize');
+            if (awEl) awEl.innerText = '₹' + Number(cat.winnerPrize || 7100).toLocaleString('en-IN');
+            const arEl = document.getElementById('above35RunnerPrize');
+            if (arEl) arEl.innerText = '₹' + Number(cat.runnerUpPrize || 2500).toLocaleString('en-IN');
             const aFeeEl = document.getElementById('above35FeeDisplay');
             if (aFeeEl) aFeeEl.innerText = "₹" + fee + " / Pair";
             const aSlotEl = document.getElementById('above35SlotInfo');
@@ -8711,6 +8919,55 @@
           handleModalCatChange('Below 35');
         }
       }
+
+      window._countdownTargets = {
+        regDeadline: (settings && settings.registration_deadline_iso) || (window.TOURNEY_CONFIG && window.TOURNEY_CONFIG.registrationDeadlineIso) || '2027-01-07T23:59:59+05:30',
+        tourneyStart: (settings && settings.tournament_start_iso) || (window.TOURNEY_CONFIG && window.TOURNEY_CONFIG.tournamentStartIso) || '2027-01-15T08:00:00+05:30'
+      };
+      if (typeof updateHeroCountdown === 'function') updateHeroCountdown();
+    }
+
+    function updateHeroCountdown() {
+      const targets = window._countdownTargets || {
+        regDeadline: (window.TOURNEY_CONFIG && window.TOURNEY_CONFIG.registrationDeadlineIso) || '2027-01-07T23:59:59+05:30',
+        tourneyStart: (window.TOURNEY_CONFIG && window.TOURNEY_CONFIG.tournamentStartIso) || '2027-01-15T08:00:00+05:30'
+      };
+      const now = Date.now();
+      const regEndMs = new Date(targets.regDeadline).getTime();
+      const startMs = new Date(targets.tourneyStart).getTime();
+      const titleEl = document.getElementById('heroCountdownTitle');
+      const subEl = document.getElementById('heroCountdownSub');
+      let targetMs = regEndMs;
+      if (now < regEndMs) {
+        if (titleEl) titleEl.innerText = '⏳ Registration Closes · 7 Jan 2027';
+        if (subEl) subEl.innerText = 'Tourney: 15 Jan 2027';
+      } else if (now < startMs) {
+        targetMs = startMs;
+        if (titleEl) titleEl.innerText = '🏸 Tournament Starts · 15 Jan 2027';
+        if (subEl) subEl.innerText = 'Registrations Closed';
+      } else {
+        targetMs = now;
+        if (titleEl) titleEl.innerText = '🏆 Tournament Underway';
+        if (subEl) subEl.innerText = '15–17 Jan 2027';
+      }
+      const diff = Math.max(0, targetMs - now);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const pad = n => String(n).padStart(2, '0');
+      const dEl = document.getElementById('cdDays');
+      const hEl = document.getElementById('cdHours');
+      const mEl = document.getElementById('cdMins');
+      const sEl = document.getElementById('cdSecs');
+      if (dEl) dEl.innerText = pad(d);
+      if (hEl) hEl.innerText = pad(h);
+      if (mEl) mEl.innerText = pad(m);
+      if (sEl) sEl.innerText = pad(s);
+    }
+    if (!window._heroCountdownInterval) {
+      updateHeroCountdown();
+      window._heroCountdownInterval = setInterval(updateHeroCountdown, 1000);
     }
 
     function handleModalCatChange(cat) {
@@ -9709,7 +9966,7 @@
     }
 
     function copyUpiId() {
-      const upiId = document.getElementById('displayUpiId').innerText || "blistedx@okhdfcbank";
+      const upiId = document.getElementById('displayUpiId').innerText || "hemantkalra2006-2@okhdfcbank";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(upiId).then(() => {
           showToast("UPI ID Copied: " + upiId);

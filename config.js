@@ -15,14 +15,18 @@
     season: 'Season 2',
     year: 2027,
     dates: '15–17 Jan 2027',
+    registrationDeadlineIso: '2027-01-07T23:59:59+05:30',
+    tournamentStartIso: '2027-01-15T08:00:00+05:30',
     ageCutoffDate: '1st January 2027',
     subtitle: "Men's Doubles · Season 2",
     venue: 'Suryodaya Park Court',
+    courtsCount: 1,
+    courtName: 'Court 1',
     regIdPrefix: 'SM2',
     entryFee: '1000',
     categories: [
-      { name: 'Below 35', status: 'ACTIVE', fee: '1000', maxPairs: '32' },
-      { name: 'Above 35', status: 'ACTIVE', fee: '1000', maxPairs: '32' }
+      { name: 'Below 35', status: 'ACTIVE', fee: '1000', maxPairs: '32', winnerPrize: '7100', runnerUpPrize: '2500', prizeExtra: '+ Trophy' },
+      { name: 'Above 35', status: 'ACTIVE', fee: '1000', maxPairs: '32', winnerPrize: '7100', runnerUpPrize: '2500', prizeExtra: '+ Trophy' }
     ],
     maxPairsPerCategory: 32,
     statCategories: '02',
@@ -41,8 +45,8 @@
       superadmin: 'Abhishek Shukla'
     },
     upi: {
-      id: 'blistedx@okhdfcbank',
-      name: 'S.P. Badminton Club',
+      id: 'hemantkalra2006-2@okhdfcbank',
+      name: 'Hemant Kalra',
       qrUrl: 'qr_code.png'
     }
   };
