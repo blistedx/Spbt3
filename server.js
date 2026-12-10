@@ -79,12 +79,12 @@ app.use(express.static(path.join(__dirname), {
   extensions: ['html'],
   maxAge: '1d',
   setHeaders: (res, filePath) => {
-    if (/\.html$/i.test(filePath)) {
+    if (/\.html$/i.test(filePath) || /[\\/]sw\.js$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     } else if (/\.(png|jpg|jpeg|gif|ico|svg|webp)$/i.test(filePath)) {
-      res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+      res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
     } else if (/\.(css|js)$/i.test(filePath)) {
-      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     }
   }
 }));
@@ -1601,7 +1601,14 @@ app.get('/manifest.json', (req, res) => {
 app.get('/sw.js', (req, res) => {
   res.setHeader('Content-Type', 'application/javascript');
   res.setHeader('Service-Worker-Allowed', '/');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.sendFile(path.join(__dirname, 'sw.js'));
+});
+
+const APP_BUILD_ID = process.env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_DEPLOYMENT_ID || String(Math.floor(fs.statSync(__filename).mtimeMs));
+app.get('/api/version', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.json({ version: APP_BUILD_ID });
 });
 app.get('/config.js', (req, res) => {
   res.setHeader('Content-Type', 'application/javascript');

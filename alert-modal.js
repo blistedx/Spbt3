@@ -514,4 +514,55 @@
   } else {
     ensureAlertDOM();
   }
+
+  // Auto-refresh mobile & desktop browsers within < 1 minute of a new Vercel deploy
+  (function initDeployAutoRefresh() {
+    if (window.__sp3DeployWatcher) return;
+    window.__sp3DeployWatcher = true;
+    let initialBuildId = null;
+    let reloading = false;
+
+    async function checkForNewDeploy() {
+      if (reloading || document.hidden) return;
+      try {
+        const res = await fetch('/api/version?_=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.version) return;
+        if (initialBuildId === null) {
+          initialBuildId = data.version;
+          return;
+        }
+        if (data.version !== initialBuildId) {
+          reloading = true;
+          try {
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.map(k => caches.delete(k)));
+            }
+            if ('serviceWorker' in navigator) {
+              const regs = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(regs.map(r => r.update().catch(() => {})));
+            }
+          } catch (_) {}
+          window.location.reload();
+        }
+      } catch (_) {}
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!reloading && initialBuildId !== null) {
+          reloading = true;
+          window.location.reload();
+        }
+      });
+    }
+
+    checkForNewDeploy();
+    setInterval(checkForNewDeploy, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkForNewDeploy();
+    });
+  })();
 })();

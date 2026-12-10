@@ -1,5 +1,5 @@
 // S.M. Badminton Tourney 3 · Service Worker
-const CACHE_NAME = 'sp3-cache-v8';
+const CACHE_NAME = 'sp3-cache-v9';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
@@ -63,7 +63,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.html')
   ) {
     event.respondWith(
-      fetch(request).then((networkResponse) => {
+      fetch(request, { cache: 'no-store' }).then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200 && !url.pathname.startsWith('/api/') && url.pathname !== '/exec') {
           const responseToCache = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, responseToCache));

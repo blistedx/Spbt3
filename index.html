@@ -10915,34 +10915,7 @@
       function showNextFixtureOrHideTicker() {
         updateLiveNavbarStatus(false);
         updateSlidingLiveWindow(false);
-        const upcoming = (typeof allMatchesSchedule !== 'undefined' && Array.isArray(allMatchesSchedule))
-          ? allMatchesSchedule.find(m => {
-              const st = String(m.status || 'UPCOMING').toUpperCase();
-              const p1 = (m.pair1 || m.team1_name || m.team1Name || m.p1Name || '').trim();
-              const p2 = (m.pair2 || m.team2_name || m.team2Name || m.p2Name || '').trim();
-              return (st === 'UPCOMING' || st === 'SCHEDULED') && p1 && p2 && !p1.startsWith('Winner') && !p2.startsWith('Winner');
-            })
-          : null;
-
-        if (!upcoming) {
-          ticker.style.display = 'none';
-          return;
-        }
-
-        const p1 = (upcoming.pair1 || upcoming.team1_name || upcoming.team1Name || upcoming.p1Name).trim();
-        const p2 = (upcoming.pair2 || upcoming.team2_name || upcoming.team2Name || upcoming.p2Name).trim();
-        const tm = upcoming.time || upcoming.scheduledTime || upcoming.scheduled_time || '05:00 PM';
-        const pill = ticker.querySelector('.ticker-live-pill');
-        if (pill) {
-          pill.innerHTML = '<span class="dot" style="background:#38bdf8;"></span> NEXT MATCH';
-          pill.style.background = 'rgba(56, 189, 248, 0.14)';
-          pill.style.color = '#0284c7';
-          pill.style.borderColor = '#38bdf8';
-        }
-        if (titleEl) titleEl.textContent = 'Next match: ' + p1 + ' vs ' + p2;
-        if (scoreEl) scoreEl.textContent = tm;
-        if (metaEl) metaEl.textContent = (upcoming.date ? upcoming.date + ' · ' : '') + (upcoming.court || 'Court 1') + ' · ' + (upcoming.category || 'Below 35');
-        ticker.style.display = 'block';
+        ticker.style.display = 'none';
       }
 
       function renderTickerData(data) {
