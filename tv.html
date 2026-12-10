@@ -2385,13 +2385,13 @@
                     .trim();
 
                 const isTrulyComplete = (liveState.status === 'COMPLETED' || liveState.status === 'Completed' || (liveState.isComplete && liveState.setsWon && (liveState.setsWon[0] >= 2 || liveState.setsWon[1] >= 2)));
+                const summaryExpired = isTrulyComplete && liveState.lastDataTimestamp && (Date.now() - liveState.lastDataTimestamp > 15000);
                 const isTrulyLive = (!isTrulyComplete && (liveState.isLive || liveState.status === 'LIVE' || liveState.status === 'Live' || liveState.status === 'IN PROGRESS' || liveState.status === 'PAUSED'));
-                const isTrulyUpcoming = (!isTrulyComplete && !isTrulyLive);
+                const isTrulyUpcoming = (!isTrulyComplete && !isTrulyLive) || summaryExpired;
 
-                // When match is setup (upcoming) or live, prioritize player showdown/scoreboard over notice
-                const hasMatchConfig = Boolean((liveState.p1Name && liveState.p1Name.trim()) || (liveState.p2Name && liveState.p2Name.trim()));
-                const showNotice = (cleanNoticeText !== '' && (!hasMatchConfig || (!isTrulyLive && !isTrulyUpcoming)));
-                const showSummary = (!showNotice && isTrulyComplete);
+                // Show full-screen notice whenever scorer has an active notice message
+                const showNotice = (cleanNoticeText !== '');
+                const showSummary = (!showNotice && isTrulyComplete && !summaryExpired);
                 const showUpcoming = (!showNotice && !showSummary && isTrulyUpcoming);
                 const showScoreboard = (!showNotice && !showSummary && !showUpcoming);
 
@@ -2434,13 +2434,16 @@
                 if (showUpcoming) {
                     if (tvAlertBanner) tvAlertBanner.style.display = 'none';
 
-                    tvStatusBadge.innerHTML = '<span class="pulse-dot" style="background:#38bdf8;"></span> UPCOMING MATCH';
+                    const hasNames = Boolean((liveState.p1Name || '').trim() || (liveState.p2Name || '').trim()) && !summaryExpired;
+                    tvStatusBadge.innerHTML = hasNames
+                        ? '<span class="pulse-dot" style="background:#38bdf8;"></span> UPCOMING MATCH'
+                        : '<span class="pulse-dot" style="background:#94a3b8;"></span> COURT READY';
                     tvStatusBadge.style.background = 'rgba(56, 189, 248, 0.2)';
                     tvStatusBadge.style.borderColor = '#38bdf8';
                     tvStatusBadge.style.color = '#38bdf8';
 
-                    if (tvUpcomingP1) tvUpcomingP1.textContent = liveState.p1Name || 'Player 1';
-                    if (tvUpcomingP2) tvUpcomingP2.textContent = liveState.p2Name || 'Player 2';
+                    if (tvUpcomingP1) tvUpcomingP1.textContent = hasNames ? (liveState.p1Name || 'Team 1') : 'Waiting for Scorer';
+                    if (tvUpcomingP2) tvUpcomingP2.textContent = hasNames ? (liveState.p2Name || 'Team 2') : 'Next Match Soon';
                     if (tvUpcomingMeta) tvUpcomingMeta.textContent = (liveState.matchId || 'Court 1') + " · " + (liveState.category || 'Below 35');
                     if (tvUpcomingFormat) tvUpcomingFormat.textContent = "Best of " + CONFIG.MAX_SETS + " Sets · " + (liveState.targetPoints || CONFIG.TARGET_POINTS) + " Points";
                     tvMatchMeta.textContent = (liveState.matchId || 'Court 1') + " · " + (liveState.category || 'Below 35');
@@ -2837,9 +2840,13 @@
                 const incomingGame = (typeof d.currentGame === 'number') ? d.currentGame : 0;
                 const currSets = (liveState && liveState.setsWon) ? liveState.setsWon : [0, 0];
 
-                // Extract incoming names reliably
-                const nameP1 = d.p1Name || (d.team1 && (typeof d.team1 === 'string' ? d.team1 : d.team1.name)) || d.pair1 || d.player1 || '';
-                const nameP2 = d.p2Name || (d.team2 && (typeof d.team2 === 'string' ? d.team2 : d.team2.name)) || d.pair2 || d.player2 || '';
+                // Extract incoming names reliably (allow explicit clearing on RESET_MATCH / NO_LIVE_MATCH)
+                const nameP1 = isExplicitReset ? (d.p1Name || '') : (d.p1Name || (d.team1 && (typeof d.team1 === 'string' ? d.team1 : d.team1.name)) || d.pair1 || d.player1 || '');
+                const nameP2 = isExplicitReset ? (d.p2Name || '') : (d.p2Name || (d.team2 && (typeof d.team2 === 'string' ? d.team2 : d.team2.name)) || d.pair2 || d.player2 || '');
+                if (isExplicitReset) {
+                    liveState.p1Name = nameP1;
+                    liveState.p2Name = nameP2;
+                }
 
                 const matchSig = (d.matchId || 'Court 1') + '_' + (nameP1 || liveState.p1Name || '') + '_' + (nameP2 || liveState.p2Name || '');
                 const isNewMatch = matchSig && matchSig !== bwfTracking.matchSignature;

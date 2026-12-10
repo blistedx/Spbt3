@@ -3573,6 +3573,8 @@
 
                 state.selectedMatchId = null;
                 state.matchId = 'Court 1';
+                state.p1Name = '';
+                state.p2Name = '';
                 state.games = [
                     [0, 0],
                     [0, 0],
@@ -3583,7 +3585,7 @@
                 state.server = 1;
                 state.isLive = false;
                 state.isComplete = false;
-                state.status = 'UPCOMING';
+                state.status = 'NO_LIVE_MATCH';
                 state.rallyLog = [];
                 state.matchStartTime = null;
                 state.matchEndTime = null;
@@ -3600,7 +3602,7 @@
                 updateUI();
                 logEmpty.style.display = 'block';
                 logEntries.innerHTML = '';
-                syncMatchScoreToSheet('UPCOMING', { actionType: 'RESET_MATCH', explicitReset: true });
+                syncMatchScoreToSheet('NO_LIVE_MATCH', { actionType: 'RESET_MATCH', explicitReset: true });
             }
 
             function toggleMatch() {
