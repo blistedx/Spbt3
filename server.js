@@ -223,7 +223,8 @@ async function handleActionBridge(req, res, next) {
         const enrichedCategories = baseCategories.map(c => {
           const nm = String(c.name || '').toLowerCase();
           const cnt = nm.includes('below') ? below35Approved : (nm.includes('above') ? above35Approved : 0);
-          return { ...c, approvedCount: cnt };
+          const fee = (!c.fee || String(c.fee) === '1000' || String(c.fee) === '500') ? TOURNEY_CONFIG.entryFee : c.fee;
+          return { ...c, fee, approvedCount: cnt };
         });
 
         return res.json({
@@ -248,7 +249,7 @@ async function handleActionBridge(req, res, next) {
             upi_qr_url: (currentSettings.upi_qr_url && currentSettings.upi_qr_url !== 'qr_code.png' && currentSettings.upi_qr_url !== '/qr_code.png') ? currentSettings.upi_qr_url : TOURNEY_CONFIG.upi.qrUrl,
             logo_url: currentSettings.logo_url || "/logo.png",
             logoUrl: currentSettings.logo_url || "/logo.png",
-            entry_fee: currentSettings.entry_fee || TOURNEY_CONFIG.entryFee,
+            entry_fee: (currentSettings.entry_fee && !['1000', '500'].includes(String(currentSettings.entry_fee))) ? currentSettings.entry_fee : TOURNEY_CONFIG.entryFee,
             stat_categories: currentSettings.stat_categories || TOURNEY_CONFIG.statCategories,
             stat_players: currentSettings.stat_players || TOURNEY_CONFIG.statPlayers,
             stat_days: currentSettings.stat_days || TOURNEY_CONFIG.statDays
@@ -405,9 +406,9 @@ async function handleActionBridge(req, res, next) {
             p2Phone: maskedPhone2,
             player2Phone: maskedPhone2,
             status: reg.status || 'Pending',
-            paymentAmount: reg.paymentAmount || 1000,
-            fee: reg.paymentAmount || 1000,
-            amount: reg.paymentAmount || 1000,
+            paymentAmount: reg.paymentAmount || 799,
+            fee: reg.paymentAmount || 799,
+            amount: reg.paymentAmount || 799,
             upiUtr: reg.paymentUtr || reg.upiUtr || 'N/A',
             timestamp: reg.createdAt ? new Date(reg.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) : (reg.timestamp || 'Recent'),
             createdAt: reg.createdAt,
@@ -508,7 +509,7 @@ async function handleActionBridge(req, res, next) {
 
         const category = req.body.category || 'Below 35';
         const categoryName = req.body.categoryName || category;
-        const paymentAmount = Number(req.body.paymentAmount || req.body.fee) || 1000;
+        const paymentAmount = Number(req.body.paymentAmount || req.body.fee) || 799;
         const upiUtr = (req.body.upiUtr || req.body.paymentUtr || '').trim();
         const status = req.body.status || 'Pending';
         const adminNotes = req.body.adminNotes !== undefined ? req.body.adminNotes : (req.body.rejectionReason || '');
@@ -1030,24 +1031,26 @@ async function handleActionBridge(req, res, next) {
           const p2 = updatedLive.p2Name || updatedLive.player2 || updatedLive.pair2 || 'Player 2';
           const winnerCalculated = updatedLive.winner || updatedLive.winnerName || (updatedLive.setsWon && updatedLive.setsWon[0] > updatedLive.setsWon[1] ? p1 : (updatedLive.setsWon && updatedLive.setsWon[1] > updatedLive.setsWon[0] ? p2 : ''));
 
-          // Synchronize to Neon PostgreSQL matches table
-          dataStore.addOrUpdateMatch({
-            matchId: mid,
-            p1Name: p1,
-            p2Name: p2,
-            team1_name: p1,
-            team2_name: p2,
-            category: updatedLive.category || 'Below 35',
-            court: updatedLive.court || 'Court 1',
-            status: updatedLive.status || (updatedLive.isLive ? 'LIVE' : 'UPCOMING'),
-            winner: winnerCalculated,
-            scores: updatedLive.games || [],
-            sets: updatedLive.setsWon || [0, 0],
-            isLive: !!updatedLive.isLive,
-            isComplete: !!updatedLive.isComplete,
-            durationFormatted: updatedLive.durationFormatted || '',
-            durationMinutes: updatedLive.durationMinutes || 0
-          });
+          // Synchronize to Neon PostgreSQL matches table only for real fixture IDs (avoid creating duplicate 'Court 1' rows)
+          if (mid && mid !== 'Court 1' && mid !== 'Court 2') {
+            dataStore.addOrUpdateMatch({
+              matchId: mid,
+              p1Name: p1,
+              p2Name: p2,
+              team1_name: p1,
+              team2_name: p2,
+              category: updatedLive.category || 'Below 35',
+              court: updatedLive.court || 'Court 1',
+              status: updatedLive.status || (updatedLive.isLive ? 'LIVE' : 'UPCOMING'),
+              winner: winnerCalculated,
+              scores: updatedLive.games || [],
+              sets: updatedLive.setsWon || [0, 0],
+              isLive: !!updatedLive.isLive,
+              isComplete: !!updatedLive.isComplete,
+              durationFormatted: updatedLive.durationFormatted || '',
+              durationMinutes: updatedLive.durationMinutes || 0
+            });
+          }
 
           // ⚡ Instant 0ms broadcast across all connected clients & hosts
           try {
@@ -1072,15 +1075,22 @@ async function handleActionBridge(req, res, next) {
         const status = incoming.status || (incoming.isComplete ? 'COMPLETED' : 'IN PROGRESS');
         const isCompleted = status === 'COMPLETED' || incoming.isComplete === true;
 
-        if (!mid || ((mid === 'Court 1' || mid === 'Court 2') && isCompleted)) {
-          mid = `M-${(incoming.category || 'B35').replace(/[^a-zA-Z0-9]/g, '')}-${Date.now().toString().slice(-6)}`;
-        }
-
         const p1 = incoming.p1Name || incoming.team1_name || incoming.player1 || incoming.pair1 || 'Team 1';
         const p2 = incoming.p2Name || incoming.team2_name || incoming.player2 || incoming.pair2 || 'Team 2';
         const sets = (incoming.sets && Array.isArray(incoming.sets)) ? incoming.sets : ((incoming.setsWon && Array.isArray(incoming.setsWon)) ? incoming.setsWon : [0, 0]);
         const games = incoming.scores || incoming.games || [];
         const winner = incoming.winner || (isCompleted ? (sets[0] > sets[1] ? p1 : (sets[1] > sets[0] ? p2 : '')) : '');
+
+        if (!mid || ((mid === 'Court 1' || mid === 'Court 2') && isCompleted)) {
+          // Reuse existing recent completed record for the same pair to prevent duplicates
+          const existingDup = dataStore.getMatches().find(m =>
+            (m.isComplete || String(m.status || '').toUpperCase() === 'COMPLETED') &&
+            (m.p1Name || m.team1_name) === p1 &&
+            (m.p2Name || m.team2_name) === p2 &&
+            (Date.now() - new Date(m.updatedAt || m.createdAt || 0).getTime() < 5 * 60 * 1000)
+          );
+          mid = existingDup ? (existingDup.matchId || existingDup.id) : `M-${(incoming.category || 'B35').replace(/[^a-zA-Z0-9]/g, '')}-${Date.now().toString().slice(-6)}`;
+        }
 
         let scoreStr = incoming.score || '';
         if (!scoreStr && Array.isArray(games) && games.length > 0) {
@@ -1329,6 +1339,46 @@ async function handleActionBridge(req, res, next) {
         });
       }
 
+      case 'getFixturePdfMeta': {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+        const pdf = await dataStore.getFixturePdfAsync();
+        return res.json({
+          success: true,
+          hasPdf: Boolean(pdf && pdf.pdfData),
+          title: (pdf && pdf.title) || '',
+          filename: (pdf && pdf.filename) || '',
+          updatedAt: (pdf && pdf.updatedAt) || '',
+          downloadUrl: '/api/fixture-pdf'
+        });
+      }
+
+      case 'adminUploadFixturePdf': {
+        if (!pin || pin.toString() !== validAdminPin.toString()) {
+          return res.status(401).json({ success: false, error: 'Unauthorized: Invalid Admin PIN' });
+        }
+        const rawB64 = String(req.body.pdfBase64 || '');
+        const match = rawB64.match(/^data:application\/pdf;base64,([A-Za-z0-9+/=\s]+)$/i);
+        if (!match) {
+          return res.status(400).json({ success: false, error: 'Invalid file format. Please upload a valid PDF file.' });
+        }
+        const buf = Buffer.from(match[1].replace(/\s+/g, ''), 'base64');
+        if (buf.length > 5 * 1024 * 1024) {
+          return res.status(400).json({ success: false, error: 'PDF size exceeds 5MB limit.' });
+        }
+        const title = sanitizeText(req.body.title || 'Official Tournament Fixtures PDF', 100);
+        const filename = sanitizeText(req.body.filename || 'fixtures.pdf', 80).replace(/[^a-zA-Z0-9._-]/g, '_') || 'fixtures.pdf';
+        const saved = await dataStore.saveFixturePdfAsync({ title, filename, pdfData: rawB64 });
+        return res.json({ success: true, message: 'Fixtures PDF uploaded successfully!', title: saved.title, filename: saved.filename, downloadUrl: '/api/fixture-pdf' });
+      }
+
+      case 'adminDeleteFixturePdf': {
+        if (!pin || pin.toString() !== validAdminPin.toString()) {
+          return res.status(401).json({ success: false, error: 'Unauthorized: Invalid Admin PIN' });
+        }
+        await dataStore.deleteFixturePdfAsync();
+        return res.json({ success: true, message: 'Fixtures PDF removed.' });
+      }
+
       case 'getLiveMatch': {
         res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
         const finalLive = await dataStore.getLiveMatchAsync();
@@ -1532,7 +1582,7 @@ async function processLegacyRegistration(body, res) {
       p2Tshirt: sanitizeText(body.p2Tshirt || body.player2Tshirt || '', 10),
       player2Tshirt: sanitizeText(body.p2Tshirt || body.player2Tshirt || '', 10),
 
-      paymentAmount: isWaitlistMode ? 0 : (Number(body.paymentAmount) || Number(TOURNEY_CONFIG.entryFee) || 1000),
+      paymentAmount: isWaitlistMode ? 0 : (Number(body.paymentAmount) || Number(TOURNEY_CONFIG.entryFee) || 799),
       paymentUtr: isWaitlistMode ? 'WAITLIST' : upiUtrSanitized,
       upiUtr: isWaitlistMode ? 'WAITLIST' : upiUtrSanitized,
       paymentScreenshotUrl,
@@ -1609,6 +1659,24 @@ const APP_BUILD_ID = process.env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_DEP
 app.get('/api/version', (req, res) => {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.json({ version: APP_BUILD_ID });
+});
+
+app.get('/api/fixture-pdf', async (req, res) => {
+  try {
+    const pdf = await dataStore.getFixturePdfAsync();
+    if (!pdf || !pdf.pdfData) {
+      return res.status(404).send('No fixtures PDF uploaded yet.');
+    }
+    const b64 = String(pdf.pdfData).replace(/^data:application\/pdf;base64,/i, '').replace(/\s+/g, '');
+    const buf = Buffer.from(b64, 'base64');
+    const safeName = (pdf.filename || 'fixtures.pdf').replace(/[^a-zA-Z0-9._-]/g, '_');
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename="${safeName}"`);
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    return res.send(buf);
+  } catch (err) {
+    return res.status(500).send('Error loading fixtures PDF.');
+  }
 });
 app.get('/config.js', (req, res) => {
   res.setHeader('Content-Type', 'application/javascript');

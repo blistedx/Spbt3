@@ -991,7 +991,63 @@ const dataStore = {
     });
 
     return { total, players, admins, general };
+  },
+
+  async saveFixturePdfAsync({ title, filename, pdfData }) {
+    fixturePdfCache = {
+      title: title || 'Official Tournament Fixtures PDF',
+      filename: filename || 'fixtures.pdf',
+      pdfData: pdfData || '',
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      await query("CREATE TABLE IF NOT EXISTS fixture_pdfs (id TEXT PRIMARY KEY, title TEXT, filename TEXT, pdf_data TEXT, updated_at TIMESTAMPTZ DEFAULT NOW())");
+      await query(
+        `INSERT INTO fixture_pdfs (id, title, filename, pdf_data, updated_at)
+         VALUES ('current', $1, $2, $3, NOW())
+         ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, filename = EXCLUDED.filename, pdf_data = EXCLUDED.pdf_data, updated_at = NOW()`,
+        [fixturePdfCache.title, fixturePdfCache.filename, fixturePdfCache.pdfData]
+      );
+    } catch (e) {
+      console.error('[PostgreSQL] saveFixturePdf error:', e.message);
+    }
+    return fixturePdfCache;
+  },
+
+  async getFixturePdfAsync() {
+    if (process.env.DATABASE_URL) {
+      try {
+        await query("CREATE TABLE IF NOT EXISTS fixture_pdfs (id TEXT PRIMARY KEY, title TEXT, filename TEXT, pdf_data TEXT, updated_at TIMESTAMPTZ DEFAULT NOW())");
+        const res = await query("SELECT title, filename, pdf_data, updated_at FROM fixture_pdfs WHERE id = 'current' LIMIT 1");
+        if (res.rows && res.rows.length > 0) {
+          const r = res.rows[0];
+          fixturePdfCache = {
+            title: r.title || 'Official Tournament Fixtures PDF',
+            filename: r.filename || 'fixtures.pdf',
+            pdfData: r.pdf_data || '',
+            updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString()
+          };
+        } else {
+          fixturePdfCache = null;
+        }
+      } catch (e) {
+        console.warn('[PostgreSQL] getFixturePdf error:', e.message);
+      }
+    }
+    return fixturePdfCache;
+  },
+
+  async deleteFixturePdfAsync() {
+    fixturePdfCache = null;
+    try {
+      await query("DELETE FROM fixture_pdfs WHERE id = 'current'");
+    } catch (e) {
+      console.warn('[PostgreSQL] deleteFixturePdf error:', e.message);
+    }
+    return true;
   }
 };
+
+let fixturePdfCache = null;
 
 module.exports = dataStore;

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,17 +13,21 @@
   <meta name="theme-color" content="#16a34a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="Official Tournament Rules & Regulations for S.M. Badminton Tourney 3 at Suryodaya Park. Eligibility, scoring, walkover rules, and code of conduct.">
+  <meta name="description"
+    content="Official Tournament Rules & Regulations for S.M. Badminton Tourney 3 at Suryodaya Park. Eligibility, scoring, walkover rules, and code of conduct.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tournament Rules & Terms · S.M. Badminton Tourney 3">
-  <meta property="og:description" content="Official Match Rules, Eligibility Criteria, Code of Conduct & Tournament Regulations.">
+  <meta property="og:description"
+    content="Official Match Rules, Eligibility Criteria, Code of Conduct & Tournament Regulations.">
   <meta property="og:image" content="/og-image.png">
   <meta name="twitter:card" content="summary">
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <script>
     (function () {
       try {
@@ -36,7 +41,11 @@
     })();
   </script>
   <style>
-    :focus-visible { outline: 2px solid #22c55e; outline-offset: 2px; }
+    :focus-visible {
+      outline: 2px solid #22c55e;
+      outline-offset: 2px;
+    }
+
     :root {
       --ink: #14180F;
       --paper: #F6F5EE;
@@ -50,6 +59,7 @@
       --card-border: rgba(20, 24, 15, 0.08);
       --text-muted: #64748b;
     }
+
     [data-theme="dark"] {
       --ink: #f8fafc;
       --paper: #090e0c;
@@ -64,11 +74,13 @@
       --text-muted: #94a3b8;
       color-scheme: dark;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       background-color: var(--paper);
       color: var(--ink);
@@ -80,14 +92,21 @@
       flex-direction: column;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
-    h1, h2, h3, h4, .font-heading {
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-heading {
       font-family: 'Outfit', 'Inter', sans-serif;
     }
+
     a {
       color: var(--court);
       text-decoration: none;
       transition: color 0.2s;
     }
+
     a:hover {
       text-decoration: underline;
     }
@@ -108,10 +127,12 @@
       align-items: center;
       transition: background 0.3s ease;
     }
+
     [data-theme="dark"] .site-header {
       background: rgba(9, 14, 12, 0.94);
       border-bottom-color: rgba(34, 197, 94, 0.25);
     }
+
     .header-container {
       max-width: 1200px;
       width: 100%;
@@ -121,6 +142,7 @@
       justify-content: space-between;
       align-items: center;
     }
+
     .logo-link {
       display: flex;
       align-items: center;
@@ -128,29 +150,34 @@
       color: inherit;
       text-decoration: none;
     }
+
     .logo-img {
       width: 38px;
       height: 38px;
       border-radius: 50%;
       object-fit: contain;
     }
+
     .logo-text-title {
       font-weight: 800;
       font-size: 15px;
       letter-spacing: 0.5px;
       line-height: 1.1;
     }
+
     .logo-text-sub {
       font-size: 11px;
       letter-spacing: 1px;
       color: var(--court);
       font-weight: 700;
     }
+
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 14px;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -167,22 +194,26 @@
       background: transparent;
       color: var(--ink);
     }
+
     .btn:hover {
       border-color: var(--court);
       color: var(--court);
       transform: translateY(-1px);
     }
+
     .btn-solid {
       background: var(--court);
       color: #fff !important;
       border-color: var(--court);
       box-shadow: 0 4px 14px rgba(30, 122, 69, 0.25);
     }
+
     .btn-solid:hover {
       background: var(--court-deep);
       border-color: var(--court-deep);
       box-shadow: 0 6px 18px rgba(30, 122, 69, 0.35);
     }
+
     .theme-toggle-btn {
       background: rgba(20, 24, 15, 0.05);
       border: 1px solid var(--line);
@@ -196,6 +227,7 @@
       align-items: center;
       gap: 6px;
     }
+
     [data-theme="dark"] .theme-toggle-btn {
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(255, 255, 255, 0.15);
@@ -209,6 +241,7 @@
       padding: 0 24px;
       flex: 1;
     }
+
     .breadcrumb {
       display: flex;
       align-items: center;
@@ -217,9 +250,11 @@
       color: var(--text-muted);
       margin-bottom: 20px;
     }
+
     .breadcrumb a {
       color: var(--text-muted);
     }
+
     .breadcrumb a:hover {
       color: var(--court);
     }
@@ -227,6 +262,7 @@
     .page-hero {
       margin-bottom: 36px;
     }
+
     .badge-pill {
       display: inline-flex;
       align-items: center;
@@ -242,6 +278,7 @@
       margin-bottom: 12px;
       border: 1px solid rgba(30, 122, 69, 0.25);
     }
+
     .page-title {
       font-size: 38px;
       font-weight: 900;
@@ -249,6 +286,7 @@
       line-height: 1.15;
       margin-bottom: 12px;
     }
+
     .page-subtitle {
       font-size: 16px;
       color: var(--text-muted);
@@ -265,12 +303,15 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
     [data-theme="dark"] .rule-card {
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
+
     .rule-card:hover {
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
     }
+
     .rule-num {
       display: inline-block;
       font-size: 12px;
@@ -280,6 +321,7 @@
       letter-spacing: 1px;
       margin-bottom: 6px;
     }
+
     .rule-heading {
       font-size: 20px;
       font-weight: 700;
@@ -288,21 +330,25 @@
       align-items: center;
       gap: 10px;
     }
+
     .rule-card p {
       font-size: 14.5px;
       color: inherit;
       opacity: 0.9;
       margin-bottom: 14px;
     }
+
     .rule-card p:last-child {
       margin-bottom: 0;
     }
+
     .rule-card ul {
       padding-left: 20px;
       margin-bottom: 14px;
       font-size: 14px;
       opacity: 0.9;
     }
+
     .rule-card li {
       margin-bottom: 8px;
     }
@@ -326,14 +372,17 @@
       text-align: center;
       margin-top: 40px;
     }
+
     [data-theme="dark"] .cta-banner {
       background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(249, 115, 22, 0.1));
       border-color: rgba(34, 197, 94, 0.35);
     }
+
     .cta-banner h3 {
       font-size: 24px;
       margin-bottom: 8px;
     }
+
     .cta-banner p {
       font-size: 14px;
       color: var(--text-muted);
@@ -348,10 +397,12 @@
       margin-top: auto;
       font-size: 13.5px;
     }
+
     [data-theme="dark"] .site-footer {
       background: #070c0a;
       border-top-color: rgba(34, 197, 94, 0.2);
     }
+
     .footer-inner {
       max-width: 1200px;
       margin: 0 auto;
@@ -362,15 +413,18 @@
       align-items: center;
       gap: 20px;
     }
+
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       gap: 20px;
     }
+
     .footer-links a {
       color: var(--text-muted);
       text-decoration: none;
     }
+
     .footer-links a:hover {
       color: var(--court);
     }
@@ -379,9 +433,11 @@
       .page-title {
         font-size: 28px;
       }
+
       .rule-card {
         padding: 20px;
       }
+
       .footer-inner {
         flex-direction: column;
         align-items: flex-start;
@@ -390,6 +446,7 @@
   </style>
   <script src="/config.js"></script>
 </head>
+
 <body>
 
   <!-- Navigation Header -->
@@ -423,7 +480,8 @@
       <div class="badge-pill">⚖️ Official Tournament Bylaws</div>
       <h1 class="page-title">Terms &amp; Conditions</h1>
       <p class="page-subtitle">
-        Official Match Rules, Eligibility Criteria, Code of Conduct &amp; Tournament Regulations for S.M. Badminton Tourney 3.
+        Official Match Rules, Eligibility Criteria, Code of Conduct &amp; Tournament Regulations for S.M. Badminton
+        Tourney 3.
       </p>
     </div>
 
@@ -432,14 +490,21 @@
       <span class="rule-num">Rule 01</span>
       <h2 class="rule-heading">🏸 1. Age Categories &amp; Player Eligibility (Cutoff Date: 1 Jan 2027)</h2>
       <p>
-        The tournament is an open Men's Doubles competition organized into two distinct age divisions, with player age strictly calculated as of <strong>1st January 2027 (Cutoff Date)</strong>:
+        The tournament is an open Men's Doubles competition organized into two distinct age divisions, with player age
+        strictly calculated as of <strong>1st January 2027 (Cutoff Date)</strong>:
       </p>
       <ul>
-        <li><strong>Below 35 Category:</strong> Both players in the pair must be strictly under 35 years of age as of 1st January 2027 based on their official Date of Birth (DOB).</li>
-        <li><strong>35 &amp; Above Category:</strong> Both players in the pair must be 35 years of age or older as of 1st January 2027.</li>
+        <li><strong>Below 35 Category:</strong> Both players in the pair must be strictly under 35 years of age as of
+          1st January 2027 based on their official Date of Birth (DOB).</li>
+        <li><strong>35 &amp; Above Category:</strong> Both players in the pair must be 35 years of age or older as of
+          1st January 2027.</li>
       </ul>
       <div class="callout-box">
-        <strong>Cutoff Date &amp; Mandatory Desk Verification:</strong> Eligibility is determined strictly by your age on <strong>1st January 2027</strong>. You are eligible to participate only in the category corresponding to your age as on this cutoff date. Both players must carry their original Government-issued Photo ID (Aadhaar Card, Driving License, Voter ID, or Passport) to the tournament desk before their first match. Any age discrepancy will lead to immediate disqualification without refund.
+        <strong>Cutoff Date &amp; Mandatory Desk Verification:</strong> Eligibility is determined strictly by your age
+        on <strong>1st January 2027</strong>. You are eligible to participate only in the category corresponding to your
+        age as on this cutoff date. Both players must carry their original Government-issued Photo ID (Aadhaar Card,
+        Driving License, Voter ID, or Passport) to the tournament desk before their first match. Any age discrepancy
+        will lead to immediate disqualification without refund.
       </div>
     </div>
 
@@ -448,10 +513,13 @@
       <span class="rule-num">Rule 02</span>
       <h2 class="rule-heading">💳 2. Team Entry Policy &amp; Fee Confirmation</h2>
       <ul>
-        <li><strong>Single Entry Restriction:</strong> A player is strictly allowed to participate in <strong>only one team/pair</strong> throughout the tournament. Dual entries or playing for multiple teams is prohibited.</li>
-        <li><strong>Entry Fee:</strong> The official entry fee is <strong>₹1000 per pair</strong>.</li>
-        <li><strong>Slot Confirmation:</strong> Registration entries remain <em>Pending Verification</em> until payment transaction ID (UTR) is reconciled by the admin team.</li>
-        <li><strong>Strict No-Refund Policy:</strong> Once verified and placed into the tournament draw, the registration fee is 100% <strong>non-refundable</strong> and non-transferable under any circumstances.</li>
+        <li><strong>Single Entry Restriction:</strong> A player is strictly allowed to participate in <strong>only one
+            team/pair</strong> throughout the tournament. Dual entries or playing for multiple teams is prohibited.</li>
+        <li><strong>Entry Fee:</strong> The official entry fee is <strong>₹799 per pair</strong>.</li>
+        <li><strong>Slot Confirmation:</strong> Registration entries remain <em>Pending Verification</em> until payment
+          transaction ID (UTR) is reconciled by the admin team.</li>
+        <li><strong>Strict No-Refund Policy:</strong> Once verified and placed into the tournament draw, the
+          registration fee is 100% <strong>non-refundable</strong> and non-transferable under any circumstances.</li>
       </ul>
     </div>
 
@@ -464,9 +532,13 @@
       </p>
       <ul>
         <li><strong>Set Format:</strong> Best of 3 Sets to 21 Points per set.</li>
-        <li><strong>Rally Point Scoring:</strong> Standard BWF (Badminton World Federation) 21-point rally scoring system applies. At 20-all, the side which gains a 2-point lead first wins the set. At 29-all, the side scoring the 30th point wins the game.</li>
-        <li><strong>Official Shuttles:</strong> Official tournament standard <strong>Yonex Mavis 350 (Green Cap)</strong> nylon shuttlecocks will be provided for all fixtures.</li>
-        <li><strong>Intervals:</strong> A 60-second interval is allowed when the leading score reaches 11 points. A 120-second interval is allowed between sets.</li>
+        <li><strong>Rally Point Scoring:</strong> Standard BWF (Badminton World Federation) 21-point rally scoring
+          system applies. At 20-all, the side which gains a 2-point lead first wins the set. At 29-all, the side scoring
+          the 30th point wins the game.</li>
+        <li><strong>Official Shuttles:</strong> Official tournament standard <strong>Yonex Mavis 350 (Green
+            Cap)</strong> nylon shuttlecocks will be provided for all fixtures.</li>
+        <li><strong>Intervals:</strong> A 60-second interval is allowed when the leading score reaches 11 points. A
+          120-second interval is allowed between sets.</li>
       </ul>
     </div>
 
@@ -478,8 +550,11 @@
         Punctuality is crucial to ensure the schedule runs on time:
       </p>
       <ul>
-        <li id="termsReportingBullet">Both players must report at the official Suryodaya Park desk at least 30 minutes prior to their scheduled match fixture.</li>
-        <li id="termsWalkoverBullet"><strong>Walkover Grace Period:</strong> A 15-minute grace period after the official match call is allowed. If a pair fails to report on court within 15 minutes, an automatic walkover is awarded to the opposing team.</li>
+        <li id="termsReportingBullet">Both players must report at the official Suryodaya Park desk at least 30 minutes
+          prior to their scheduled match fixture.</li>
+        <li id="termsWalkoverBullet"><strong>Walkover Grace Period:</strong> A 15-minute grace period after the official
+          match call is allowed. If a pair fails to report on court within 15 minutes, an automatic walkover is awarded
+          to the opposing team.</li>
         <li>No rescheduling will be granted for late arrivals or personal schedule conflicts.</li>
       </ul>
       <script>
@@ -500,8 +575,11 @@
       <h2 class="rule-heading">🤝 5. Sportsmanship &amp; Code of Conduct</h2>
       <ul>
         <li>Players must wear proper athletic sportswear and non-marking badminton shoes on the court.</li>
-        <li>Aggressive arguments with line judges, umpires, organizers, or opponents, abusive language, or racket throwing will result in an immediate yellow card (warning), red card (fault), or black card (disqualification).</li>
-        <li>The decision of the On-Court Umpire and Chief Tournament Referee on any call or score is <strong>final, conclusive, and binding</strong>.</li>
+        <li>Aggressive arguments with line judges, umpires, organizers, or opponents, abusive language, or racket
+          throwing will result in an immediate yellow card (warning), red card (fault), or black card
+          (disqualification).</li>
+        <li>The decision of the On-Court Umpire and Chief Tournament Referee on any call or score is <strong>final,
+            conclusive, and binding</strong>.</li>
       </ul>
     </div>
 
@@ -510,10 +588,14 @@
       <span class="rule-num">Rule 06</span>
       <h2 class="rule-heading">🩹 6. Health, Injury &amp; Liability Disclaimer</h2>
       <p>
-        Badminton is an active, high-intensity sport. By registering and stepping onto the court, players confirm they are medically fit to compete.
+        Badminton is an active, high-intensity sport. By registering and stepping onto the court, players confirm they
+        are medically fit to compete.
       </p>
       <p>
-        The S.M. Badminton Tourney organizing committee, sponsors, and venue administration assume no financial or legal liability for any bodily injury, muscle strain, dehydration, or medical emergency sustained during play, nor for loss or damage to personal belongings at the court. Basic first-aid kits and ice packs will be available at the tournament desk.
+        The S.M. Badminton Tourney organizing committee, sponsors, and venue administration assume no financial or legal
+        liability for any bodily injury, muscle strain, dehydration, or medical emergency sustained during play, nor for
+        loss or damage to personal belongings at the court. Basic first-aid kits and ice packs will be available at the
+        tournament desk.
       </p>
     </div>
 
@@ -533,12 +615,15 @@
     <div class="footer-inner">
       <div>
         <div>&copy; 2027 <strong>S.M. Badminton Tourney 3</strong>. All rights reserved.</div>
-        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Organized at Suryodaya Park · Superadmin: Abhishek Shukla</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Organized at Suryodaya Park · Superadmin:
+          Abhishek Shukla</div>
       </div>
       <div class="footer-links">
         <a href="/">Home</a>
-        <a href="https://www.instagram.com/sm_badminton_tournament_13?stkn=ZDVwcmpyOWU2cTlj" target="_blank" rel="noopener noreferrer" style="color:#e1306c; font-weight:600;">📸 Instagram</a>
-        <a href="https://youtube.com/@suryodaybadmintonclub?si=ej3mvLa6angJnqVj" target="_blank" rel="noopener noreferrer" style="color:#ef4444; font-weight:600;">▶️ YouTube</a>
+        <a href="https://www.instagram.com/sm_badminton_tournament_13?stkn=ZDVwcmpyOWU2cTlj" target="_blank"
+          rel="noopener noreferrer" style="color:#e1306c; font-weight:600;">📸 Instagram</a>
+        <a href="https://youtube.com/@suryodaybadmintonclub?si=ej3mvLa6angJnqVj" target="_blank"
+          rel="noopener noreferrer" style="color:#ef4444; font-weight:600;">▶️ YouTube</a>
         <a href="/terms.html" style="font-weight:600; color:var(--court);">Terms &amp; Conditions</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="javascript:void(0)" id="cookieSettingsLink">Cookie Settings</a>
@@ -557,7 +642,7 @@
         document.documentElement.setAttribute('data-theme', nextTheme);
         localStorage.setItem('sp3_theme', nextTheme);
         updateThemeButtons();
-      } catch (e) {}
+      } catch (e) { }
     }
     function updateThemeButtons() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -570,4 +655,5 @@
     document.addEventListener('DOMContentLoaded', updateThemeButtons);
   </script>
 </body>
+
 </html>

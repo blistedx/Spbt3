@@ -2819,6 +2819,9 @@
                 .then(r => r.json())
                 .then(res => {
                     if (res && res.success) {
+                        if (res.match && (res.match.matchId || res.match.id)) {
+                            state.savedMatchRecordId = res.match.matchId || res.match.id;
+                        }
                         updateRealtimeBadge(true);
                         if (res.liveMatch && typeof res.liveMatch.version === 'number' && res.liveMatch.version > (Number(state.version) || 0)) {
                             state.version = res.liveMatch.version;
@@ -3242,7 +3245,7 @@
 
             // ─── SAVE MATCH RECORD TO TOURNAMENT DATABASE ───
             window.saveMatchRecord = function (showToast = true) {
-                const mid = state.selectedMatchId || state.matchId || 'Court 1';
+                const mid = state.savedMatchRecordId || state.selectedMatchId || state.matchId || 'Court 1';
                 const p1 = state.p1Name || 'Team 1';
                 const p2 = state.p2Name || 'Team 2';
                 const sets = state.setsWon || [0, 0];
@@ -3288,6 +3291,9 @@
                 .then(r => r.json())
                 .then(res => {
                     if (res && res.success) {
+                        if (res.match && (res.match.matchId || res.match.id)) {
+                            state.savedMatchRecordId = res.match.matchId || res.match.id;
+                        }
                         if (saveBtn) {
                             saveBtn.textContent = '✅ Saved!';
                             setTimeout(() => { saveBtn.textContent = '💾 Save Match'; }, 3000);
@@ -3572,6 +3578,7 @@
                 if (broadcastCard) broadcastCard.classList.remove('is-active');
 
                 state.selectedMatchId = null;
+                state.savedMatchRecordId = null;
                 state.matchId = 'Court 1';
                 state.p1Name = '';
                 state.p2Name = '';

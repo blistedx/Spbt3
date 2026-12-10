@@ -6580,7 +6580,7 @@
       <div class="copy">
         <div class="hero-live-badge" id="heroLiveBadge">
           <span class="pulse-ring-dot"></span>
-          <span id="heroLiveBadgeText">🔥 Official Registration Open · ₹1000 / Pair</span>
+          <span id="heroLiveBadgeText">🔥 Official Registration Open · ₹799 / Pair</span>
         </div>
         <div class="eyebrow"><span class="dot"></span> <span class="dyn-tourney-subtitle">MEN'S DOUBLES &middot; KNOCKOUT &middot; SURYODAYA PARK</span></div>
         <h1><span class="l1">COURT IS </span><span class="l2">CALLING</span></h1>
@@ -6771,7 +6771,7 @@
         <!-- CATEGORY 1: BELOW 35 -->
         <div class="cat-info-card">
           <div>
-            <div class="cat-badge-pill" id="below35FeeDisplay">₹1000 / Pair · BELOW 35</div>
+            <div class="cat-badge-pill" id="below35FeeDisplay">₹799 / Pair · BELOW 35</div>
             <h3 class="cat-card-title">BELOW 35</h3>
             <p class="cat-card-desc">
               For pairs where both players are <strong>below 35 years old</strong>. Fast-paced, straight knockout
@@ -6792,7 +6792,7 @@
         <!-- CATEGORY 2: ABOVE 35 -->
         <div class="cat-info-card">
           <div>
-            <div class="cat-badge-pill" id="above35FeeDisplay">₹1000 / Pair · ABOVE 35</div>
+            <div class="cat-badge-pill" id="above35FeeDisplay">₹799 / Pair · ABOVE 35</div>
             <h3 class="cat-card-title">ABOVE 35</h3>
             <p class="cat-card-desc">
               For pairs where both players are <strong>35 years or above</strong>. Competitive matches with equal
@@ -6943,6 +6943,18 @@
           Follow scheduled match slots on Court 1 at Suryodaya Park. Filter by tournament day or category to track your
           match timings.
         </p>
+      </div>
+
+      <!-- ADMIN UPLOADED FIXTURES PDF BANNER -->
+      <div id="publicFixturePdfBanner" style="display:none; margin-bottom:20px; padding:16px 20px; border-radius:16px; border:1.5px solid rgba(30,122,69,0.35); background:rgba(30,122,69,0.08); align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:15px; font-weight:800; color:var(--court-deep);" id="publicFixturePdfTitle">📄 Official Tournament Fixtures PDF</div>
+          <div style="font-size:12px; opacity:0.8;" id="publicFixturePdfFilename">fixtures.pdf</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a id="publicFixturePdfViewBtn" href="/api/fixture-pdf" target="_blank" class="btn solid" style="padding:9px 16px; font-size:13px;">👁 View PDF</a>
+          <a id="publicFixturePdfDlBtn" href="/api/fixture-pdf" download class="btn" style="padding:9px 16px; font-size:13px;">⬇ Download PDF</a>
+        </div>
       </div>
 
       <!-- DAY SELECTOR TABS -->
@@ -7100,7 +7112,7 @@
           </button>
           <div class="faq-answer-box">
             Fill out the online registration form with Player 1 and Player 2 details, scan the PhonePe UPI QR code to
-            pay &#x20B9;1000 per team, and enter your 12-digit UTR reference or upload payment screenshot.
+            pay &#x20B9;799 per team, and enter your 12-digit UTR reference or upload payment screenshot.
           </div>
         </div>
 
@@ -7652,7 +7664,7 @@
           <div class="cta-button-row">
             <button type="button" id="prefooterRegBtn" class="btn solid cta-main-btn" onclick="openRegister()">
               <span>⚡</span>
-              <span>Register Your Pair Now (₹1000)</span>
+              <span>Register Your Pair Now (₹799)</span>
             </button>
             <button type="button" class="btn cta-verify-btn" onclick="openStatusModal()">
               <span>🔍</span>
@@ -7787,7 +7799,7 @@
 
         <div style="margin-bottom:14px;">
           <h4 style="margin:0 0 4px 0; color:var(--court-deep); font-size:14px; font-weight:800; text-transform:uppercase;">3. Entry Fee &amp; Slot Confirmation</h4>
-          <p style="margin:0; font-size:13px; color:#475569;">The official tournament entry fee is <strong>&#8377;1000 per team</strong>. Team slot remains in <em>Pending Verification</em> status until the payment UPI UTR / Reference number is verified. Once your registration is approved, the entry fee is <strong>strictly Non-Refundable</strong>.</p>
+          <p style="margin:0; font-size:13px; color:#475569;">The official tournament entry fee is <strong>&#8377;799 per team</strong>. Team slot remains in <em>Pending Verification</em> status until the payment UPI UTR / Reference number is verified. Once your registration is approved, the entry fee is <strong>strictly Non-Refundable</strong>.</p>
         </div>
 
         <div style="margin-bottom:14px;">
@@ -7945,7 +7957,7 @@
                     <button type="button" class="btn-copy-upi">Copy</button>
                   </div>
                   <div class="fee-text">
-                    Entry Fee: <strong id="displayEntryFee">&#8377;1000 / Team</strong><br>
+                    Entry Fee: <strong id="displayEntryFee">&#8377;799 / Team</strong><br>
                     <span style="color:#777; font-size:11px;">Scan QR using any UPI app to pay entry fee</span>
                   </div>
                 </div>
@@ -8028,7 +8040,7 @@
         <span id="zoomUpiId" style="font-family:'Space Mono',monospace; font-size:13px; font-weight:700; background:#f1f5f9; padding:7px 12px; border-radius:8px; color:#0f172a;">hemantkalra2006-2@okhdfcbank</span>
         <button type="button" onclick="copyUpiId()" class="btn-copy-upi" style="padding:7px 12px; font-size:12px;">Copy UPI</button>
       </div>
-      <div id="zoomEntryFee" style="margin-top:8px; font-size:13px; font-weight:700; color:#475569;">Entry Fee: ₹1000 / Team</div>
+      <div id="zoomEntryFee" style="margin-top:8px; font-size:13px; font-weight:700; color:#475569;">Entry Fee: ₹799 / Team</div>
     </div>
   </div>
 
@@ -8132,7 +8144,7 @@
               <div class="digital-receipt-payment" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; font-size:11px; background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:10px; padding:9px 12px;">
                 <div>
                   <div class="fee-label" style="color:#166534; font-weight:700; text-transform:uppercase; font-size:9px;">Entry Fee Status</div>
-                  <div style="font-family:'Space Mono', monospace; font-size:13px; font-weight:800; color:#14532d;" id="rcptAmount">₹1000 (PAID ✓)</div>
+                  <div style="font-family:'Space Mono', monospace; font-size:13px; font-weight:800; color:#14532d;" id="rcptAmount">₹799 (PAID ✓)</div>
                 </div>
                 <div>
                   <div class="fee-label" style="color:#166534; font-weight:700; text-transform:uppercase; font-size:9px;">UPI / UTR Reference</div>
@@ -8566,8 +8578,8 @@
           stat_days: "03"
         },
         categories: [
-          { name: "Below 35", status: "INACTIVE", fee: "1000", maxPairs: "32" },
-          { name: "Above 35", status: "INACTIVE", fee: "1000", maxPairs: "32" }
+          { name: "Below 35", status: "INACTIVE", fee: "799", maxPairs: "32" },
+          { name: "Above 35", status: "INACTIVE", fee: "799", maxPairs: "32" }
         ]
       };
 
@@ -8654,7 +8666,7 @@
     function resolveQrImageUrl(rawUrl, upiId, upiName, amount) {
       if (!rawUrl || rawUrl.trim() === '') {
         if (upiId && upiId.includes('@')) {
-          const upiStr = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(upiName || 'S.P. Badminton Club') + '&am=' + encodeURIComponent(amount || '1000') + '&cu=INR';
+          const upiStr = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(upiName || 'S.P. Badminton Club') + '&am=' + encodeURIComponent(amount || '799') + '&cu=INR';
           return 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(upiStr);
         }
         return 'qr_code.png';
@@ -8761,7 +8773,7 @@
       const rawUpiId = (settings.upi_id && settings.upi_id !== 'blistedx@okhdfcbank') ? settings.upi_id : "hemantkalra2006-2@okhdfcbank";
       const rawUpiName = (settings.upi_name && !['S.P. Badminton Club', 'ABHISHEK SHUKLA'].includes(settings.upi_name)) ? settings.upi_name : "Hemant Kalra";
       const rawQrUrl = (settings.upi_qr_url && settings.upi_qr_url !== 'qr_code.png' && settings.upi_qr_url !== '/qr_code.png') ? settings.upi_qr_url : "/qr_code.png?v=2";
-      const primeFee = (categories && categories.length > 0 && categories[0].fee) ? categories[0].fee : (settings.entry_fee || "1000");
+      const primeFee = (categories && categories.length > 0 && categories[0].fee) ? categories[0].fee : (settings.entry_fee || "799");
 
       const upiEl = document.getElementById('displayUpiId');
       if (upiEl) upiEl.innerText = rawUpiId;
@@ -8955,7 +8967,7 @@
       if (categories && Array.isArray(categories)) {
         categories.forEach(cat => {
           const catName = cat.name || "";
-          const fee = cat.fee || primeFee || "1000";
+          const fee = cat.fee || primeFee || "799";
           const maxPairs = cat.maxPairs || "32";
           const status = (cat.status || "ACTIVE").toUpperCase();
 
@@ -9270,7 +9282,7 @@
           document.getElementById('rcptP1').innerText = (reg.player1Name || "Player 1") + (reg.player1Phone ? (" · " + reg.player1Phone) : "");
           document.getElementById('rcptP2').innerText = (reg.player2Name || "Player 2") + (reg.player2Phone ? (" · " + reg.player2Phone) : "");
           
-          const feeStr = (reg.fee || reg.amount || "1000").toString();
+          const feeStr = (reg.fee || reg.amount || "799").toString();
           document.getElementById('rcptAmount').innerText = (feeStr.startsWith('₹') ? feeStr : ("₹" + feeStr)) + " / Pair";
           document.getElementById('rcptUtr').innerText = reg.upiUtr || reg.paymentRef || "VERIFIED";
           // Generate Scannable Match Schedule QR Code
@@ -9429,7 +9441,7 @@
       downloadMatchPassCard();
 
       const reg = activeVerifiedRegistration;
-      const feeStr = (reg.fee || reg.amount || "1000").toString();
+      const feeStr = (reg.fee || reg.amount || "799").toString();
       const cleanFee = feeStr.startsWith('₹') ? feeStr : ("₹" + feeStr);
       const scheduleTargetUrl = window.location.origin + window.location.pathname + "?view=schedule&team=" + encodeURIComponent(reg.regId) + "&pair=" + encodeURIComponent(reg.player1Name + " & " + reg.player2Name);
       const qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(scheduleTargetUrl);
@@ -10115,7 +10127,7 @@
       if (srcImg && zoomImg) zoomImg.src = srcImg.src || '/qr_code.png?v=2';
       const pName = document.getElementById('displayPayeeName')?.innerText || 'HEMANT KALRA';
       const uId = document.getElementById('displayUpiId')?.innerText || 'hemantkalra2006-2@okhdfcbank';
-      const feeTxt = document.getElementById('displayEntryFee')?.innerText || '₹1000 / Team';
+      const feeTxt = document.getElementById('displayEntryFee')?.innerText || '₹799 / Team';
       const zn = document.getElementById('zoomPayeeName');
       const zu = document.getElementById('zoomUpiId');
       const zf = document.getElementById('zoomEntryFee');
@@ -10205,6 +10217,27 @@
             list.appendChild(chip);
           });
           wall.style.display = 'block';
+        })
+        .catch(() => {});
+    })();
+
+    (function loadPublicFixturePdf() {
+      const url = (SCRIPT_URL || '/exec') + '?action=getFixturePdfMeta&_=' + Date.now();
+      fetch(url, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(j => {
+          const box = document.getElementById('publicFixturePdfBanner');
+          if (!box || !j || !j.hasPdf) return;
+          const tEl = document.getElementById('publicFixturePdfTitle');
+          const fEl = document.getElementById('publicFixturePdfFilename');
+          const vBtn = document.getElementById('publicFixturePdfViewBtn');
+          const dBtn = document.getElementById('publicFixturePdfDlBtn');
+          if (tEl) tEl.textContent = '📄 ' + (j.title || 'Official Tournament Fixtures PDF');
+          if (fEl) fEl.textContent = j.filename || 'fixtures.pdf';
+          const pdfUrl = '/api/fixture-pdf?_=' + Date.now();
+          if (vBtn) vBtn.href = pdfUrl;
+          if (dBtn) { dBtn.href = pdfUrl; dBtn.setAttribute('download', j.filename || 'fixtures.pdf'); }
+          box.style.display = 'flex';
         })
         .catch(() => {});
     })();

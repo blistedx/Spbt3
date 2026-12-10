@@ -23,10 +23,10 @@
     courtsCount: 1,
     courtName: 'Court 1',
     regIdPrefix: 'SM2',
-    entryFee: '1000',
+    entryFee: '799',
     categories: [
-      { name: 'Below 35', status: 'ACTIVE', fee: '1000', maxPairs: '32', winnerPrize: '7100', runnerUpPrize: '2500', prizeExtra: '+ Trophy' },
-      { name: 'Above 35', status: 'ACTIVE', fee: '1000', maxPairs: '32', winnerPrize: '7100', runnerUpPrize: '2500', prizeExtra: '+ Trophy' }
+      { name: 'Below 35', status: 'ACTIVE', fee: '799', maxPairs: '32', winnerPrize: '7100', runnerUpPrize: '2500', prizeExtra: '+ Trophy' },
+      { name: 'Above 35', status: 'ACTIVE', fee: '799', maxPairs: '32', winnerPrize: '7100', runnerUpPrize: '2500', prizeExtra: '+ Trophy' }
     ],
     maxPairsPerCategory: 32,
     statCategories: '02',

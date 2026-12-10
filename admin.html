@@ -2462,7 +2462,7 @@
                         <div class="num" id="statRegRevenue" style="color:#16a34a;">₹0</div>
                         <div class="lbl">Registration Collections</div>
                         <span class="change" id="statRegRevenuePairs"
-                            style="background:#dcfce7; color:#166534; font-weight:700;">₹1,000 / Pair</span>
+                            style="background:#dcfce7; color:#166534; font-weight:700;">₹799 / Pair</span>
                     </div>
                     <div class="stat-card" onclick="switchNav('financials', document.getElementById('nav-financials'))"
                         style="border-left: 3.5px solid #d9722c; cursor:pointer;">
@@ -2741,6 +2741,19 @@
 
                             <button type="submit" class="btn-submit">Schedule Match</button>
                         </form>
+                        <div id="adminFixturePdfCard" style="margin-top:16px; border-top:1px solid var(--line); padding-top:12px;">
+                            <h5 style="margin:0 0 8px 0; font-size:12px; color:var(--court-deep); text-transform:uppercase; letter-spacing:0.5px;">
+                                📄 Matches / Fixtures PDF Upload (Max 5MB)</h5>
+                            <input type="text" id="adminFixturePdfTitle" value="Official Tournament Fixtures PDF" placeholder="PDF Title (e.g. Day 1-3 Fixtures)" style="margin-bottom:8px;" />
+                            <input type="file" id="adminFixturePdfFile" accept="application/pdf,.pdf" style="margin-bottom:8px;" />
+                            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                                <button type="button" class="btn-submit" id="uploadFixturePdfBtn" onclick="uploadAdminFixturePdf()" style="margin:0; padding:8px 14px; font-size:12px;">Upload Fixtures PDF</button>
+                                <button type="button" class="btn-action-top outline" id="deleteFixturePdfBtn" onclick="deleteAdminFixturePdf()" style="display:none; color:#dc2626; border-color:#fca5a5; font-size:12px;">Remove PDF</button>
+                                <a id="adminFixturePdfLink" href="/api/fixture-pdf" target="_blank" style="display:none; font-size:12px; font-weight:700; color:var(--court);">View Current PDF ↗</a>
+                            </div>
+                            <div id="adminFixturePdfStatus" style="margin-top:6px; font-size:11.5px; color:#64748b;">No Fixtures PDF uploaded yet.</div>
+                        </div>
+
                         <div style="margin-top:16px; border-top:1px solid var(--line); padding-top:12px;">
                             <h5
                                 style="margin:0 0 8px 0; font-size:12px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">
@@ -3367,7 +3380,7 @@
                             <div class="chip-lbl">🏸 Registration Inflow</div>
                             <div class="chip-val" id="finRegInflow" style="color:#86efac;">₹0</div>
                             <div style="font-size:10px; opacity:0.85; margin-top:3px;" id="finRegInflowSub">0 Approved
-                                Pairs × ₹1,000</div>
+                                Pairs × ₹799</div>
                         </div>
                         <div class="pnl-stat-chip">
                             <div class="chip-lbl">🤝 Sponsors Income</div>
@@ -3815,7 +3828,7 @@
                                 <label
                                     style="font-size:11px; font-weight:700; color:#444; display:block; margin-bottom:3px;">Entry
                                     Fee (₹)</label>
-                                <input type="number" id="editPaymentAmount" placeholder="1000"
+                                <input type="number" id="editPaymentAmount" placeholder="799"
                                     style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-size:12px; font-family:monospace; font-weight:700;">
                             </div>
                             <div>
@@ -4005,7 +4018,7 @@
             if (document.getElementById('cfg_upi_id')) document.getElementById('cfg_upi_id').value = (currentSettings.upi_id && currentSettings.upi_id !== 'blistedx@okhdfcbank') ? currentSettings.upi_id : "hemantkalra2006-2@okhdfcbank";
             if (document.getElementById('cfg_upi_name')) document.getElementById('cfg_upi_name').value = currentSettings.upi_name || "S.P. Badminton Club";
             if (document.getElementById('cfg_upi_qr_url')) document.getElementById('cfg_upi_qr_url').value = currentSettings.upi_qr_url || "";
-            if (document.getElementById('cfg_qr_preview_img')) document.getElementById('cfg_qr_preview_img').src = resolveQrImageUrl(currentSettings.upi_qr_url, currentSettings.upi_id, currentSettings.upi_name, currentSettings.entry_fee || '1000');
+            if (document.getElementById('cfg_qr_preview_img')) document.getElementById('cfg_qr_preview_img').src = resolveQrImageUrl(currentSettings.upi_qr_url, currentSettings.upi_id, currentSettings.upi_name, currentSettings.entry_fee || '799');
 
             // Logo settings & previews
             if (document.getElementById('cfg_logo_url')) document.getElementById('cfg_logo_url').value = tLogo;
@@ -4021,7 +4034,7 @@
             }
 
             currentCategories.forEach(cat => {
-                const feeVal = cat.fee ? cat.fee.toString() : (currentSettings.entry_fee ? currentSettings.entry_fee.toString() : "1000");
+                const feeVal = cat.fee ? cat.fee.toString() : (currentSettings.entry_fee ? currentSettings.entry_fee.toString() : "799");
                 const maxVal = cat.maxPairs ? cat.maxPairs.toString() : "32";
                 const cName = (cat.name || "").toLowerCase();
 
@@ -4148,7 +4161,7 @@
             if (pRev) pRev.innerText = pending;
 
             // Registration revenue (dynamically use currentSettings.entry_fee or category fees)
-            const currentFee = Number((currentSettings && currentSettings.entry_fee) || (document.getElementById('cfg_cat_below35_fee') && document.getElementById('cfg_cat_below35_fee').value) || 1000);
+            const currentFee = Number((currentSettings && currentSettings.entry_fee) || (document.getElementById('cfg_cat_below35_fee') && document.getElementById('cfg_cat_below35_fee').value) || 799);
             const regRev = approved * currentFee;
             const regRevEl = document.getElementById('statRegRevenue');
             const regRevPairsEl = document.getElementById('statRegRevenuePairs');
@@ -4361,7 +4374,7 @@
 
             // Payment & Status
             document.getElementById('editPaymentUtr').value = reg.upiUtr || reg.paymentUtr || '';
-            document.getElementById('editPaymentAmount').value = reg.paymentAmount || reg.fee || 1000;
+            document.getElementById('editPaymentAmount').value = reg.paymentAmount || reg.fee || 799;
             document.getElementById('editStatus').value = (reg.status || 'PENDING').toUpperCase();
             document.getElementById('editAdminNotes').value = reg.adminNotes || reg.rejectionReason || '';
 
@@ -4410,7 +4423,7 @@
                 player2Dob: document.getElementById('editP2Dob').value,
                 player2Tshirt: document.getElementById('editP2Tshirt').value,
                 upiUtr: document.getElementById('editPaymentUtr').value.trim(),
-                paymentAmount: Number(document.getElementById('editPaymentAmount').value) || 1000,
+                paymentAmount: Number(document.getElementById('editPaymentAmount').value) || 799,
                 status: document.getElementById('editStatus').value,
                 adminNotes: document.getElementById('editAdminNotes').value.trim()
             };
@@ -5460,7 +5473,7 @@
         function resolveQrImageUrl(rawUrl, upiId, upiName, amount) {
             if (!rawUrl || rawUrl.trim() === '') {
                 if (upiId && upiId.includes('@')) {
-                    const upiStr = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(upiName || 'S.P. Badminton Club') + '&am=' + encodeURIComponent(amount || '1000') + '&cu=INR';
+                    const upiStr = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(upiName || 'S.P. Badminton Club') + '&am=' + encodeURIComponent(amount || '799') + '&cu=INR';
                     return 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(upiStr);
                 }
                 return 'qr_code.png';
@@ -5546,7 +5559,7 @@
 
             const qrPreview = document.getElementById('cfg_qr_preview_img');
             if (qrPreview) {
-                qrPreview.src = resolveQrImageUrl(s.upi_qr_url, s.upi_id, s.upi_name, s.entry_fee || '1000');
+                qrPreview.src = resolveQrImageUrl(s.upi_qr_url, s.upi_id, s.upi_name, s.entry_fee || '799');
             }
         }
 
@@ -5921,6 +5934,7 @@
                         fetchAdminRegistrations();
                         fetchTournamentSettings();
                         fetchAdminSchedule();
+                        window.loadAdminFixturePdfMeta();
                         renderAdminBracketTree();
                         fetchFinancialData();
                         return;
@@ -6009,7 +6023,7 @@
                 heroBadge.innerText = (isProfit ? "NET PROFIT (" : "NET LOSS (") + (isProfit ? "+" : "") + margin + "% MARGIN)";
             }
 
-            const currentEntryFee = Number((currentSettings && currentSettings.entry_fee) || (document.getElementById('cfg_cat_below35_fee') && document.getElementById('cfg_cat_below35_fee').value) || 1000);
+            const currentEntryFee = Number((currentSettings && currentSettings.entry_fee) || (document.getElementById('cfg_cat_below35_fee') && document.getElementById('cfg_cat_below35_fee').value) || 799);
             if (regInflow) regInflow.innerText = "₹" + regRev.toLocaleString('en-IN');
             if (regSub) regSub.innerText = approvedCount + " Approved Pairs × ₹" + currentEntryFee.toLocaleString('en-IN');
             if (sponInflow) sponInflow.innerText = "₹" + sponRec.toLocaleString('en-IN');
@@ -6305,7 +6319,7 @@
 
             // Registrations
             const approved = (allRegistrations || []).filter(r => (r.status || '').toUpperCase() === 'APPROVED');
-            const expFee = Number((currentSettings && currentSettings.entry_fee) || (document.getElementById('cfg_cat_below35_fee') && document.getElementById('cfg_cat_below35_fee').value) || 1000);
+            const expFee = Number((currentSettings && currentSettings.entry_fee) || (document.getElementById('cfg_cat_below35_fee') && document.getElementById('cfg_cat_below35_fee').value) || 799);
             csv += `Registration Inflow,REGS,Player Entry,${approved.length} Approved Pairs,${approved.length * expFee},${approved.length * expFee},Tournament Desk,UPI,RECEIVED\n`;
 
             // Sponsors
@@ -7298,6 +7312,84 @@
                 });
         };
 
+        window.loadAdminFixturePdfMeta = function () {
+            fetch((SCRIPT_URL || '/exec') + '?action=getFixturePdfMeta&_=' + Date.now(), { cache: 'no-store' })
+                .then(r => r.json())
+                .then(j => {
+                    const st = document.getElementById('adminFixturePdfStatus');
+                    const lnk = document.getElementById('adminFixturePdfLink');
+                    const del = document.getElementById('deleteFixturePdfBtn');
+                    if (j && j.hasPdf) {
+                        if (st) st.textContent = '✓ Uploaded: ' + (j.title || 'Fixtures PDF') + ' (' + (j.filename || 'fixtures.pdf') + ')';
+                        if (lnk) { lnk.href = '/api/fixture-pdf?_=' + Date.now(); lnk.style.display = 'inline-block'; }
+                        if (del) del.style.display = 'inline-block';
+                    } else {
+                        if (st) st.textContent = 'No Fixtures PDF uploaded yet.';
+                        if (lnk) lnk.style.display = 'none';
+                        if (del) del.style.display = 'none';
+                    }
+                }).catch(() => {});
+        };
+
+        window.uploadAdminFixturePdf = function () {
+            const fileEl = document.getElementById('adminFixturePdfFile');
+            const titleEl = document.getElementById('adminFixturePdfTitle');
+            const btn = document.getElementById('uploadFixturePdfBtn');
+            const file = fileEl && fileEl.files && fileEl.files[0];
+            if (!file) { alert('Please select a PDF file first.'); return; }
+            if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                alert('Only PDF files are allowed.'); return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                alert('PDF size exceeds 5MB limit.'); return;
+            }
+            if (btn) { btn.disabled = true; btn.textContent = 'Uploading...'; }
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || '';
+                fetch(SCRIPT_URL || '/exec', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'adminUploadFixturePdf',
+                        pin: currentPin,
+                        title: (titleEl && titleEl.value.trim()) || 'Official Tournament Fixtures PDF',
+                        filename: file.name,
+                        pdfBase64: ev.target.result
+                    })
+                })
+                .then(r => r.json())
+                .then(res => {
+                    if (btn) { btn.disabled = false; btn.textContent = 'Upload Fixtures PDF'; }
+                    if (res && res.success) {
+                        if (fileEl) fileEl.value = '';
+                        window.loadAdminFixturePdfMeta();
+                        alert('✓ Fixtures PDF uploaded and published on website!');
+                    } else {
+                        alert((res && res.error) || 'Upload failed');
+                    }
+                })
+                .catch(err => {
+                    if (btn) { btn.disabled = false; btn.textContent = 'Upload Fixtures PDF'; }
+                    alert('Upload error: ' + err.message);
+                });
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.deleteAdminFixturePdf = function () {
+            if (!confirm('Remove the uploaded Fixtures PDF from the website?')) return;
+            const currentPin = sessionStorage.getItem('sp3_admin_pin') || adminPin || '';
+            fetch(SCRIPT_URL || '/exec', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'adminDeleteFixturePdf', pin: currentPin })
+            })
+            .then(r => r.json())
+            .then(() => window.loadAdminFixturePdfMeta())
+            .catch(() => {});
+        };
+
         window.addEventListener('DOMContentLoaded', function () {
             if (!checkAdminAuth()) return;
             allRegistrations = [];
@@ -7305,6 +7397,7 @@
             fetchAdminRegistrations();
             fetchTournamentSettings();
             fetchAdminMatchesReport();
+            window.loadAdminFixturePdfMeta();
             initAdminTvPresence();
             renderAdminBracketTree();
             fetchFinancialData();
